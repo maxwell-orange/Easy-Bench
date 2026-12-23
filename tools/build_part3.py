@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from easy_bench.part3.common import ROOT, NAMES, SOL, csv_text, table
 from easy_bench.part3.cli import LESSONS
 from easy_bench.part3.constraints import challenge
+from easy_bench.notices import with_licenses
 
 TITLES = {9:"内容对了，为什么没通过？",10:"换个顺序，答案还对吗？",
           11:"六个测试，谁真正通过？",12:"把左右对调，再看裁判怎么选"}
@@ -16,7 +17,7 @@ SRC = ROOT / "tools/part3"
 
 def artifacts():
     base = (ROOT / "tools/part1/practice.html").read_text(encoding="utf-8").split("<main>")[0]
-    shell = base.replace("第一篇","第三篇") + (ROOT/"tools/part2/frame.html").read_text(encoding="utf-8")
+    shell = with_licenses(base.replace("第一篇","第三篇") + (ROOT/"tools/part2/frame.html").read_text(encoding="utf-8"))
     common = (SRC/"practice.js").read_text(encoding="utf-8")
     styles = (SRC/"practice.css").read_text(encoding="utf-8")
     shell = shell.replace("</head>","<style>\n"+styles+"</style>\n</head>")

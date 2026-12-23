@@ -1,2 +1,4 @@
 # 题面含单独的换行字符。保留 CSV 里的 LF，避免 Windows 检出时改写 C3。
 *.csv text eol=lf
+# 保留许可原文的换行，确保离线副本与网站一致。
+LICENSES/*.txt text eol=lf

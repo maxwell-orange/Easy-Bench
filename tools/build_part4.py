@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from easy_bench.part4.common import NAMES, ROOT, SOL, table, csv_text
 from easy_bench.part4.cli import LESSONS
 from easy_bench.part4 import vision, retrieval
+from easy_bench.notices import with_licenses
 
 SRC = ROOT / "tools/part4"
 TITLES = {
@@ -27,7 +28,7 @@ def artifacts():
     shell = (
         text(ROOT / "tools/part1/practice.html").split("<main>")[0].replace("第一篇", "第四篇")
     )
-    shell += text(ROOT / "tools/part2/frame.html")
+    shell = with_licenses(shell + text(ROOT / "tools/part2/frame.html"))
     styles = text(ROOT / "tools/part3/practice.css") + text(SRC / "practice.css")
     shell = shell.replace("</head>", "<style>\n" + styles + "</style>\n</head>")
     base = text(ROOT / "tools/part3/practice.js")
@@ -48,7 +49,12 @@ def artifacts():
             ]
         if n == 14:
             lab["art"] = {}
-            alt = ["# 三张图版的等价文字", "", "文字条件独立使用，遮挡条件请勿同时提供。", ""]
+            alt = [
+                "# 三张图版的等价文字", "",
+                "文字条件独立使用，遮挡条件请勿同时提供。", "",
+                "本章原创图版、遮挡版和文字转写采用 [CC BY-NC-SA 4.0](../../LICENSES/README.md)，"
+                "生成图版的代码采用 [MIT](../../LICENSES/MIT.txt)。", "",
+            ]
             for code in "ABC":
                 labels = vision.transcript(code)
                 version = {"text": labels}

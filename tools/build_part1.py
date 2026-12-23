@@ -10,11 +10,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from easy_bench.part1 import ROOT, CHAPTERS, FIELDS, lesson, load, read
 from easy_bench.scenarios import CASE_FIELDS, SPLIT_FIELDS
+from easy_bench.notices import with_licenses
 
 
 def artifacts():
     static = ROOT / "tools/part1"
-    shell = (static / "practice.html").read_text(encoding="utf-8")
+    shell = with_licenses((static / "practice.html").read_text(encoding="utf-8"))
     for chapter, directory in enumerate(CHAPTERS, 1):
         spec = lesson(chapter)
         key = ROOT / "solutions" / directory / "judgments.csv"

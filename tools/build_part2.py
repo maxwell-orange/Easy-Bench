@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from easy_bench.part2 import agreement, metrics, paired, replay
+from easy_bench.notices import with_licenses
 from easy_bench.part2.common import ROOT, SOLS, NAMES, csv_text, table
 
 SRC = ROOT / "tools/part2"
@@ -36,7 +37,7 @@ def artifacts():
     # 沿用第一篇的品牌和基础样式，成品无需本地服务或相对资源路径。
     shared = (ROOT / "tools/part1/practice.html").read_text(encoding="utf-8").split("<main>")[0]
     shared = shared.replace("第一篇", "第二篇")
-    shell = shared + (SRC / "frame.html").read_text(encoding="utf-8")
+    shell = with_licenses(shared + (SRC / "frame.html").read_text(encoding="utf-8"))
     for ch, folder in NAMES.items():
         page = shell.replace("{{title}}", TITLES[ch]).replace("{{number}}", f"{ch:02d}")
         payload = json.dumps(info[ch], ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")

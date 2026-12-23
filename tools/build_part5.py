@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from easy_bench.part5.common import ROOT, SOL, NAMES, csv_text, table
 from easy_bench.part5.cli import LESSONS
 from easy_bench.part5.capstone import prepare
+from easy_bench.notices import with_licenses
 
 SRC = ROOT / "tools/part5"
 TITLES = {
@@ -46,7 +47,7 @@ def artifacts():
     shell = (
         text(ROOT / "tools/part1/practice.html").split("<main>")[0].replace("第一篇", "第五篇")
     )
-    shell += text(ROOT / "tools/part2/frame.html")
+    shell = with_licenses(shell + text(ROOT / "tools/part2/frame.html"))
     css = "\n".join(text(ROOT / f"tools/part{i}/practice.css") for i in [3, 4, 5])
     shell = shell.replace("</head>", "<style>\n" + css + "</style>\n</head>")
     base = text(ROOT / "tools/part3/practice.js")

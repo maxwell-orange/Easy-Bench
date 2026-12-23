@@ -26,6 +26,7 @@ FOLDERS = [
     next((ROOT / "docs").glob(f"{i:02}-*/README.md")).parent.name for i in range(21)
 ]
 SECTIONS = {"docs": "教材", "labs": "实验手册", "solutions": "参考解析"}
+LICENSE_TEXTS = ("LICENSES/CC-BY-NC-SA-4.0.txt", "LICENSES/MIT.txt")
 MATERIALS = {
     "data",
     "docs",
@@ -141,12 +142,13 @@ def frame(prefix, title, body, number=None):
 {body}
 <footer class="foot"><div class="shell"><span>Easy-Bench　·　从零开始学习大模型评测</span>
 <nav><a href="{prefix}docs/start-here.html">新手指南</a><a href="{prefix}references/">参考资料</a>
+<a class="terms" href="{prefix}LICENSES/">署名与许可</a>
 <a href="https://benchhub.wiki/">BenchHub {ic("external")}</a><a href="{REPO}">GitHub {ic("external")}</a></nav>
 </div></footer>
 <dialog id="finder" aria-label="搜索课程"><div class="query">{ic("search")}<input type="search" aria-label="关键词" placeholder="搜索章节、概念或问题" autocomplete="off">
 <button data-close aria-label="关闭">{ic("x")}</button></div><div id="matches" aria-live="polite"></div></dialog>
 <dialog id="mobile" aria-label="课程导航"><div class="query">{logo(prefix)}<button data-close aria-label="关闭">{ic("x")}</button></div>
-<nav>{menu(prefix)}<a href="{prefix}docs/start-here.html">新手指南</a><a href="{REPO}">GitHub</a></nav></dialog>
+<nav>{menu(prefix)}<a href="{prefix}docs/start-here.html">新手指南</a><a href="{prefix}LICENSES/">署名与许可</a><a href="{REPO}">GitHub</a></nav></dialog>
 </body></html>"""
 
 
@@ -264,6 +266,7 @@ def article(path, source, tracked, index):
         "docs/start-here.md",
         "docs/paths/README.md",
         "references/README.md",
+        "LICENSES/README.md",
     }:
         index.append([None, title, target(path), doc.get_text(" ", strip=True)])
     label = "学习资料"
@@ -312,6 +315,13 @@ def practice(i):
     html, count = re.subn(r"<header>.*?</header>", top, source, count=1, flags=re.S)
     if count != 1:
         raise ValueError(path)
+    # Keep answers in this tab when readers look up redistribution terms.
+    html = html.replace(
+        "</footer>",
+        '<a class="terms" href="../../LICENSES/" target="_blank" rel="noopener">'
+        '署名示例与许可原文（新窗口）</a></footer>',
+        1,
+    )
     html = html.replace("</head>", f"<style>{style}</style></head>", 1)
     return html.replace("离线练习 · 开始评分", "在线练习 · 开始评分").replace(
         "离线实验　·　教学模拟", "在线练习　·　教学模拟"
@@ -372,6 +382,10 @@ def files():
     yield ".nojekyll", b""
     yield "index.html", home().encode()
     yield "assets/book.svg", art().encode()
+    for key in LICENSE_TEXTS:
+        if key not in tracked:
+            raise ValueError(f"许可原文未纳入版本控制 {key}")
+        yield key, (ROOT / key).read_bytes()
     for name in ["mark.svg", "ui.js", "site.css"]:
         yield "assets/" + name, (HERE / name).read_text(encoding="utf8").encode()
     for key in sorted(tracked):

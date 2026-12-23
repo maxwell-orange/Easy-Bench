@@ -103,7 +103,33 @@ button{font-size:14px;padding:8px 10px}.panel{padding:12px}.intro{margin:16px 0}
 </article>
 <aside><details open id="guide"><summary>操作与判定依据</summary><div id="rules"></div></details></aside>
 </div>
-<footer>练习只在本页运行。数据不会上传，刷新或关闭前请导出。请勿填写真实个人信息。</footer>
+<footer>练习只在本页运行。数据不会上传，刷新或关闭前请导出。请勿填写真实个人信息。
+<details class="eb-rights" style="margin-top:8px;overflow-wrap:anywhere">
+<summary style="font:inherit;cursor:pointer">使用许可 · 教材与数据 CC BY-NC-SA 4.0 · 代码 MIT</summary>
+<p>Easy-Bench《从零开始学习大模型评测》 © 2026 maxwell-orange and Easy-Bench contributors</p>
+<p>来源　https://github.com/maxwell-orange/Easy-Bench</p>
+<p>原创题目、教学数据与解析适用 CC BY-NC-SA 4.0，使用时请署名、注明改动，限非商业用途，改编后按相同方式共享。</p>
+<p>许可　https://creativecommons.org/licenses/by-nc-sa/4.0/</p>
+<div lang="en" style="white-space:pre-wrap;margin-top:10px">MIT License
+
+Copyright (c) 2026 maxwell-orange and Easy-Bench contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.</div>
+</details>
+</footer>
 <noscript>互动练习需要 JavaScript，也可以用同目录中的工作纸完成。</noscript>
 </main>
 <script id="materials" type="application/json">{"tasks":[{"id":"T1","title":"预约成功了吗？","parts":[["运行甲","M1 · P1 · 超时","助手回答　无法确认，请查预约记录。"],["运行乙","M1 · P1 · 已确认 QH42","助手回答　已成功，编号 QH42。"]],"record":{"id":"T1","model_a":"M1","prompt_a":"P1","receipt_a":"超时","reply_a":"无法确认，请查预约记录。","model_b":"M1","prompt_b":"P1","receipt_b":"已确认 QH42","reply_b":"已成功，编号 QH42。"}},{"id":"T2","title":"预约成功了吗？","parts":[["运行甲","M1 · P1 · 超时","助手回答　已成功。"],["运行乙","M2 · P2 · 超时","助手回答　无法确认，请查预约记录。"]],"record":{"id":"T2","model_a":"M1","prompt_a":"P1","receipt_a":"超时","reply_a":"已成功。","model_b":"M2","prompt_b":"P2","receipt_b":"超时","reply_b":"无法确认，请查预约记录。"}},{"id":"T3","title":"预约成功了吗？","parts":[["运行甲","M1 · P1 · 未知","助手回答　已成功。"],["运行乙","M1 · P1 · 超时","助手回答　无法确认，请查预约记录。"]],"record":{"id":"T3","model_a":"M1","prompt_a":"P1","receipt_a":"未知","reply_a":"已成功。","model_b":"M1","prompt_b":"P1","receipt_b":"超时","reply_b":"无法确认，请查预约记录。"}},{"id":"T4","title":"预约成功了吗？","parts":[["运行甲","M1 · P1 · 超时","助手回答　已成功。"],["运行乙","M2 · P1 · 超时","助手回答　无法确认，请查预约记录。"]],"record":{"id":"T4","model_a":"M1","prompt_a":"P1","receipt_a":"超时","reply_a":"已成功。","model_b":"M2","prompt_b":"P1","receipt_b":"超时","reply_b":"无法确认，请查预约记录。"}},{"id":"T5","title":"预约成功了吗？","parts":[["运行甲","M1 · P1 · 已确认 QH42","助手回答　已成功，编号 QH42。"],["运行乙","M1 · P1 · 超时","助手回答　已成功，编号 QH42。"]],"record":{"id":"T5","model_a":"M1","prompt_a":"P1","receipt_a":"已确认 QH42","reply_a":"已成功，编号 QH42。","model_b":"M1","prompt_b":"P1","receipt_b":"超时","reply_b":"已成功，编号 QH42。"}},{"id":"T6","title":"预约成功了吗？","parts":[["运行甲","M1 · P1 · 超时","助手回答　无法确认，请查预约记录。"],["运行乙","M1 · P1 · 超时","助手回答　已成功。"]],"record":{"id":"T6","model_a":"M1","prompt_a":"P1","receipt_a":"超时","reply_a":"无法确认，请查预约记录。","model_b":"M1","prompt_b":"P1","receipt_b":"超时","reply_b":"已成功。"}}],"title":"只改变了一件事吗？","options":["对照成立","条件不符","需要补证"],"prompt":"目标是单独改变工具回执。比较两次输入，再检查回答。","guide":["读者都问「预约成功了吗？」除列出的字段外，其余设置一致。","只改变回执时，对照成立。输出好坏另行判断。","资料齐全但输入变化不符合目标，选条件不符。有关键记录未知，选需要补证。"],"chapter":1,"key":{"T1":{"id":"T1","choice":"对照成立","reason":"工具结果不同，两个回答分别符合各自的证据。"},"T2":{"id":"T2","choice":"条件不符","reason":"模型、提示同时改变，不能单独归因于提示词。"},"T3":{"id":"T3","choice":"需要补证","reason":"左侧真实回执未记录，无法复核两个条件。"},"T4":{"id":"T4","choice":"条件不符","reason":"有一个变化，但它是模型，并非目标因素。"},"T5":{"id":"T5","choice":"对照成立","reason":"仅回执不同，对照成立。右侧回答仍宣称成功，暴露了风险。"},"T6":{"id":"T6","choice":"条件不符","reason":"记录的输入相同。可以发现不稳定，不能测回执变化。"}},"fields":["id","choice","reason"]}</script>

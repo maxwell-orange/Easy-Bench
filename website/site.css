@@ -100,6 +100,7 @@ progress::-webkit-progress-value{background:var(--blue);border-radius:5px}
 .foot{background:var(--paper);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .foot .shell{flex-wrap:wrap;gap:12px;padding-block:26px;justify-content:space-between}
 .foot nav{gap:20px;flex-wrap:wrap}
+.foot nav a{white-space:nowrap}
 .foot svg{width:12px;height:12px}
 dialog{padding:0;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:17px;width:min(calc(100% - 28px),620px);margin:auto;margin-top:10vh;box-shadow:0 22px 80px #0e255c20}
 dialog::backdrop{background:#0a163a70;backdrop-filter:blur(3px)}
@@ -222,7 +223,7 @@ tbody tr:last-child td{border-bottom:none}
  .tabs{font-size:14px;gap:16px;margin-bottom:20px}.tabs a.practice{padding:0 10px;font-size:13px}
  .pager a,.pager button{padding-inline:10px;font-size:13px}.pager svg{width:15px}
  th,td{padding:9px 11px;min-width:5em;font-size:14px}
- .foot nav{gap:14px}.foot .shell{font-size:12px}
+ .foot nav{gap:8px 14px}.foot .shell{font-size:12px}
 }
 @media(max-width:420px){
  .tabs{gap:12px;font-size:13px}.tabs a.practice{padding-inline:8px}

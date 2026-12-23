@@ -9,6 +9,7 @@ header.online{background:#fff;border-bottom:1px solid #dce2ee;color:#15284d}
 .online .eb-home{font:bold 20px Arial,sans-serif;color:#102552;letter-spacing:-.6px}
 .online .eb-home svg{width:30px;height:30px;padding:6px;background:#305bea;color:white;border-radius:9px;margin-right:4px}
 .online .eb-home:hover{text-decoration:none}
+footer .terms{display:inline-block;padding:8px 0;color:#234cca;text-underline-offset:3px}
 body aside,body .rules{background:#e9f0ff}
 body .panel{background:#f4f7ff}
 body nav button[aria-current=step]{background:#2855df;border-color:#2855df}

@@ -164,3 +164,12 @@ python -m unittest discover -s tests -v
 - **共创**　[贡献指南](CONTRIBUTING.md) · [许可](LICENSES/README.md) · [问题反馈](https://github.com/maxwell-orange/Easy-Bench/issues)
 
 Easy-Bench 是独立建设的中文学习项目。青禾图书馆及其评测结果均为教学模拟，查阅真实榜单与原始资料可前往 [BenchHub](https://benchhub.wiki/)。
+
+## 署名与许可
+
+全 21 章教材和互动练习免费开放。转载课程、改编题目或复用程序时，请按材料类型查看许可。
+
+- **原创教材与教学数据**采用 [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt)。可用于非商业分享和改编，请保留署名、来源和许可，标明改动，分享改编作品时按相同方式共享。
+- **原创代码**采用 [MIT](LICENSES/MIT.txt)。可用于商业项目，分发代码副本或实质性部分时请保留版权和许可声明。
+
+练习页内的题目与程序分别适用上述许可。第三方资料遵循各自条款。详见[适用范围与署名示例](LICENSES/README.md)。

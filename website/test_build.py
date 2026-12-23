@@ -21,6 +21,38 @@ class SiteTest(unittest.TestCase):
     def test_all_links(self):
         build.check(self.output)
 
+    def test_license_texts_and_discovery(self):
+        page = self.page("LICENSES/index.html")
+        for name in ("CC-BY-NC-SA-4.0.txt", "MIT.txt"):
+            path = "LICENSES/" + name
+            self.assertEqual(self.output[path], (build.ROOT / path).read_bytes())
+            self.assertIsNotNone(page.select_one(f'article a[href="{name}"]'))
+        index = json.loads(self.output["assets/search.json"])
+        self.assertIn([None, "署名与许可", "LICENSES/index.html"], [r[:3] for r in index])
+        self.assertIsNotNone(self.page("index.html").select_one('#mobile a[href="LICENSES/"]'))
+        for key, data in self.output.items():
+            if key.endswith(".html"):
+                self.assertIn(b'class="terms"', data, key)
+
+    def test_practice_license_notices(self):
+        mit = self.output["LICENSES/MIT.txt"].decode().strip()
+        for n in range(21):
+            key = build.route(n, "practice")
+            with self.subTest(chapter=n):
+                page = self.page(key)
+                link = page.select_one("footer a.terms")
+                self.assertEqual(link["href"], "../../LICENSES/")
+                self.assertEqual(link["target"], "_blank")
+                self.assertIn("noopener", link["rel"])
+                offline = BeautifulSoup(
+                    (build.ROOT / key).read_text(encoding="utf8"), "html.parser"
+                )
+                for doc in (offline, page):
+                    notice = doc.select_one("footer .eb-rights").get_text()
+                    self.assertIn("https://creativecommons.org/licenses/by-nc-sa/4.0/", notice)
+                    self.assertIn("https://github.com/maxwell-orange/Easy-Bench", notice)
+                    self.assertIn(mit, notice)
+
     def test_directory_and_tabs(self):
         home = self.page("index.html")
         self.assertEqual(len(home.select(".lesson")), 21)

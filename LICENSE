@@ -1,0 +1,27 @@
+Easy-Bench | 从零开始学习大模型评测
+Copyright (c) 2026 maxwell-orange and Easy-Bench contributors
+https://github.com/maxwell-orange/Easy-Bench
+
+不同材料分别授权。完整说明与署名示例见 LICENSES/README.md。
+Licenses apply by component. They are not alternatives for the same work.
+
+1. Original course content and teaching data — CC BY-NC-SA 4.0
+   Original text, illustrations, exercises, explanations, worksheets and
+   teaching data, to the extent protected and licensable by the project,
+   are licensed under the Creative Commons Attribution-NonCommercial-
+   ShareAlike 4.0 International license (SPDX: CC-BY-NC-SA-4.0).
+   See LICENSES/CC-BY-NC-SA-4.0.txt and
+   https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+2. Original software — MIT
+   Original source code, including code examples, evaluation scripts,
+   interactive logic, styles and website build tools, is licensed under
+   the MIT License (SPDX: MIT). See LICENSES/MIT.txt.
+
+These distinctions also apply within a single file. Embedded lessons,
+questions and teaching data remain under CC BY-NC-SA 4.0. Reuse of the
+code alone is governed by MIT. Keep the applicable notices.
+
+Third-party materials retain their own terms. No trademark rights or
+right to use the Easy-Bench logo are granted. See LICENSES/README.md
+for scope, attribution examples and links to both license texts.

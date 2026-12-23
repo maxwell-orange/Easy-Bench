@@ -103,7 +103,33 @@ button{font-size:14px;padding:8px 10px}.panel{padding:12px}.intro{margin:16px 0}
 </article>
 <aside><details open id="guide"><summary>操作与判定依据</summary><div id="rules"></div></details></aside>
 </div>
-<footer>练习只在本页运行。数据不会上传，刷新或关闭前请导出。请勿填写真实个人信息。</footer>
+<footer>练习只在本页运行。数据不会上传，刷新或关闭前请导出。请勿填写真实个人信息。
+<details class="eb-rights" style="margin-top:8px;overflow-wrap:anywhere">
+<summary style="font:inherit;cursor:pointer">使用许可 · 教材与数据 CC BY-NC-SA 4.0 · 代码 MIT</summary>
+<p>Easy-Bench《从零开始学习大模型评测》 © 2026 maxwell-orange and Easy-Bench contributors</p>
+<p>来源　https://github.com/maxwell-orange/Easy-Bench</p>
+<p>原创题目、教学数据与解析适用 CC BY-NC-SA 4.0，使用时请署名、注明改动，限非商业用途，改编后按相同方式共享。</p>
+<p>许可　https://creativecommons.org/licenses/by-nc-sa/4.0/</p>
+<div lang="en" style="white-space:pre-wrap;margin-top:10px">MIT License
+
+Copyright (c) 2026 maxwell-orange and Easy-Bench contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.</div>
+</details>
+</footer>
 <noscript>互动练习需要 JavaScript，也可以用同目录中的工作纸完成。</noscript>
 </main>
 <script id="materials" type="application/json">{"tasks":[{"id":"P1","title":"请为这组证据分级","parts":[["甲 · 松","v1 · 测试集甲 · 规则甲 · 1 次","通过率　80%"],["乙 · 柏","v1 · 测试集甲 · 规则甲 · 1 次","通过率　75%"]],"record":{"id":"P1","model_a":"松","version_a":"v1","split_a":"测试集甲","judge_a":"规则甲","tries_a":"1","value_a":"80","model_b":"柏","version_b":"v1","split_b":"测试集甲","judge_b":"规则甲","tries_b":"1","value_b":"75"}},{"id":"P2","title":"请为这组证据分级","parts":[["甲 · 柏","v1 · 测试集甲 · 规则甲 · 1 次","通过率　75%"],["乙 · 柏","v1 · 测试集甲 · 规则乙 · 1 次","通过率　78%"]],"record":{"id":"P2","model_a":"柏","version_a":"v1","split_a":"测试集甲","judge_a":"规则甲","tries_a":"1","value_a":"75","model_b":"柏","version_b":"v1","split_b":"测试集甲","judge_b":"规则乙","tries_b":"1","value_b":"78"}},{"id":"P3","title":"请为这组证据分级","parts":[["甲 · 杉","v1 · 测试集乙 · 规则甲 · 1 次","通过率　0%"],["乙 · 松","v1 · 测试集乙 · 规则甲 · 1 次","通过率　35%"]],"record":{"id":"P3","model_a":"杉","version_a":"v1","split_a":"测试集乙","judge_a":"规则甲","tries_a":"1","value_a":"0","model_b":"松","version_b":"v1","split_b":"测试集乙","judge_b":"规则甲","tries_b":"1","value_b":"35"}},{"id":"P4","title":"请为这组证据分级","parts":[["甲 · 杉","v1 · 测试集甲 · 规则甲 · 1 次","通过率　未报告"],["乙 · 柏","v1 · 测试集甲 · 规则甲 · 1 次","通过率　75%"]],"record":{"id":"P4","model_a":"杉","version_a":"v1","split_a":"测试集甲","judge_a":"规则甲","tries_a":"1","value_a":"未报告","model_b":"柏","version_b":"v1","split_b":"测试集甲","judge_b":"规则甲","tries_b":"1","value_b":"75"}},{"id":"P5","title":"请为这组证据分级","parts":[["甲 · 松","v1 · 测试集甲 · 规则甲 · 1 次","通过率　80%"],["乙 · 松","v2 · 测试集乙 · 规则甲 · 3 次","通过率　90%"]],"record":{"id":"P5","model_a":"松","version_a":"v1","split_a":"测试集甲","judge_a":"规则甲","tries_a":"1","value_a":"80","model_b":"松","version_b":"v2","split_b":"测试集乙","judge_b":"规则甲","tries_b":"3","value_b":"90"}},{"id":"P6","title":"请为这组证据分级","parts":[["甲 · 柏","v1 · 测试集乙 · 未知 · 1 次","通过率　65%"],["乙 · 松","v1 · 测试集乙 · 规则甲 · 1 次","通过率　35%"]],"record":{"id":"P6","model_a":"柏","version_a":"v1","split_a":"测试集乙","judge_a":"未知","tries_a":"1","value_a":"65","model_b":"松","version_b":"v1","split_b":"测试集乙","judge_b":"规则甲","tries_b":"1","value_b":"35"}}],"title":"这两个分数能直接比较吗？","options":["可直接比较","仅作背景","需要补证"],"prompt":"判断能否比较两个配置在同一协议下的通过率。全部为模拟记录。","guide":["各列依次为模型、基准版本、题组、裁判、尝试次数和通过率。其余条件相同。","同一协议且结果齐全才直接比较。明确不同仅作背景。缺必要字段需补证。","0 是实测值。未报告或未知不能替换为 0。"],"chapter":2,"key":{"P1":{"id":"P1","choice":"可直接比较","reason":"同一协议，左侧高 5 个百分点。没有逐题输出，不能推断每个场景都更好。"},"P2":{"id":"P2","choice":"仅作背景","reason":"裁判不同。即使名称相同，也不能把分差解释成系统进步。"},"P3":{"id":"P3","choice":"可直接比较","reason":"0 是已测值。相同条件下左侧低 35 个百分点。"},"P4":{"id":"P4","choice":"需要补证","reason":"缺少左侧结果，应查是否实际运行以及原表缺失说明。"},"P5":{"id":"P5","choice":"仅作背景","reason":"版本、题组、尝试次数都变了。保留为历史信息，不能直接排差。"},"P6":{"id":"P6","choice":"需要补证","reason":"要先查左侧裁判是否为规则甲。相同分数单位不能弥补该信息。"}},"fields":["id","choice","reason"]}</script>

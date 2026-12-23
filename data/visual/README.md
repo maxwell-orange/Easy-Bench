@@ -2,6 +2,8 @@
 
 文字条件独立使用，遮挡条件请勿同时提供。
 
+本章原创图版、遮挡版和文字转写采用 [CC BY-NC-SA 4.0](../../LICENSES/README.md)，生成图版的代码采用 [MIT](../../LICENSES/MIT.txt)。
+
 ## 图版 A
 
 [原图](A-image.svg) · [移除证据](A-masked.svg)
