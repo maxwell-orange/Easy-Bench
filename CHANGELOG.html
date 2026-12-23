@@ -25,52 +25,57 @@
 <div class="crumb"><button id="show-list" aria-label="查看章节目录"><svg aria-hidden="true" class="ico i-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>目录</button>学习资料</div>
 <h1>版本记录</h1>
 <article>
-<h2 id="section-1">在线阅读与互动练习</h2>
+<h2 id="section-1">教材、教学数据与代码许可</h2>
+<ul>
+<li>原创教材和原创教学数据采用 CC BY-NC-SA 4.0，原创代码采用 MIT。新增<a href="LICENSES/index.html">两份许可原文与署名示例</a>，说明如何分别复用题目与评分程序。</li>
+<li>课程站可从页脚和搜索进入许可说明，互动练习保留题目来源和代码许可。题目、评分规则和参考结果不变。</li>
+</ul>
+<h2 id="section-2">在线阅读与互动练习</h2>
 <ul>
 <li>新增<a href="index.html">在线课程</a>，支持 21 章阅读与练习、学习路线、全文检索教材、浏览器进度、参考解析和毕业项目。</li>
 <li>新增表格和日志的网页预览，保留原始下载及离线实验。练习在页面内运行，刷新前请导出个人作答。Python 复算和框架选修仍需本机环境。</li>
 <li>在课程目录中按篇筛选。阅读页提供明暗切换，手机端可点「目录」换章。维护方式见仓库内 <code>website/README.md</code>。</li>
 </ul>
-<h2 id="section-2">第 00～20 章联合审校 · 本地版</h2>
+<h2 id="section-3">第 00～20 章联合审校 · 本地版</h2>
 <ul>
 <li>新增<a href="docs/start-here.html">零基础入门与环境排错</a>和<a href="docs/course-review.html">逐章复核表</a>。首页折叠演示命令，补充跨章数据关系和复核顺序。</li>
 <li>修正续借反例的缺失条件、解析与计分的区别、作业统计的分母、缺失延迟处理、场景完整性和匿名表对齐。补记重试约定与每千单位费率。</li>
 <li>第 09～20 章首次交卷保留原判，可编辑的章节另存订正。第 12 章可补存校准原判，第 20 章支持下载开发区进度并引导补题。</li>
 <li>新增<a href="https://github.com/maxwell-orange/Easy-Bench/blob/main/tests/test_course_review.py">跨章回归测试</a>，毕业作品的独立脚本扩展到匿名对应和移除家族后的逐行复算。原有青禾正式教学题和成绩不变。</li>
 </ul>
-<h2 id="section-3">第五篇 · 第 17～20 章本地学习版</h2>
+<h2 id="section-4">第五篇 · 第 17～20 章本地学习版</h2>
 <ul>
 <li>新增四章教材、61 道互动判断、配套程序、模板、参考答案和<a href="projects/part5.html">毕业设计</a>。沿用第 04 章题库、第 08 章固定日志与第 15 章控制实验。</li>
 <li>第 17 章打包 Qinghe-Eval v0.1。第 18 章用两份教学日志排查响应、解析和计分差异，另有可选的 lm-eval 0.4.10 固定回答适配器。</li>
 <li>第 19 章提供三场模拟验收与五项指标看板。第 20 章提供分阶段匿名练习、八目录参考作品、独立复算脚本与自查评分。只在本地生成审阅材料。</li>
 </ul>
-<h2 id="section-4">第四篇 · 第 13～16 章本地学习版</h2>
+<h2 id="section-5">第四篇 · 第 13～16 章本地学习版</h2>
 <ul>
 <li>新增四章教材、四个离线练习和命令行入口、49 道判读题、参考答案、模板与<a href="projects/part4.html">篇末作品 D</a>。沿用前三篇的馆规与工作纸格式。</li>
 <li>第 13 章引入有有效期的短文档和三组固定回答。第 14 章提供三幅原创图、等价文字、删除信息的对照图和逐题证据框。</li>
 <li>第 15 章提供可重置的预约模拟器与状态核对。第 16 章提供三联题、近重复筛查、模板和版本对照。模拟数据的用途与限制见<a href="data/qinghe/index.html">数据卡</a>。</li>
 </ul>
-<h2 id="section-5">第三篇 · 第 09～12 章本地学习版</h2>
+<h2 id="section-6">第三篇 · 第 09～12 章本地学习版</h2>
 <ul>
 <li>新增四章教材、交互网页、工作纸、参考程序与<a href="projects/part3.html">篇末作品 C</a>。复用 R1～R9，保持原有题库与前两篇参考分值。</li>
 <li>09 对照严格与宽松评分，接入 Q08 和 Q16 四份回答。10 分离选项位置、答案键、单位与容差。11 执行五个公开教学函数，另存预录测试矩阵。</li>
 <li>12 引入八对校准题与四对复核题。裁判输出按身份还原，拒判与解析失败分列。无严重侧统一使用 <code>none</code>，便于网页与程序对表。</li>
 <li>包含模拟案例与独立留出练习，没有调用外部模型或导入第三方原题。</li>
 </ul>
-<h2 id="section-6">第二篇 · 第 05～08 章本地学习版</h2>
+<h2 id="section-7">第二篇 · 第 05～08 章本地学习版</h2>
 <ul>
 <li>追加四章教材、独立离线练习、命令行实验、参考文件和<a href="projects/part2.html">作品 B</a>。沿用第 03 章评分锚点和第 04 章数据版本，不修改第 00 章的八对回答。</li>
 <li>05 用 4 道已见题校准，12 道新题练习一致性与仲裁。06 分开计算拒答判别、任务完成、流量切片与偏好。</li>
 <li>07 用 60 对模拟结果对比按题与按家族的重采样。08 在其中前 24 对重放原始请求，保留两次重试与两条最终失败。宽松格式规则仅供对照，不能与严格口径混报。</li>
 <li>增加四种错误输入和可控暂停。修正恢复时 JSON 键排序可能改变判断表列顺序的问题。相同环境、相同输入下，恢复后四份产物与直接运行逐字节一致。</li>
 </ul>
-<h2 id="section-7">第一篇 · 第 01～04 章本地学习版</h2>
+<h2 id="section-8">第一篇 · 第 01～04 章本地学习版</h2>
 <ul>
 <li>串联任务卡、榜单证据卡、评分标准与数据卡，提供四个独立离线练习页、标准库实验和篇末复核。</li>
 <li>03 使用 0、1、2 三级分与额外严重标记。第 00 章仍使用二元判分，旧成绩不变。</li>
 <li>04 扩充到 24 题、12 个家族，增加四条虚构新政策。8 道教学保留题公开可见，只用于学习切分。</li>
 </ul>
-<h2 id="section-8">第 00 章 · 本地初版</h2>
+<h2 id="section-9">第 00 章 · 本地初版</h2>
 <ul>
 <li>增加三条学习路线、术语表、青禾图书馆 8 题盲评和两套相反的身份映射。</li>
 <li>提供单文件离线练习页、UTF-8 工作纸、标准库复算程序、六道练习与评审模板。</li>
@@ -78,14 +83,15 @@
 </ul>
 <p>后续更改题目、规则、分母或映射时，在此标明受影响的实验、需复算的结果以及新旧成绩是否仍可比较。</p>
 </article></main>
-<aside class="toc"><b>本页内容</b><a href="#section-1">在线阅读与互动练习</a><a href="#section-2">第 00～20 章联合审校 · 本地版</a><a href="#section-3">第五篇 · 第 17～20 章本地学习版</a><a href="#section-4">第四篇 · 第 13～16 章本地学习版</a><a href="#section-5">第三篇 · 第 09～12 章本地学习版</a><a href="#section-6">第二篇 · 第 05～08 章本地学习版</a><a href="#section-7">第一篇 · 第 01～04 章本地学习版</a><a href="#section-8">第 00 章 · 本地初版</a><a href="#main">返回顶部 ↑</a></aside>
+<aside class="toc"><b>本页内容</b><a href="#section-1">教材、教学数据与代码许可</a><a href="#section-2">在线阅读与互动练习</a><a href="#section-3">第 00～20 章联合审校 · 本地版</a><a href="#section-4">第五篇 · 第 17～20 章本地学习版</a><a href="#section-5">第四篇 · 第 13～16 章本地学习版</a><a href="#section-6">第三篇 · 第 09～12 章本地学习版</a><a href="#section-7">第二篇 · 第 05～08 章本地学习版</a><a href="#section-8">第一篇 · 第 01～04 章本地学习版</a><a href="#section-9">第 00 章 · 本地初版</a><a href="#main">返回顶部 ↑</a></aside>
 </div>
 <footer class="foot"><div class="shell"><span>Easy-Bench　·　从零开始学习大模型评测</span>
 <nav><a href="docs/start-here.html">新手指南</a><a href="references/">参考资料</a>
+<a class="terms" href="LICENSES/">署名与许可</a>
 <a href="https://benchhub.wiki/">BenchHub <svg aria-hidden="true" class="ico i-external" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M11 13l10-10M9 5H4v15h15v-5"/></svg></a><a href="https://github.com/maxwell-orange/Easy-Bench">GitHub <svg aria-hidden="true" class="ico i-external" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M11 13l10-10M9 5H4v15h15v-5"/></svg></a></nav>
 </div></footer>
 <dialog id="finder" aria-label="搜索课程"><div class="query"><svg aria-hidden="true" class="ico i-search" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></svg><input type="search" aria-label="关键词" placeholder="搜索章节、概念或问题" autocomplete="off">
 <button data-close aria-label="关闭"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="matches" aria-live="polite"></div></dialog>
 <dialog id="mobile" aria-label="课程导航"><div class="query"><a class="logo" href="index.html"><img src="assets/mark.svg" width="33" height="33" alt="">Easy-Bench</a><button data-close aria-label="关闭"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
-<nav><a href="index.html#catalog">课程目录</a><a href="docs/paths/">学习路线</a><a href="projects/part5.html">毕业项目</a><a href="docs/glossary/">术语表</a><a href="docs/start-here.html">新手指南</a><a href="https://github.com/maxwell-orange/Easy-Bench">GitHub</a></nav></dialog>
+<nav><a href="index.html#catalog">课程目录</a><a href="docs/paths/">学习路线</a><a href="projects/part5.html">毕业项目</a><a href="docs/glossary/">术语表</a><a href="docs/start-here.html">新手指南</a><a href="LICENSES/">署名与许可</a><a href="https://github.com/maxwell-orange/Easy-Bench">GitHub</a></nav></dialog>
 </body></html>
