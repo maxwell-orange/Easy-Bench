@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="40" viewBox="0 0 132 40" role="img" aria-label="下载课程 ZIP">
+  <rect x=".6" y=".6" width="130.8" height="38.8" fill="#f1f5ff" stroke="#b7cbfc" stroke-width="1.2" rx="9"/>
+  <path d="M26 11v12m-5-5 5 5 5-5m-13 5v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="#214ccf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="44" y="25.5" fill="#1943ba" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-weight="650" letter-spacing="1" font-size="16">下载课程</text>
+</svg>
