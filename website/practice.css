@@ -1,0 +1,22 @@
+:root{--ink:#15284d;--teal:#2855df;--green:#2855df;--paper:#f6f8fd;--line:#dce2ee;--faint:#52637f;--muted:#52637f;--white:#fff;--cream:#fff}
+body{background:#f6f8fd;color:#15284d}
+header.online{background:#fff;border-bottom:1px solid #dce2ee;color:#15284d}
+.online>div{max-width:1110px;padding:0 25px;display:flex;align-items:center;gap:22px;min-height:64px;font-size:14px;margin:auto}
+.online span{color:#556684;margin-right:auto}
+.online a{text-decoration:none;color:#234cca;display:inline-flex;align-items:center;gap:5px;min-height:42px}
+.online a:hover{text-decoration:underline}
+.online .ico{width:14px;height:14px}
+.online .eb-home{font:bold 20px Arial,sans-serif;color:#102552;letter-spacing:-.6px}
+.online .eb-home svg{width:30px;height:30px;padding:6px;background:#305bea;color:white;border-radius:9px;margin-right:4px}
+.online .eb-home:hover{text-decoration:none}
+body aside,body .rules{background:#e9f0ff}
+body .panel{background:#f4f7ff}
+body nav button[aria-current=step]{background:#2855df;border-color:#2855df}
+body button.primary:hover:enabled,body button[aria-pressed=true]:hover,body nav button[aria-current=step]:hover{background:#1e42ba}
+body button:not(.primary):not([aria-pressed=true]):not([aria-current=step]):not(.done):hover:enabled{background:#edf3ff;border-color:#7597eb}
+@media(max-width:640px){
+.online>div{min-height:55px;padding:0 14px;gap:14px;font-size:13px}
+.online .eb-home b{display:none}
+.online .eb-home svg{margin:0}
+.online a:not(.eb-home) svg{display:none}
+}

@@ -2,7 +2,7 @@
 
 [回到首页](README.md) · [进入第 00 章](docs/00-start/README.md)
 
-**当前进度**　00 试学和五篇 20 章均已提供教材、[配套实验](labs/README.md)和答案。配有[作品 A](projects/part1.md)、[作品 B](projects/part2.md)、[作品 C](projects/part3.md)、[作品 D](projects/part4.md)及[毕业项目](projects/part5.md)。当前为本地学习版，真实同伴试学与独立复核待开展。
+**当前进度**　00 试学和五篇 20 章均已提供教材、[配套实验](labs/README.md)和答案。配有[作品 A](projects/part1.md)、[作品 B](projects/part2.md)、[作品 C](projects/part3.md)、[作品 D](projects/part4.md)及[毕业项目](projects/part5.md)。现可[在线学习](https://maxwell-orange.github.io/Easy-Bench/)或离线练习，真实同伴试学与独立复核待开展。
 
 | 章 | 学习主题 | 拟交作品 | 学时 |
 |---|---|---|---:|

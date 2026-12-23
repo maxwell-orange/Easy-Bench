@@ -7,8 +7,12 @@
 </p>
 
 <p align="center">
-  <a href="docs/start-here.md"><img src="docs/assets/start.svg" alt="开始试学" width="124"></a>&nbsp;&nbsp;
+  <a href="https://maxwell-orange.github.io/Easy-Bench/"><img src="docs/assets/start.svg" alt="开始试学" width="124"></a>&nbsp;&nbsp;
   <a href="https://github.com/maxwell-orange/Easy-Bench/archive/refs/heads/main.zip"><img src="docs/assets/download.svg" alt="下载课程 ZIP" width="124"></a>
+</p>
+
+<p align="center">
+  <a href="https://maxwell-orange.github.io/Easy-Bench/">在线课程</a>　·　<a href="https://maxwell-orange.github.io/Easy-Bench/labs/00-start/practice.html">直接做第 00 章练习</a>　·　<a href="docs/start-here.md">新手指南</a>
 </p>
 
 ## 课程地图
@@ -17,7 +21,7 @@
 
 > **[00　多答对一题，能上线吗？](docs/00-start/README.md)**<br>
 > 用 30 分钟给青禾图书馆的两位助手打分，决定是否换用新版本。<br>
-> [实验](labs/00-start/README.md) · [互动](labs/00-start/practice.html) · [工作纸](labs/00-start/worksheet.csv) · [自测](labs/00-start/exercises.md) · [解析](solutions/00-start/README.md)
+> [实验](labs/00-start/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/00-start/practice.html) · [工作纸](labs/00-start/worksheet.csv) · [自测](labs/00-start/exercises.md) · [解析](solutions/00-start/README.md)
 
 <details>
 <summary><code>01–04</code>&ensp;<strong>评测设计</strong>&ensp;榜单与评分量表</summary>
@@ -26,10 +30,10 @@
 
 | 章节 | 练习与解答 |
 |---|---|
-| [01 定义评测任务](docs/01-foundations/README.md) | [实验](labs/01-foundations/README.md) · [互动](labs/01-foundations/practice.html) · [解析](solutions/01-foundations/README.md) |
-| [02 读懂基准榜单](docs/02-leaderboards/README.md) | [实验](labs/02-leaderboards/README.md) · [互动](labs/02-leaderboards/practice.html) · [解析](solutions/02-leaderboards/README.md) |
-| [03 设计评分量表](docs/03-rubrics/README.md) | [实验](labs/03-rubrics/README.md) · [互动](labs/03-rubrics/practice.html) · [解析](solutions/03-rubrics/README.md) |
-| [04 构建评测集](docs/04-datasets/README.md) | [实验](labs/04-datasets/README.md) · [互动](labs/04-datasets/practice.html) · [解析](solutions/04-datasets/README.md) |
+| [01 定义评测任务](docs/01-foundations/README.md) | [实验](labs/01-foundations/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/01-foundations/practice.html) · [解析](solutions/01-foundations/README.md) |
+| [02 读懂基准榜单](docs/02-leaderboards/README.md) | [实验](labs/02-leaderboards/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/02-leaderboards/practice.html) · [解析](solutions/02-leaderboards/README.md) |
+| [03 设计评分量表](docs/03-rubrics/README.md) | [实验](labs/03-rubrics/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/03-rubrics/practice.html) · [解析](solutions/03-rubrics/README.md) |
+| [04 构建评测集](docs/04-datasets/README.md) | [实验](labs/04-datasets/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/04-datasets/practice.html) · [解析](solutions/04-datasets/README.md) |
 
 [作品 A · 交付评测集与四道校准题](projects/part1.md)
 
@@ -42,10 +46,10 @@
 
 | 章节 | 练习与解答 |
 |---|---|
-| [05 盲评与仲裁](docs/05-agreement/README.md) | [实验](labs/05-agreement/README.md) · [互动](labs/05-agreement/practice.html) · [解析](solutions/05-agreement/README.md) |
-| [06 指标与分母](docs/06-metrics/README.md) | [实验](labs/06-metrics/README.md) · [互动](labs/06-metrics/practice.html) · [解析](solutions/06-metrics/README.md) |
-| [07 抽样与不确定性](docs/07-uncertainty/README.md) | [实验](labs/07-uncertainty/README.md) · [互动](labs/07-uncertainty/practice.html) · [解析](solutions/07-uncertainty/README.md) |
-| [08 编写评测程序](docs/08-runner/README.md) | [实验](labs/08-runner/README.md) · [互动](labs/08-runner/practice.html) · [解析](solutions/08-runner/README.md) |
+| [05 盲评与仲裁](docs/05-agreement/README.md) | [实验](labs/05-agreement/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/05-agreement/practice.html) · [解析](solutions/05-agreement/README.md) |
+| [06 指标与分母](docs/06-metrics/README.md) | [实验](labs/06-metrics/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/06-metrics/practice.html) · [解析](solutions/06-metrics/README.md) |
+| [07 抽样与不确定性](docs/07-uncertainty/README.md) | [实验](labs/07-uncertainty/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/07-uncertainty/practice.html) · [解析](solutions/07-uncertainty/README.md) |
+| [08 编写评测程序](docs/08-runner/README.md) | [实验](labs/08-runner/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/08-runner/practice.html) · [解析](solutions/08-runner/README.md) |
 
 [作品 B · 复算 A/B 结论](projects/part2.md)
 
@@ -58,10 +62,10 @@
 
 | 章节 | 练习与解答 |
 |---|---|
-| [09 指令遵循](docs/09-constraints/README.md) | [实验](labs/09-constraints/README.md) · [互动](labs/09-constraints/practice.html) · [解析](solutions/09-constraints/README.md) |
-| [10 知识与推理](docs/10-reasoning/README.md) | [实验](labs/10-reasoning/README.md) · [互动](labs/10-reasoning/practice.html) · [解析](solutions/10-reasoning/README.md) |
-| [11 代码生成](docs/11-code/README.md) | [实验](labs/11-code/README.md) · [互动](labs/11-code/practice.html) · [解析](solutions/11-code/README.md) |
-| [12 偏好与模型裁判](docs/12-judges/README.md) | [实验](labs/12-judges/README.md) · [互动](labs/12-judges/practice.html) · [解析](solutions/12-judges/README.md) |
+| [09 指令遵循](docs/09-constraints/README.md) | [实验](labs/09-constraints/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/09-constraints/practice.html) · [解析](solutions/09-constraints/README.md) |
+| [10 知识与推理](docs/10-reasoning/README.md) | [实验](labs/10-reasoning/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/10-reasoning/practice.html) · [解析](solutions/10-reasoning/README.md) |
+| [11 代码生成](docs/11-code/README.md) | [实验](labs/11-code/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/11-code/practice.html) · [解析](solutions/11-code/README.md) |
+| [12 偏好与模型裁判](docs/12-judges/README.md) | [实验](labs/12-judges/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/12-judges/practice.html) · [解析](solutions/12-judges/README.md) |
 
 [作品 C · 评分器审查](projects/part3.md) · [审查模板](templates/scorer-audit.md)
 
@@ -74,10 +78,10 @@
 
 | 章节 | 练习与解答 |
 |---|---|
-| [13 检索与长文本](docs/13-retrieval/README.md) | [实验](labs/13-retrieval/README.md) · [互动](labs/13-retrieval/practice.html) · [解析](solutions/13-retrieval/README.md) |
-| [14 多模态证据](docs/14-vision/README.md) | [实验](labs/14-vision/README.md) · [互动](labs/14-vision/practice.html) · [解析](solutions/14-vision/README.md) |
-| [15 工具与智能体](docs/15-agents/README.md) | [实验](labs/15-agents/README.md) · [互动](labs/15-agents/practice.html) · [解析](solutions/15-agents/README.md) |
-| [16 鲁棒性与污染](docs/16-robustness/README.md) | [实验](labs/16-robustness/README.md) · [互动](labs/16-robustness/practice.html) · [解析](solutions/16-robustness/README.md) |
+| [13 检索与长文本](docs/13-retrieval/README.md) | [实验](labs/13-retrieval/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/13-retrieval/practice.html) · [解析](solutions/13-retrieval/README.md) |
+| [14 多模态证据](docs/14-vision/README.md) | [实验](labs/14-vision/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/14-vision/practice.html) · [解析](solutions/14-vision/README.md) |
+| [15 工具与智能体](docs/15-agents/README.md) | [实验](labs/15-agents/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/15-agents/practice.html) · [解析](solutions/15-agents/README.md) |
+| [16 鲁棒性与污染](docs/16-robustness/README.md) | [实验](labs/16-robustness/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/16-robustness/practice.html) · [解析](solutions/16-robustness/README.md) |
 
 [作品 D · 系统复盘](projects/part4.md) · [复盘模板](templates/system-review.md)
 
@@ -90,10 +94,10 @@
 
 | 章节 | 练习与解答 |
 |---|---|
-| [17 自建基准](docs/17-benchmark/README.md) | [实验](labs/17-benchmark/README.md) · [互动](labs/17-benchmark/practice.html) · [解析](solutions/17-benchmark/README.md) |
-| [18 框架复现与成本](docs/18-parity/README.md) | [实验](labs/18-parity/README.md) · [互动](labs/18-parity/practice.html) · [解析](solutions/18-parity/README.md) |
-| [19 产品验收](docs/19-acceptance/README.md) | [实验](labs/19-acceptance/README.md) · [互动](labs/19-acceptance/practice.html) · [解析](solutions/19-acceptance/README.md) |
-| [20 毕业答辩](docs/20-capstone/README.md) | [实验](labs/20-capstone/README.md) · [互动](labs/20-capstone/practice.html) · [解析](solutions/20-capstone/README.md) |
+| [17 自建基准](docs/17-benchmark/README.md) | [实验](labs/17-benchmark/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/17-benchmark/practice.html) · [解析](solutions/17-benchmark/README.md) |
+| [18 框架复现与成本](docs/18-parity/README.md) | [实验](labs/18-parity/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/18-parity/practice.html) · [解析](solutions/18-parity/README.md) |
+| [19 产品验收](docs/19-acceptance/README.md) | [实验](labs/19-acceptance/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/19-acceptance/practice.html) · [解析](solutions/19-acceptance/README.md) |
+| [20 毕业答辩](docs/20-capstone/README.md) | [实验](labs/20-capstone/README.md) · [互动](https://maxwell-orange.github.io/Easy-Bench/labs/20-capstone/practice.html) · [解析](solutions/20-capstone/README.md) |
 
 [毕业项目 · 领取任务书与评分标准](projects/part5.md)
 
@@ -108,7 +112,7 @@
 <details>
 <summary><strong>打开离线互动页</strong>　浏览器与表格操作</summary>
 
-点页首「下载课程」并解压，打开 `labs` → `00-start` → `practice.html`。直接点目录里的「互动」会在 GitHub 上看到源代码，下载原文件后用浏览器打开即可。刷新会清空作答，记得先导出 CSV。手机预览无法操作时，可改用[纸笔题面](docs/00-start/README.md#blind)。
+在线学习请点各章的「互动」，无需下载。离线时，点页首「下载课程」并解压，打开 `labs` → `00-start` → `practice.html`。刷新会清空作答，记得先导出 CSV。手机预览无法操作时，可改用[纸笔题面](docs/00-start/README.md#blind)。
 
 </details>
 
