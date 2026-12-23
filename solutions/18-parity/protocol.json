@@ -1,0 +1,29 @@
+{
+  "aggregation": "按计划任务等权",
+  "cache": false,
+  "concurrency": 1,
+  "final_attempt": "按尝试号取末次，失败计零，所有尝试计费计时",
+  "max_attempts": 2,
+  "precision": "固定文本，无推理精度",
+  "prompt": "只输出规范短答。\n{request}",
+  "protocol": "A 严格，B 去掉一个尾部句号，另含一次记分故障",
+  "rates_per_1000": {
+    "A": [
+      2,
+      6
+    ],
+    "B": [
+      1,
+      4
+    ]
+  },
+  "retry_on": [
+    "rate_limit",
+    "timeout"
+  ],
+  "retry_required": false,
+  "stop": [
+    "\n"
+  ],
+  "version": "short-20-v1"
+}

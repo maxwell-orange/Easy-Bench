@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Easy-Bench 中文大模型评测实战课。在线阅读 21 章教材，完成盲评、检索、多模态与智能体练习。">
+<title>术语小抄 · 从第一次评测到任务设计 · Easy-Bench</title>
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('easy-bench:theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
+<script defer src="../../assets/ui.js"></script>
+</head>
+<body data-root="../../">
+<a href="#main" class="skip">跳到正文</a>
+<header class="mast"><div class="shell head">
+<a class="logo" href="../../index.html"><img src="../../assets/mark.svg" width="33" height="33" alt="">Easy-Bench</a><nav class="main-links"><a href="../../index.html#catalog">课程目录</a><a href="../../docs/paths/">学习路线</a><a href="../../projects/part5.html">毕业项目</a><a href="../../docs/glossary/">术语表</a></nav>
+<div class="tools">
+<button class="open-search" aria-label="搜索课程"><svg aria-hidden="true" class="ico i-search" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+<button id="theme" aria-label="切换明暗模式"><svg aria-hidden="true" class="ico i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9.5 9.5 0 1 1 10 3a8 8 0 0 0 11 11Z"/></svg><svg aria-hidden="true" class="ico i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+<a href="https://github.com/maxwell-orange/Easy-Bench" class="github" aria-label="GitHub 仓库"><svg aria-hidden="true" class="ico i-github" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-3c-4 1.2-4-2-6-2.5m12 5.5v-4a3.5 3.5 0 0 0-1-2.4c3.3-.4 6-1.4 6-6A4.7 4.7 0 0 0 18.6 6c.3-1 .4-2.4-.1-3.6 0 0-1-.2-3.6 1.4a14 14 0 0 0-6 0C6.3 2.2 5.3 2.4 5.3 2.4 4.8 3.6 5 5 5.3 6A4.7 4.7 0 0 0 4 9.6c0 4.6 2.7 5.6 6 6A3.5 3.5 0 0 0 9 18"/></svg></a>
+<button id="mobile-nav" aria-label="打开导航"><svg aria-hidden="true" class="ico i-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></div></header>
+<div class="book-shell"><aside id="outline" aria-label="章节目录"><div class="outline-head">课程目录<button id="hide-list" aria-label="收起目录"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="progress"><span>学习进度</span><progress max="21" value="0" aria-label="完成章节"></progress><span><b data-count>0</b> / 21</span></div><nav><b>入门试学</b><a data-id="0" href="../../docs/00-start/"><span>00</span>多答对一道题，能上线吗？</a><b>第一篇 · 评测设计</b><a data-id="1" href="../../docs/01-foundations/"><span>01</span>大模型评测究竟在测什么？</a><a data-id="2" href="../../docs/02-leaderboards/"><span>02</span>读懂基准和榜单</a><a data-id="3" href="../../docs/03-rubrics/"><span>03</span>人工评测与评分标准</a><a data-id="4" href="../../docs/04-datasets/"><span>04</span>构建评测集与金标准</a><b>第二篇 · 结果分析</b><a data-id="5" href="../../docs/05-agreement/"><span>05</span>标注一致性与仲裁</a><a data-id="6" href="../../docs/06-metrics/"><span>06</span>指标、分母和聚合方式</a><a data-id="7" href="../../docs/07-uncertainty/"><span>07</span>小样本与不确定性</a><a data-id="8" href="../../docs/08-runner/"><span>08</span>搭建最小评测程序</a><b>第三篇 · 能力评测</b><a data-id="9" href="../../docs/09-constraints/"><span>09</span>指令遵循与确定性评分</a><a data-id="10" href="../../docs/10-reasoning/"><span>10</span>知识、数学与推理</a><a data-id="11" href="../../docs/11-code/"><span>11</span>代码生成与软件工程</a><a data-id="12" href="../../docs/12-judges/"><span>12</span>偏好比较与模型裁判</a><b>第四篇 · 系统诊断</b><a data-id="13" href="../../docs/13-retrieval/"><span>13</span>检索增强与长上下文</a><a data-id="14" href="../../docs/14-vision/"><span>14</span>多模态与证据定位</a><a data-id="15" href="../../docs/15-agents/"><span>15</span>工具调用与智能体</a><a data-id="16" href="../../docs/16-robustness/"><span>16</span>鲁棒性、偏差与污染</a><b>第五篇 · 项目实战</b><a data-id="17" href="../../docs/17-benchmark/"><span>17</span>设计自己的小型基准</a><a data-id="18" href="../../docs/18-parity/"><span>18</span>框架复现与成本</a><a data-id="19" href="../../docs/19-acceptance/"><span>19</span>企业评测与产品验收</a><a data-id="20" href="../../docs/20-capstone/"><span>20</span>毕业设计与同行复核</a></nav></aside>
+<main id="main" class="reader">
+<div class="crumb"><button id="show-list" aria-label="查看章节目录"><svg aria-hidden="true" class="ico i-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>目录</button>学习资料</div>
+<h1>术语小抄 · 从第一次评测到任务设计</h1>
+<article>
+<p><a href="../00-start/index.html">回到第 00 章</a></p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>在青禾图书馆里意味着什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>评测对象</td>
+<td>要比较的两个助手版本。若工具或规则也有变化，要记录具体差异</td>
+</tr>
+<tr>
+<td>样本</td>
+<td>一次读者请求及可用上下文。回答不同不意味着样本数量翻倍</td>
+</tr>
+<tr>
+<td>评分标准（Rubric）</td>
+<td>把「可靠」拆成可判断的条件，并给反例与边界例</td>
+</tr>
+<tr>
+<td>盲评</td>
+<td>打分时不告诉评审哪一个是新版本，减少先入为主</td>
+</tr>
+<tr>
+<td>揭盲</td>
+<td>按题号和套号把 X、Y 对应回 A、B。分数、标记与理由都需要一起理解</td>
+</tr>
+<tr>
+<td>配对比较</td>
+<td>同一道题上比较两个版本。它让我们区分改善、退步与没有变化</td>
+</tr>
+<tr>
+<td>通过率</td>
+<td>通过的题数除以计划内题数。本课有空白标签时先补评，不自动补 0</td>
+</tr>
+<tr>
+<td>百分点</td>
+<td>两个百分比相减的单位。从 60% 到 75% 增加 15 个百分点</td>
+</tr>
+<tr>
+<td>严重错误</td>
+<td>事先指定的一类不可接受结果。单独记录，在总分之外参与决策</td>
+</tr>
+<tr>
+<td>回归题</td>
+<td>已知有价值的旧题，用来检查改动会不会让旧问题再次出现</td>
+</tr>
+<tr>
+<td>保留集</td>
+<td>没有参与调试、留给后续独立复核的样本。本章公开题不能承担这一角色</td>
+</tr>
+<tr>
+<td>复算</td>
+<td>对固定输入和已有标签重新计算。没有重新向模型提问</td>
+</tr>
+<tr>
+<td>复测</td>
+<td>用明确的系统配置重新获得响应与证据，然后按约定评分</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>容易混淆的两个分母</strong>　如果 8 个问题各交给两套助手，共有 16 份回答。计算每套助手的通过率时分别除以 8，统计两者在同一题上的差异时也有 8 对。</p>
+<h2 id="section-1">第一篇的关键区别</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>区分方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有效性与可靠性</td>
+<td>分数能否支持想要的解释，与重复测量是否稳定，是两个问题</td>
+</tr>
+<tr>
+<td>输入条件与输出结果</td>
+<td>设计受控实验时，先核对改变了哪些输入，再观察回答如何变化</td>
+</tr>
+<tr>
+<td>基准、数据集、榜单</td>
+<td>基准规定了任务和评法，数据集提供样本，榜单展示特定协议下的成绩</td>
+</tr>
+<tr>
+<td>统一协议与各自最佳设置</td>
+<td>前者方便比较固定条件下的变化，后者还要解释每种设置实际用了多少资源</td>
+</tr>
+<tr>
+<td>锚点与判分规则</td>
+<td>锚点用具体例子示范规则，遇到新题仍需根据条款判断</td>
+</tr>
+<tr>
+<td>分档与严重标记</td>
+<td>分档刻画完成程度，严重标记单独触发处理。严重错误已经是 0 分，不二次扣分</td>
+</tr>
+<tr>
+<td>问题家族与切片</td>
+<td>同源或近似问题尽量同组切分。切片用于分析一个维度上的表现，如所有预约题</td>
+</tr>
+<tr>
+<td>金标准与参考文案</td>
+<td>金标准还需规定判定依据、可接受的替代表达、例外和版本</td>
+</tr>
+<tr>
+<td>教学保留与独立保留</td>
+<td>公开例子可以演练划分方法。真实验收需要控制谁接触过题和答案</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-2">第二篇的读数方法</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>先问自己</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>观察一致率与 Cohen’s κ</td>
+<td>两人同意多少？按各自使用标签的频率，超过偶然一致基线的幅度有多大？两者都不能证明谁判对了</td>
+</tr>
+<tr>
+<td>仲裁</td>
+<td>两份原判是否还在？第三份结论引用了哪条证据？</td>
+</tr>
+<tr>
+<td>精确率与召回率</td>
+<td>正类为拒答时，分母分别是实际拒绝数和应拒绝数。没有分母时本课程记未定义</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>精确率和召回率的调和平均。先看正类和四格计数，再看汇总值</td>
+</tr>
+<tr>
+<td>覆盖与条件正确率</td>
+<td>有多少问题得到了直接回答？这些直接回答中又有多少完整正确？</td>
+</tr>
+<tr>
+<td>微平均与宏平均</td>
+<td>所有题等权，还是先在切片内求平均、再让每个切片等权？</td>
+</tr>
+<tr>
+<td>配对重采样</td>
+<td>每次抽签能否让同一题的两个候选始终一起出现？同源的变体是否需要整组抽取？</td>
+</tr>
+<tr>
+<td>百分位区间</td>
+<td>在一批重复计算得到的差值中，按指定分位数取上下界。解释时要说明抽样假设</td>
+</tr>
+<tr>
+<td>请求与最终判断</td>
+<td>一次重试可能多一行日志。一个计划任务仍然只产生一个最终判断</td>
+</tr>
+<tr>
+<td>回放与断点</td>
+<td>回放读取保存的记录。断点保存进度，恢复前要核对材料和评分规则是否一致</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-3">第三篇的评分单位</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>便于复核的解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逐约束与整答</td>
+<td>前者每条条件计一次，后者要求同一回答的全部条件都满足</td>
+</tr>
+<tr>
+<td>归一化</td>
+<td>在固定协议下把等价表达转成可比较的形式。仍要保留原始输入</td>
+</tr>
+<tr>
+<td>误放与误杀</td>
+<td>当正类为合格时，前者放行不合格回答，后者拒绝合格回答</td>
+</tr>
+<tr>
+<td>答案键</td>
+<td>选项内容与正确位置的映射。重排后要一起更新</td>
+</tr>
+<tr>
+<td>容差</td>
+<td>约定可接受的数值误差，计算前先统一单位。接近零时要检查绝对误差</td>
+</tr>
+<tr>
+<td>候选与用例</td>
+<td>候选是一份实现，用例是一组输入与预期。通过五个测试不等于生成了五个正确程序</td>
+</tr>
+<tr>
+<td>pass@k</td>
+<td>对单题从已知候选中无放回取 k 个，至少有一个完整通过的比例。多题先逐题算再平均</td>
+</tr>
+<tr>
+<td>偏好与合格</td>
+<td>相对更好仍可能不合格。并列和无法判定各有自己的状态</td>
+</tr>
+<tr>
+<td>位置还原</td>
+<td>将左右胜者转换回原候选身份。双向都有裁决才能检查翻转</td>
+</tr>
+<tr>
+<td>校准与复核</td>
+<td>校准材料用于改规则。复核材料用于检查冻结版本，参与修订后要换新材料验收</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-4">第四篇 · 系统评测</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>复核时怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAG 与上下文</td>
+<td>检索增强生成把找到的材料交给回答者。核对实际送入的段落及有效期</td>
+</tr>
+<tr>
+<td>Hit@k 与 Recall@k</td>
+<td>前 k 篇只要一篇相关就命中。召回率还看一共需要几篇，取回了几篇</td>
+</tr>
+<tr>
+<td>MRR@k</td>
+<td>先求每题第一个相关位置的倒数，前 k 篇无相关记零，再对可回答题取平均</td>
+</tr>
+<tr>
+<td>引用准确率与支持度</td>
+<td>前者逐个检查已给出的引用，后者逐项检查可见材料是否支持事实断言</td>
+</tr>
+<tr>
+<td>证据框</td>
+<td>在指定图版坐标中记录一个可复查的局部位置。多处证据要一起核对</td>
+</tr>
+<tr>
+<td>遮挡对照</td>
+<td>移除作答必需的信息，检查系统能否停止猜测</td>
+</tr>
+<tr>
+<td>轨迹与末态</td>
+<td>轨迹保存每一步收发记录。末态说明环境实际改变了什么</td>
+</tr>
+<tr>
+<td>幂等</td>
+<td>针对相同请求重复执行时，业务效果与执行一次相同。仍需检查调用成本</td>
+</tr>
+<tr>
+<td>不变性与方向性</td>
+<td>前者查等义改写是否保持答案，后者查关键条件变化是否带来预期变化</td>
+</tr>
+<tr>
+<td>污染与饱和</td>
+<td>前者关注评测内容是否被用于训练等环节，后者关注题目在当前用途下能否继续区分系统</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-5">第五篇 · 试测与验收</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>判读提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基线</td>
+<td>用于比较的已知方法。固定输出、关键词与带条件的规则都可以是基线</td>
+</tr>
+<tr>
+<td>配额与权重</td>
+<td>配额决定取多少题，权重决定每组对汇总的影响</td>
+</tr>
+<tr>
+<td>固定输出复算</td>
+<td>从已保存输出重跑评分，不能证明重新生成也会得到相同回答</td>
+</tr>
+<tr>
+<td>TTFT</td>
+<td>从任务提交到首次看到输出单元的等待。没有输出时另计缺失</td>
+</tr>
+<tr>
+<td>P95</td>
+<td>第 95 百分位数。给出样本量、使用的排序规则和未完成请求的处理</td>
+</tr>
+<tr>
+<td>吞吐</td>
+<td>单位墙钟时间内结束的任务数，需交代并发、缓存和成功范围</td>
+</tr>
+<tr>
+<td>单位成功成本</td>
+<td>全部应计费用除以通过的任务数。零成功不可计算</td>
+</tr>
+<tr>
+<td>发布门槛</td>
+<td>评审前冻结的必要条件，包括阻断与证据缺失时的处理</td>
+</tr>
+<tr>
+<td>灰度</td>
+<td>在限定范围下观察，保留对照与退出机制</td>
+</tr>
+<tr>
+<td>逐家族剔除</td>
+<td>每次移除一整个意图家族重算，观察结果对样本组成的敏感性</td>
+</tr>
+</tbody>
+</table></div>
+</article></main>
+<aside class="toc"><b>本页内容</b><a href="#section-1">第一篇的关键区别</a><a href="#section-2">第二篇的读数方法</a><a href="#section-3">第三篇的评分单位</a><a href="#section-4">第四篇 · 系统评测</a><a href="#section-5">第五篇 · 试测与验收</a><a href="#main">返回顶部 ↑</a></aside>
+</div>
+<footer class="foot"><div class="shell"><span>Easy-Bench　·　从零开始学习大模型评测</span>
+<nav><a href="../../docs/start-here.html">新手指南</a><a href="../../references/">参考资料</a>
+<a href="https://benchhub.wiki/">BenchHub <svg aria-hidden="true" class="ico i-external" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M11 13l10-10M9 5H4v15h15v-5"/></svg></a><a href="https://github.com/maxwell-orange/Easy-Bench">GitHub <svg aria-hidden="true" class="ico i-external" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M11 13l10-10M9 5H4v15h15v-5"/></svg></a></nav>
+</div></footer>
+<dialog id="finder" aria-label="搜索课程"><div class="query"><svg aria-hidden="true" class="ico i-search" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></svg><input type="search" aria-label="关键词" placeholder="搜索章节、概念或问题" autocomplete="off">
+<button data-close aria-label="关闭"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="matches" aria-live="polite"></div></dialog>
+<dialog id="mobile" aria-label="课程导航"><div class="query"><a class="logo" href="../../index.html"><img src="../../assets/mark.svg" width="33" height="33" alt="">Easy-Bench</a><button data-close aria-label="关闭"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<nav><a href="../../index.html#catalog">课程目录</a><a href="../../docs/paths/">学习路线</a><a href="../../projects/part5.html">毕业项目</a><a href="../../docs/glossary/">术语表</a><a href="../../docs/start-here.html">新手指南</a><a href="https://github.com/maxwell-orange/Easy-Bench">GitHub</a></nav></dialog>
+</body></html>

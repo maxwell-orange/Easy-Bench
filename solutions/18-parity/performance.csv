@@ -1,0 +1,3 @@
+﻿mode,tasks,calls,passed,points,per_success,p95_ms,first_n,mean_first_ms,total_ms,tasks_s
+A,20,21,18,5.946,0.3303,425,19,81.05,6460,3.096
+B,20,21,17,3.193,0.1878,385,19,56.05,5700,3.509

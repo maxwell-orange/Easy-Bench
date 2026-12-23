@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Easy-Bench 中文大模型评测实战课。在线阅读 21 章教材，完成盲评、检索、多模态与智能体练习。">
+<title>框架复现、性能、成本与选型 · Easy-Bench</title>
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('easy-bench:theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
+<script defer src="../../assets/ui.js"></script>
+</head>
+<body data-root="../../" data-chapter="18">
+<a href="#main" class="skip">跳到正文</a>
+<header class="mast"><div class="shell head">
+<a class="logo" href="../../index.html"><img src="../../assets/mark.svg" width="33" height="33" alt="">Easy-Bench</a><nav class="main-links"><a href="../../index.html#catalog">课程目录</a><a href="../../docs/paths/">学习路线</a><a href="../../projects/part5.html">毕业项目</a><a href="../../docs/glossary/">术语表</a></nav>
+<div class="tools">
+<button class="open-search" aria-label="搜索课程"><svg aria-hidden="true" class="ico i-search" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+<button id="theme" aria-label="切换明暗模式"><svg aria-hidden="true" class="ico i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9.5 9.5 0 1 1 10 3a8 8 0 0 0 11 11Z"/></svg><svg aria-hidden="true" class="ico i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+<a href="https://github.com/maxwell-orange/Easy-Bench" class="github" aria-label="GitHub 仓库"><svg aria-hidden="true" class="ico i-github" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-3c-4 1.2-4-2-6-2.5m12 5.5v-4a3.5 3.5 0 0 0-1-2.4c3.3-.4 6-1.4 6-6A4.7 4.7 0 0 0 18.6 6c.3-1 .4-2.4-.1-3.6 0 0-1-.2-3.6 1.4a14 14 0 0 0-6 0C6.3 2.2 5.3 2.4 5.3 2.4 4.8 3.6 5 5 5.3 6A4.7 4.7 0 0 0 4 9.6c0 4.6 2.7 5.6 6 6A3.5 3.5 0 0 0 9 18"/></svg></a>
+<button id="mobile-nav" aria-label="打开导航"><svg aria-hidden="true" class="ico i-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></div></header>
+<div class="book-shell"><aside id="outline" aria-label="章节目录"><div class="outline-head">课程目录<button id="hide-list" aria-label="收起目录"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="progress"><span>学习进度</span><progress max="21" value="0" aria-label="完成章节"></progress><span><b data-count>0</b> / 21</span></div><nav><b>入门试学</b><a data-id="0" href="../../docs/00-start/"><span>00</span>多答对一道题，能上线吗？</a><b>第一篇 · 评测设计</b><a data-id="1" href="../../docs/01-foundations/"><span>01</span>大模型评测究竟在测什么？</a><a data-id="2" href="../../docs/02-leaderboards/"><span>02</span>读懂基准和榜单</a><a data-id="3" href="../../docs/03-rubrics/"><span>03</span>人工评测与评分标准</a><a data-id="4" href="../../docs/04-datasets/"><span>04</span>构建评测集与金标准</a><b>第二篇 · 结果分析</b><a data-id="5" href="../../docs/05-agreement/"><span>05</span>标注一致性与仲裁</a><a data-id="6" href="../../docs/06-metrics/"><span>06</span>指标、分母和聚合方式</a><a data-id="7" href="../../docs/07-uncertainty/"><span>07</span>小样本与不确定性</a><a data-id="8" href="../../docs/08-runner/"><span>08</span>搭建最小评测程序</a><b>第三篇 · 能力评测</b><a data-id="9" href="../../docs/09-constraints/"><span>09</span>指令遵循与确定性评分</a><a data-id="10" href="../../docs/10-reasoning/"><span>10</span>知识、数学与推理</a><a data-id="11" href="../../docs/11-code/"><span>11</span>代码生成与软件工程</a><a data-id="12" href="../../docs/12-judges/"><span>12</span>偏好比较与模型裁判</a><b>第四篇 · 系统诊断</b><a data-id="13" href="../../docs/13-retrieval/"><span>13</span>检索增强与长上下文</a><a data-id="14" href="../../docs/14-vision/"><span>14</span>多模态与证据定位</a><a data-id="15" href="../../docs/15-agents/"><span>15</span>工具调用与智能体</a><a data-id="16" href="../../docs/16-robustness/"><span>16</span>鲁棒性、偏差与污染</a><b>第五篇 · 项目实战</b><a data-id="17" href="../../docs/17-benchmark/"><span>17</span>设计自己的小型基准</a><a data-id="18" href="../../docs/18-parity/" aria-current="page"><span>18</span>框架复现与成本</a><a data-id="19" href="../../docs/19-acceptance/"><span>19</span>企业评测与产品验收</a><a data-id="20" href="../../docs/20-capstone/"><span>20</span>毕业设计与同行复核</a></nav></aside>
+<main id="main" class="reader">
+<div class="crumb"><button id="show-list" aria-label="查看章节目录"><svg aria-hidden="true" class="ico i-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>目录</button>项目实战　/　第 18 章　·　3 小时</div>
+<h1>框架复现、性能、成本与选型</h1><div class="tabs"><a  aria-current="page" href="../../docs/18-parity/">教材</a><a  href="../../labs/18-parity/">实验手册</a><a  href="../../solutions/18-parity/">参考解析</a><a class="practice" href="../../labs/18-parity/practice.html"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>在线练习</a></div>
+<article>
+
+<p><strong>3 小时</strong>　复算日志 60 分钟，核对框架接口 45 分钟，预算与选型 75 分钟。提交 parity-report.md 与 cost-sheet.csv。浏览器和 Python 标准库可做核心实验。选修单独安装固定版本框架，不需要模型、显卡或付费密钥。</p>
+<p>产品同事拿来两份报告。A 流程是 18/20，B 流程是 17/20。他从原文重新解析，按同一标准重新计分，B 还是 17/20，于是说「之前的评分逻辑肯定没问题」。你会同意吗？请先在纸上写下两种能够抵消的错误。</p>
+<p>先修第 06、08、09、17 章。跳读者只需打开<a href="../../solutions/18-parity/protocol.json.html">本次协议</a>和<a href="../../solutions/17-benchmark/samples.csv.html">第 17 章样本表</a>，找到 Q08。按严格规则先判断「14。」能否交给只收两个字符的接口。</p>
+<h2 id="section-1">18.1　一个评测框架到底做了哪些事</h2>
+<p>可以把流程想成五张带编号的单据。第一张是出题单，写明数据版本与抽样范围。第二张是发送给候选的实际请求。第三张记录每次尝试，原文和状态都要保留。第四张是判卷结果。第五张才是对外展示的汇总。每张单据都能沿着题号、候选、运行版本和尝试号追溯，才有机会定位差异。</p>
+<p>本章选择 EleutherAI 的 <a href="https://pypi.org/project/lm-eval/0.4.10/">lm-evaluation-harness 0.4.10</a>。选用固定版本，便于核查实际接口。读<a href="https://github.com/EleutherAI/lm-evaluation-harness/blob/v0.4.10/docs/task_guide.md">该版本任务指南</a>时，先关注任务长什么样，再看哪些步骤可以换成你自己的实现。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>流程</th>
+<th>课程里的对象</th>
+<th>框架实战如何衔接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务定义</td>
+<td>第 17 章前 20 个请求，规范短答</td>
+<td>ConfigurableTask 描述测试分区、输入、目标和评分</td>
+</tr>
+<tr>
+<td>数据适配</td>
+<td>id、prompt、target</td>
+<td>custom_dataset 在内存生成 test 数据，保留题号</td>
+</tr>
+<tr>
+<td>取响应</td>
+<td>按完整提示查已保存的原文</td>
+<td>继承 LM，实现 generate_until，找不到原提示就停止</td>
+</tr>
+<tr>
+<td>逐题评分</td>
+<td>原始串与目标相等且非空</td>
+<td>process_results 返回 exact_match，失败保留空输出</td>
+</tr>
+<tr>
+<td>汇总</td>
+<td>20 个 0/1 的算术均值</td>
+<td>evaluate 生成逐题样本和汇总，对照课程结果</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://github.com/EleutherAI/lm-evaluation-harness/blob/v0.4.10/lm_eval/api/model.py">模型接口</a>与<a href="https://github.com/EleutherAI/lm-evaluation-harness/blob/v0.4.10/lm_eval/evaluator.py">评估入口</a>是不同层。课程的适配器替换模型生成部分，实际调用框架组织任务、派发请求、评分和聚合。两个不使用的概率接口会明确报未实现。学生可以核查从 20 个输入到 20 个结果位置的过程，不需要下载任何模型。</p>
+<h3>三种「复现」的边界</h3>
+<ol>
+<li><strong>固定输出复算</strong>　给出同一批原始文本，检验解析、逐题标签和聚合是否一致。本章做到了这一层。</li>
+<li><strong>重新推理</strong>　需要真实权重或明确的服务版本、分词器、精度、模板、采样、停止符、工具和执行环境。即便随机种子相同，也要保存新输出再比对。</li>
+<li><strong>官方全量复现</strong>　还需确认官方授权数据版本、全部子任务与分区、重试策略、裁判版本、聚合权重及容许误差。只回放 20 题无法支撑这一声明。</li>
+</ol>
+<p>本章 A、B 是两条独立构造的教学流程，与第 08、20 章的候选身份无关。原始日志手工设定，不能据此比较框架速度或推断真实价格。</p>
+<h2 id="section-2">18.2　第一处差异在哪里</h2>
+<h3>对齐之前先点名</h3>
+<p>请求表共 20 个题号。两份日志各有 21 行，因为 Q03 各试了两次。B 故意按反向顺序存放。直接把两表按行拼接，第一行就会配错。只拿题号做连接，Q03 左右各两次会生成四种组合，把成本重复累计。</p>
+<p>先以题号和尝试号核对每一行唯一。按题号分组，尝试号从 1 开始，成功后不得再有重试。限流或超时允许额外尝试一次，也可以在首次失败后结束。Q03 在限流后重试，Q20 超时后结束。用最终尝试评任务，所有尝试算成本。再把两侧各 20 个最终位置按题号配对。缺号时停下补查。已知超时占一个失败位。缺日志时连是否执行都不确定，两种情形的处置不同。</p>
+<h3>一次只看一层</h3>
+<p>固定数据顺序、完整提示与系统消息、示例、换行和终止条件。真实推理另记并行度、缓存、数值精度、随机设置。接着按状态与原文、解析串、标签、汇总顺序比较。每一层找出最早不一致的位置，后续变化可以同时记录，但别当成独立根因。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>题号</th>
+<th>A 与 B 的证据</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q08</td>
+<td>原文同为「14。」。B 去掉句号，原记由 0 变 1</td>
+<td>回到两个字符的格式要求</td>
+</tr>
+<tr>
+<td>Q12</td>
+<td>A 说未确认并建议查询，B 直接说已经成功</td>
+<td>保留原文差异，另查为什么回答不同</td>
+</tr>
+<tr>
+<td>Q18</td>
+<td>原始与解析都等于一楼服务台，B 记 0</td>
+<td>查标签绑定或成绩写入，不能归咎于生成</td>
+</tr>
+<tr>
+<td>Q20</td>
+<td>两条流程都超时</td>
+<td>保留位置，首字等待为空，耗时和有记录的输入仍计成本</td>
+</tr>
+</tbody>
+</table></div>
+<p>假如只修 Q08 的句号解析，保留 Q18 的错误记分，B 会从 17/20 降到 16/20。再把原文与目标重新逐一比对，Q18 恢复一分，回到 17/20。两条改动的和为零。这正是开头的陷阱。经过统一，A 和 B 的通过差只剩 Q12。原始响应变化可以确认，变化由哪项推理参数引起仍然未知。</p>
+<h2 id="section-3">18.3　等待、吞吐和成本</h2>
+<h3>先画一条时间线</h3>
+<p>首个输出等待（Time to First Token，TTFT）指从提交到看到第一个输出单元的等待。可见首字、首个 token 和首个网络事件在真实流式系统里未必是同一时刻。本章用模拟的第一段可见输出。端到端耗时从任务首次提交到最终结束，包含重试等待。失败也有结束时间。</p>
+<p>A 的 Q03 首次请求 120 ms 后被限流，等待 90 ms，再次调用用了 215 ms，第二次开始后 56 ms 见到首字。用户实际等首字 120 + 90 + 56 = 266 ms，等到完成是 425 ms。把首字和完整调用再次相加会重复。Q20 没有首字，若填零，会把失败系统描绘成响应很快。</p>
+<p>本章采用最近秩计算第 95 百分位数（P95）。将 20 个任务耗时从小到大排列，取向上取整的 20 × 0.95，即第 19 个。第 20 个 1500 ms 超时不决定本次 P95。样本少时只改变一两个任务就可能显著移动这个位置，必须另列超时次数和最大值。</p>
+<p><strong>吞吐</strong>是单位墙钟时间内结束的任务数。课堂设并发 1、无缓存、任务连续串行，A 共 6460 ms，即每秒约 3.096 个结束的任务。若按成功任务算则是 18/6.46。并发时请求时间重叠，要用整批结束减整批开始。命中缓存的样本也应分开标记。</p>
+<h3>按所有尝试付钱，按真正成功摊账</h3>
+<p>本课用虚拟点数。每千个记录的输入单位与输出单位，A 分别收 2、6 点，B 收 1、4 点。单位来自固定日志，不能把中文字数换算成真实 token 账单。</p>
+<ul>
+<li>每题毫点 = 全部输入单位 × 输入费率 + 全部输出单位 × 输出费率。1000 毫点为 1 点。</li>
+<li>总支出 = 所有题的毫点求和 ÷ 1000。保留整数到最后，避免逐题四舍五入。</li>
+<li>每成功任务成本 = 总支出 ÷ 严格成功任务数。没有成功时标记不可计算。</li>
+</ul>
+<p>A 的 Q03 两次共输入 206，输出 13，费用为 206 × 2 + 13 × 6 = 490 毫点。它只贡献一次成功。给没有成功的 Q20 免单，也会低估支出，因为给定记录里已经有输入消耗。</p>
+<h3>把选型问题交还负责人</h3>
+<p>B 的单次成功平均点数较少，Q12 却是错误确认。若确认凭据是硬性要求，低价无法消除这条风险。先核对业务底线，再比较达到底线的方案。对外部模型还要核实产品名、开放阶段、实际配置及报告时间。用<a href="https://benchhub.wiki/vendors">厂商模型榜</a>、<a href="https://benchhub.wiki/models">型号检索</a>和<a href="https://benchhub.wiki/reports">评测报告</a>完成 B7，不能把某个型号的成绩挪给同厂最近公布的另一个型号。</p>
+<p><strong>交付</strong>　两条管线的差异位置、统一判分表、成本和时间分母、允许使用的复现表述。下一章把这些约束写成事前可执行的验收门槛。</p>
+
+</article><div class="pager"><a href="../../docs/17-benchmark/"><svg aria-hidden="true" class="ico i-left" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7 7-7-7 7-7"/></svg>上一章</a><button id="mark"><svg aria-hidden="true" class="ico i-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 6"/></svg><span>标记完成</span></button><a href="../../docs/19-acceptance/">下一章<svg aria-hidden="true" class="ico i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><p id="save-note" class="notice">进度仅在当前浏览器保存。练习答案请在练习页导出。</p></main>
+<aside class="toc"><b>本页内容</b><a href="#section-1">18.1　一个评测框架到底做了哪些事</a><a href="#section-2">18.2　第一处差异在哪里</a><a href="#section-3">18.3　等待、吞吐和成本</a><a href="#main">返回顶部 ↑</a></aside>
+</div>
+<footer class="foot"><div class="shell"><span>Easy-Bench　·　从零开始学习大模型评测</span>
+<nav><a href="../../docs/start-here.html">新手指南</a><a href="../../references/">参考资料</a>
+<a href="https://benchhub.wiki/">BenchHub <svg aria-hidden="true" class="ico i-external" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M11 13l10-10M9 5H4v15h15v-5"/></svg></a><a href="https://github.com/maxwell-orange/Easy-Bench">GitHub <svg aria-hidden="true" class="ico i-external" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M11 13l10-10M9 5H4v15h15v-5"/></svg></a></nav>
+</div></footer>
+<dialog id="finder" aria-label="搜索课程"><div class="query"><svg aria-hidden="true" class="ico i-search" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></svg><input type="search" aria-label="关键词" placeholder="搜索章节、概念或问题" autocomplete="off">
+<button data-close aria-label="关闭"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="matches" aria-live="polite"></div></dialog>
+<dialog id="mobile" aria-label="课程导航"><div class="query"><a class="logo" href="../../index.html"><img src="../../assets/mark.svg" width="33" height="33" alt="">Easy-Bench</a><button data-close aria-label="关闭"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<nav><a href="../../index.html#catalog">课程目录</a><a href="../../docs/paths/">学习路线</a><a href="../../projects/part5.html">毕业项目</a><a href="../../docs/glossary/">术语表</a><a href="../../docs/start-here.html">新手指南</a><a href="https://github.com/maxwell-orange/Easy-Bench">GitHub</a></nav></dialog>
+</body></html>

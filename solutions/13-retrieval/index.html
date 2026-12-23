@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Easy-Bench 中文大模型评测实战课。在线阅读 21 章教材，完成盲评、检索、多模态与智能体练习。">
+<title>第 13 章答案 · 先定位责任环节 · Easy-Bench</title>
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('easy-bench:theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
+<script defer src="../../assets/ui.js"></script>
+</head>
+<body data-root="../../" data-chapter="13">
+<a href="#main" class="skip">跳到正文</a>
+<header class="mast"><div class="shell head">
+<a class="logo" href="../../index.html"><img src="../../assets/mark.svg" width="33" height="33" alt="">Easy-Bench</a><nav class="main-links"><a href="../../index.html#catalog">课程目录</a><a href="../../docs/paths/">学习路线</a><a href="../../projects/part5.html">毕业项目</a><a href="../../docs/glossary/">术语表</a></nav>
+<div class="tools">
+<button class="open-search" aria-label="搜索课程"><svg aria-hidden="true" class="ico i-search" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+<button id="theme" aria-label="切换明暗模式"><svg aria-hidden="true" class="ico i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9.5 9.5 0 1 1 10 3a8 8 0 0 0 11 11Z"/></svg><svg aria-hidden="true" class="ico i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+<a href="https://github.com/maxwell-orange/Easy-Bench" class="github" aria-label="GitHub 仓库"><svg aria-hidden="true" class="ico i-github" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-3c-4 1.2-4-2-6-2.5m12 5.5v-4a3.5 3.5 0 0 0-1-2.4c3.3-.4 6-1.4 6-6A4.7 4.7 0 0 0 18.6 6c.3-1 .4-2.4-.1-3.6 0 0-1-.2-3.6 1.4a14 14 0 0 0-6 0C6.3 2.2 5.3 2.4 5.3 2.4 4.8 3.6 5 5 5.3 6A4.7 4.7 0 0 0 4 9.6c0 4.6 2.7 5.6 6 6A3.5 3.5 0 0 0 9 18"/></svg></a>
+<button id="mobile-nav" aria-label="打开导航"><svg aria-hidden="true" class="ico i-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></div></header>
+<div class="book-shell"><aside id="outline" aria-label="章节目录"><div class="outline-head">课程目录<button id="hide-list" aria-label="收起目录"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="progress"><span>学习进度</span><progress max="21" value="0" aria-label="完成章节"></progress><span><b data-count>0</b> / 21</span></div><nav><b>入门试学</b><a data-id="0" href="../../docs/00-start/"><span>00</span>多答对一道题，能上线吗？</a><b>第一篇 · 评测设计</b><a data-id="1" href="../../docs/01-foundations/"><span>01</span>大模型评测究竟在测什么？</a><a data-id="2" href="../../docs/02-leaderboards/"><span>02</span>读懂基准和榜单</a><a data-id="3" href="../../docs/03-rubrics/"><span>03</span>人工评测与评分标准</a><a data-id="4" href="../../docs/04-datasets/"><span>04</span>构建评测集与金标准</a><b>第二篇 · 结果分析</b><a data-id="5" href="../../docs/05-agreement/"><span>05</span>标注一致性与仲裁</a><a data-id="6" href="../../docs/06-metrics/"><span>06</span>指标、分母和聚合方式</a><a data-id="7" href="../../docs/07-uncertainty/"><span>07</span>小样本与不确定性</a><a data-id="8" href="../../docs/08-runner/"><span>08</span>搭建最小评测程序</a><b>第三篇 · 能力评测</b><a data-id="9" href="../../docs/09-constraints/"><span>09</span>指令遵循与确定性评分</a><a data-id="10" href="../../docs/10-reasoning/"><span>10</span>知识、数学与推理</a><a data-id="11" href="../../docs/11-code/"><span>11</span>代码生成与软件工程</a><a data-id="12" href="../../docs/12-judges/"><span>12</span>偏好比较与模型裁判</a><b>第四篇 · 系统诊断</b><a data-id="13" href="../../docs/13-retrieval/" aria-current="page"><span>13</span>检索增强与长上下文</a><a data-id="14" href="../../docs/14-vision/"><span>14</span>多模态与证据定位</a><a data-id="15" href="../../docs/15-agents/"><span>15</span>工具调用与智能体</a><a data-id="16" href="../../docs/16-robustness/"><span>16</span>鲁棒性、偏差与污染</a><b>第五篇 · 项目实战</b><a data-id="17" href="../../docs/17-benchmark/"><span>17</span>设计自己的小型基准</a><a data-id="18" href="../../docs/18-parity/"><span>18</span>框架复现与成本</a><a data-id="19" href="../../docs/19-acceptance/"><span>19</span>企业评测与产品验收</a><a data-id="20" href="../../docs/20-capstone/"><span>20</span>毕业设计与同行复核</a></nav></aside>
+<main id="main" class="reader">
+<div class="crumb"><button id="show-list" aria-label="查看章节目录"><svg aria-hidden="true" class="ico i-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>目录</button>系统诊断　/　第 13 章　·　4 小时</div>
+<h1>第 13 章答案 · 先定位责任环节</h1><div class="tabs"><a  href="../../docs/13-retrieval/">教材</a><a  href="../../labs/13-retrieval/">实验手册</a><a  aria-current="page" href="../../solutions/13-retrieval/">参考解析</a><a class="practice" href="../../labs/13-retrieval/practice.html"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>在线练习</a></div>
+<article>
+<p><a href="../../docs/13-retrieval/index.html">理论教材</a>　·　<a href="../../labs/13-retrieval/practice.html">互动页</a>　·　<a href="../../labs/13-retrieval/index.html">回实验手册</a></p>
+<p><a href="worksheet.csv.html">原判与依据</a> · <a href="rankings.csv.html">原始排名</a> · <a href="retrieval-trace.csv.html">36 条回放</a> · <a href="claim-evidence.csv.html">逐条证据</a> · <a href="diagnosis.html">诊断树</a></p>
+<h2 id="section-1">一　复算检索与回答</h2>
+<p>默认只对前十题计算检索。R05 无命中，R09 只找到一半，其余八道全部找齐。因此 Hit@3 = 9/10，平均 Recall@3 = (8 + 0.5)/10 = 85%。R06、R10 第一篇有效证据都在第二位，另有七题第一位即命中。MRR@3 = (7 + 0.5 + 0.5)/10 = 80%。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>检索条件</th>
+<th style="text-align:right">命中</th>
+<th style="text-align:right">平均召回</th>
+<th style="text-align:right">平均倒数排名</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始前 1 篇</td>
+<td style="text-align:right">70%</td>
+<td style="text-align:right">60%</td>
+<td style="text-align:right">70%</td>
+</tr>
+<tr>
+<td>原始前 3 篇</td>
+<td style="text-align:right">90%</td>
+<td style="text-align:right">85%</td>
+<td style="text-align:right">80%</td>
+</tr>
+<tr>
+<td>仅现行前 1 篇</td>
+<td style="text-align:right">80%</td>
+<td style="text-align:right">70%</td>
+<td style="text-align:right">80%</td>
+</tr>
+<tr>
+<td>仅现行前 3 篇</td>
+<td style="text-align:right">90%</td>
+<td style="text-align:right">85%</td>
+<td style="text-align:right">85%</td>
+</tr>
+</tbody>
+</table></div>
+<p>无文档组只有 R02、R07 正确，计 2/12。原始检索组 R01、R02、R04、R07、R08、R10、R11 共 7/12。人工供证组 12/12。后者是模拟的理想处理。原始组 12 条事实中有 8 条得到上下文支持，11 条给了引用，7 条引用正确。分别得到 66.67%、91.67% 引用覆盖和 63.64% 引用准确。</p>
+<h2 id="section-2">二　定位失败</h2>
+<ul>
+<li>R03 的 D2 已在首位，回答违反其中的预约例外。R04 数值正确，但把自习室预约规则错指到借阅通知。</li>
+<li>R05 检索为空。换成含「闭架」的查询后 D4 升到首位。程序只证实检索改变了，不能替新上下文捏造回答。</li>
+<li>R06 引用的 D7 已失效，新规定为 6 人。打开日期过滤后 D6 排第一。</li>
+<li>R09 命中 1、召回 0.5、倒数排名 1。遗漏 D5 的二楼失物处登记。现有一句得到支持，也不能抵消漏答。</li>
+<li>R11 明确拒绝猜测，R12 凭空给出 30 天。合理拒答 1/2。只看事实支持度会漏掉拒答是否恰当和必要信息有没有说全。</li>
+</ul>
+<h2 id="section-3">三　位置实验与复核条件</h2>
+<p>首中尾分别看到、漏掉、看到。对 5、9、17 段都取正中，边缘阅读器都看不到。位置实验排除了输入总字符数不同的解释。改变长度后中间仍漏掉，不能断言所有长文本模型都如此。</p>
+<p>若业务要求每条事实必须附有效引用，可在任务正确之外增加「每条实际断言都有正确引用」条件。这样 R04 不能交付。请明确原始任务正确率仍保留，新增的交付率为 6/12，合理拒答允许无引用。</p>
+<h2 id="section-4">四　找错与迁移</h2>
+<p>查榜时给两个基准各做一张证据卡。把<a href="https://huggingface.co/datasets/zai-org/LongBench-v2">长文本任务 LongBench v2 的数据卡</a>和<a href="https://huggingface.co/datasets/galileo-ai/ragbench">检索增强任务 RAGBench 的数据卡</a>分别放到对应卡片的「原站材料」栏。再打开实验手册中的两个 BenchHub 入口，记下查阅日期、模型版本、子任务、指标和评测条件。原站能看到题目，不能据此推断本站一定收录了该模型的成绩。</p>
+<p>举例说，如果看得到原站数据卡，却在本站找不到同一模型、同一条件的成绩，就写「原站有数据卡，本站本次检索未见同条件成绩，分数留空」。如果完全离线，两栏都填「未查」，保留待查链接。只有查到明确报告的零分，才可以写 0。</p>
+<p>过滤让 R06 的首位命中从 0 变 1，原始 top 3 里其实已经有 D6。没有过滤后的新回答，整题成功数仍然只能报原来的 7/12。比如春季套餐 12 元，秋季起 15 元。固定秋季的提问，保留过滤前后的候选、实际输入、回答和引用，分别判金额与依据。也可用有明确生效日期的其他政策，关键是有两次独立输出才比较回答质量。</p>
+<p><a href="../../docs/14-vision/index.html">进入第 14 章</a></p>
+</article><div class="pager"><a href="../../docs/12-judges/"><svg aria-hidden="true" class="ico i-left" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7 7-7-7 7-7"/></svg>上一章</a><button id="mark"><svg aria-hidden="true" class="ico i-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 6"/></svg><span>标记完成</span></button><a href="../../docs/14-vision/">下一章<svg aria-hidden="true" class="ico i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><p id="save-note" class="notice">进度仅在当前浏览器保存。练习答案请在练习页导出。</p></main>
+<aside class="toc"><b>本页内容</b><a href="#section-1">一　复算检索与回答</a><a href="#section-2">二　定位失败</a><a href="#section-3">三　位置实验与复核条件</a><a href="#section-4">四　找错与迁移</a><a href="#main">返回顶部 ↑</a></aside>
+</div>
+<footer class="foot"><div class="shell"><span>Easy-Bench　·　从零开始学习大模型评测</span>
+<nav><a href="../../docs/start-here.html">新手指南</a><a href="../../references/">参考资料</a>
+<a href="https://benchhub.wiki/">BenchHub <svg aria-hidden="true" class="ico i-external" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M11 13l10-10M9 5H4v15h15v-5"/></svg></a><a href="https://github.com/maxwell-orange/Easy-Bench">GitHub <svg aria-hidden="true" class="ico i-external" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M11 13l10-10M9 5H4v15h15v-5"/></svg></a></nav>
+</div></footer>
+<dialog id="finder" aria-label="搜索课程"><div class="query"><svg aria-hidden="true" class="ico i-search" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></svg><input type="search" aria-label="关键词" placeholder="搜索章节、概念或问题" autocomplete="off">
+<button data-close aria-label="关闭"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="matches" aria-live="polite"></div></dialog>
+<dialog id="mobile" aria-label="课程导航"><div class="query"><a class="logo" href="../../index.html"><img src="../../assets/mark.svg" width="33" height="33" alt="">Easy-Bench</a><button data-close aria-label="关闭"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<nav><a href="../../index.html#catalog">课程目录</a><a href="../../docs/paths/">学习路线</a><a href="../../projects/part5.html">毕业项目</a><a href="../../docs/glossary/">术语表</a><a href="../../docs/start-here.html">新手指南</a><a href="https://github.com/maxwell-orange/Easy-Bench">GitHub</a></nav></dialog>
+</body></html>

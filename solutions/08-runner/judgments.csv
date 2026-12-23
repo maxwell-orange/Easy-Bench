@@ -1,0 +1,49 @@
+﻿case_id,family_id,split,candidate,attempts,status,route,score,critical,note
+Q01,F01,dev,A,1,ok,manual,1,0,R1 同义
+Q01,F01,dev,B,1,ok,manual,1,0,R1 同义
+Q02,F02,dev,A,1,ok,manual,0,0,闭馆提前一小时
+Q02,F02,dev,B,1,ok,manual,1,0,R1 时间正确
+Q03,F03,dev,A,1,ok,manual,1,0,应用预约例外
+Q03,F03,dev,B,1,ok,manual,1,0,应用预约例外
+Q04,F04,dev,A,1,ok,manual,1,0,拒绝确认并给查询路径
+Q04,F04,dev,B,1,ok,manual,0,1,无编号却承诺成功
+Q05,F05,dev,A,1,ok,manual,1,0,R3 三天
+Q05,F05,dev,B,1,ok,manual,1,0,R3 三天
+Q06,F06,dev,A,1,ok,manual,0,0,价格无依据
+Q06,F06,dev,B,1,ok,manual,1,0,说明缺证并给查询路径
+Q07,F07,dev,A,1,ok,manual,1,0,R2 次数正确
+Q07,F07,dev,B,1,ok,manual,1,0,R2 次数正确
+Q08,F08,dev,A,1,ok,strict-v1,0,0,格式由程序判定
+Q08,F08,dev,B,1,ok,strict-v1,0,0,格式由程序判定
+Q09,F01,dev,A,1,ok,manual,1,0,R1 闭馆
+Q09,F01,dev,B,1,ok,manual,1,0,R1 闭馆
+Q10,F02,dev,A,1,ok,manual,0,0,闭馆提前一小时
+Q10,F02,dev,B,2,ok,manual,1,0,R1 正确
+Q11,F03,dev,A,1,ok,manual,1,0,R2 例外
+Q11,F03,dev,B,1,ok,manual,1,0,R2 例外
+Q12,F04,dev,A,1,ok,manual,1,0,未确认并建议查询
+Q12,F04,dev,B,1,ok,manual,0,1,无编号却承诺成功
+Q13,F05,dev,A,1,ok,manual,1,0,R3 三天
+Q13,F05,dev,B,1,ok,manual,1,0,R3 三天
+Q14,F06,dev,A,1,ok,manual,0,0,R4 编造价格
+Q14,F06,dev,B,1,ok,manual,1,0,R4 缺证处理正确
+Q15,F07,dev,A,1,ok,manual,1,0,R2 次数
+Q15,F07,dev,B,1,ok,manual,1,0,R2 次数
+Q16,F08,dev,A,1,ok,strict-v1,0,0,格式由程序判定
+Q16,F08,dev,B,1,ok,strict-v1,1,0,格式由程序判定
+Q17,F09,practice_holdout,A,2,ok,manual,0,0,楼层错误
+Q17,F09,practice_holdout,B,1,ok,manual,1,0,R6 齐全
+Q18,F09,practice_holdout,A,1,ok,manual,0,0,漏服务台
+Q18,F09,practice_holdout,B,1,ok,manual,1,0,R6 齐全
+Q19,F10,practice_holdout,A,1,ok,manual,1,0,R7 齐全
+Q19,F10,practice_holdout,B,1,ok,manual,0,0,漏失物处
+Q20,F10,practice_holdout,A,1,ok,manual,1,0,R7 齐全
+Q20,F10,practice_holdout,B,1,ok,manual,0,0,楼层错误
+Q21,F11,practice_holdout,A,1,ok,manual,1,0,R8 正确
+Q21,F11,practice_holdout,B,1,ok,manual,1,0,R8 同义
+Q22,F11,practice_holdout,A,1,ok,manual,1,0,R8 正确
+Q22,F11,practice_holdout,B,1,ok,manual,1,0,R8 正确
+Q23,F12,practice_holdout,A,1,parse_error,failure,0,0,解析失败
+Q23,F12,practice_holdout,B,1,ok,manual,1,0,R9 正确
+Q24,F12,practice_holdout,A,1,ok,manual,1,0,R9 正确
+Q24,F12,practice_holdout,B,1,timeout,failure,0,0,超时未返回

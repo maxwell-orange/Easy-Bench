@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Easy-Bench 中文大模型评测实战课。在线阅读 21 章教材，完成盲评、检索、多模态与智能体练习。">
+<title>实验 07 · 两种抽签，一份配对差 · Easy-Bench</title>
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('easy-bench:theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
+<script defer src="../../assets/ui.js"></script>
+</head>
+<body data-root="../../" data-chapter="7">
+<a href="#main" class="skip">跳到正文</a>
+<header class="mast"><div class="shell head">
+<a class="logo" href="../../index.html"><img src="../../assets/mark.svg" width="33" height="33" alt="">Easy-Bench</a><nav class="main-links"><a href="../../index.html#catalog">课程目录</a><a href="../../docs/paths/">学习路线</a><a href="../../projects/part5.html">毕业项目</a><a href="../../docs/glossary/">术语表</a></nav>
+<div class="tools">
+<button class="open-search" aria-label="搜索课程"><svg aria-hidden="true" class="ico i-search" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+<button id="theme" aria-label="切换明暗模式"><svg aria-hidden="true" class="ico i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9.5 9.5 0 1 1 10 3a8 8 0 0 0 11 11Z"/></svg><svg aria-hidden="true" class="ico i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+<a href="https://github.com/maxwell-orange/Easy-Bench" class="github" aria-label="GitHub 仓库"><svg aria-hidden="true" class="ico i-github" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-3c-4 1.2-4-2-6-2.5m12 5.5v-4a3.5 3.5 0 0 0-1-2.4c3.3-.4 6-1.4 6-6A4.7 4.7 0 0 0 18.6 6c.3-1 .4-2.4-.1-3.6 0 0-1-.2-3.6 1.4a14 14 0 0 0-6 0C6.3 2.2 5.3 2.4 5.3 2.4 4.8 3.6 5 5 5.3 6A4.7 4.7 0 0 0 4 9.6c0 4.6 2.7 5.6 6 6A3.5 3.5 0 0 0 9 18"/></svg></a>
+<button id="mobile-nav" aria-label="打开导航"><svg aria-hidden="true" class="ico i-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></div></header>
+<div class="book-shell"><aside id="outline" aria-label="章节目录"><div class="outline-head">课程目录<button id="hide-list" aria-label="收起目录"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="progress"><span>学习进度</span><progress max="21" value="0" aria-label="完成章节"></progress><span><b data-count>0</b> / 21</span></div><nav><b>入门试学</b><a data-id="0" href="../../docs/00-start/"><span>00</span>多答对一道题，能上线吗？</a><b>第一篇 · 评测设计</b><a data-id="1" href="../../docs/01-foundations/"><span>01</span>大模型评测究竟在测什么？</a><a data-id="2" href="../../docs/02-leaderboards/"><span>02</span>读懂基准和榜单</a><a data-id="3" href="../../docs/03-rubrics/"><span>03</span>人工评测与评分标准</a><a data-id="4" href="../../docs/04-datasets/"><span>04</span>构建评测集与金标准</a><b>第二篇 · 结果分析</b><a data-id="5" href="../../docs/05-agreement/"><span>05</span>标注一致性与仲裁</a><a data-id="6" href="../../docs/06-metrics/"><span>06</span>指标、分母和聚合方式</a><a data-id="7" href="../../docs/07-uncertainty/" aria-current="page"><span>07</span>小样本与不确定性</a><a data-id="8" href="../../docs/08-runner/"><span>08</span>搭建最小评测程序</a><b>第三篇 · 能力评测</b><a data-id="9" href="../../docs/09-constraints/"><span>09</span>指令遵循与确定性评分</a><a data-id="10" href="../../docs/10-reasoning/"><span>10</span>知识、数学与推理</a><a data-id="11" href="../../docs/11-code/"><span>11</span>代码生成与软件工程</a><a data-id="12" href="../../docs/12-judges/"><span>12</span>偏好比较与模型裁判</a><b>第四篇 · 系统诊断</b><a data-id="13" href="../../docs/13-retrieval/"><span>13</span>检索增强与长上下文</a><a data-id="14" href="../../docs/14-vision/"><span>14</span>多模态与证据定位</a><a data-id="15" href="../../docs/15-agents/"><span>15</span>工具调用与智能体</a><a data-id="16" href="../../docs/16-robustness/"><span>16</span>鲁棒性、偏差与污染</a><b>第五篇 · 项目实战</b><a data-id="17" href="../../docs/17-benchmark/"><span>17</span>设计自己的小型基准</a><a data-id="18" href="../../docs/18-parity/"><span>18</span>框架复现与成本</a><a data-id="19" href="../../docs/19-acceptance/"><span>19</span>企业评测与产品验收</a><a data-id="20" href="../../docs/20-capstone/"><span>20</span>毕业设计与同行复核</a></nav></aside>
+<main id="main" class="reader">
+<div class="crumb"><button id="show-list" aria-label="查看章节目录"><svg aria-hidden="true" class="ico i-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>目录</button>结果分析　/　第 07 章　·　3 小时</div>
+<h1>实验 07 · 两种抽签，一份配对差</h1><div class="tabs"><a  href="../../docs/07-uncertainty/">教材</a><a  aria-current="page" href="../../labs/07-uncertainty/">实验手册</a><a  href="../../solutions/07-uncertainty/">参考解析</a><a class="practice" href="../../labs/07-uncertainty/practice.html"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>在线练习</a></div>
+<article>
+<p><a href="../../docs/07-uncertainty/index.html">理论教材</a>　·　<a href="practice.html">互动页</a>　·　<a href="https://github.com/maxwell-orange/Easy-Bench/blob/main/labs/07-uncertainty/run.py">实验代码</a>　·　<a href="../index.html">共用操作说明</a></p>
+<h2 id="section-1">热身　从 M 系列表过渡到 Q 系列</h2>
+<p>打开<a href="../../data/fixtures/06-events.csv.html">上一章的事件表</a>。将实际任务成功列作为原策略，将「总是拒绝且应拒时能提供完整指引」作为假设新策略。按原表顺序，在 H2 输入 <code>=D2-F2</code> 并向下填满 12 行。列出 +1 和 −1 的题号。对照<a href="../06-metrics/index.html">上一章实验</a>的 <code>all_decline</code>，解释能否把这次假设算作调用了另一个模型。随后单独打开 Q 系列表，不追加 M 系列数据。</p>
+<h2 id="section-2">A　表格复核</h2>
+<ol>
+<li>在<a href="practice.html">离线页</a>填写试学八题的四格。打开<a href="../../data/fixtures/07-pairs.csv.html">60 对逐题结果</a>。新增一列 <code>delta</code>，每行计算 <code>=E2-D2</code>。先看前 8 行，再对全部 60 行求和。</li>
+<li>建一份按家族汇总的小表。A 列填 F01～F30，B 列用 <code>=SUMIF(逐题!B$2:B$61,A2,逐题!F$2:F$61)</code> 计算家族净增，C 列用 <code>=COUNTIF(逐题!B$2:B$61,A2)</code> 记录家族大小。将原始工作表命名为「逐题」。</li>
+<li>打开<a href="../../data/fixtures/07-indices.csv.html">预生成索引</a>，只包含编号，未提供本轮结果。在 ids 列按空格拆分。选取家族第 1 轮，将抽中的 30 个编号纵向粘贴到新表 A2～A31。用 <code>=VLOOKUP(A2,家族!A$2:C$31,2,FALSE)</code> 查净增，用同一公式把列号换成 3 查题量。先将家族小表命名为「家族」。重复编号要重复算。</li>
+<li>用 <code>=SUM(B2:B31)/SUM(C2:C31)</code> 计算该轮平均差，再乘以 100 写为百分点。复算家族前三轮。按题的索引用题号查 F 列差值，每轮分母 60。公式中的逗号可按软件区域设置调整。</li>
+</ol>
+<h2 id="section-3">B　程序和互动页</h2>
+<pre><code class="language-bash">python labs/07-uncertainty/run.py --demo --out work/resample07
+python labs/07-uncertainty/run.py --seed 112 --reps 500
+</code></pre>
+<p>固定包支持 <code>--pairs</code> 指定其他表，字段为 <code>case_id,family_id,topic,a,b</code>，每一行是两份 0/1 结果。输出 <code>draws.csv</code> 保存两种方法各前三轮，<code>paired-diff.md</code> 保存核心结果。点击互动页的「运行实验」，展开各轮索引。把报告另存副本，补齐<a href="../../templates/paired-diff.html">模板中的证据边界</a>。比较种子变化前后的点估计和区间。</p>
+<pre><code class="language-python">import sys
+sys.path.insert(0, "src")
+from easy_bench.part2.paired import pairs, units, bootstrap
+rows = pairs()
+print(units(rows, "family_id")[:4])
+lo, hi, trace = bootstrap(rows, "family_id")
+print(round(lo, 2), round(hi, 2))
+print([(r["net"], r["denominator"]) for r in trace])
+</code></pre>
+<p>阅读<a href="https://github.com/maxwell-orange/Easy-Bench/blob/main/src/easy_bench/part2/paired.py">抽样实现</a>。先构造家族净增与分母，再整组抽签。默认保留前三轮索引，便于手算。</p>
+<h2 id="section-4">C　加练与自测</h2>
+<ol>
+<li>在一个家族中，第一题从 0 变 1，第二题仍为 0。该家族被抽中三次，贡献多少净增与题数？</li>
+<li>若把原始八题复制 100 次再按题独立抽样，会低估哪种不确定性？</li>
+<li>假设同一条固定请求下，三次独立生成的通过标签为 1、0、1。写下该题的观察成功率，以及你还不能对其他问题推断的内容。如果没有真实接口，使用这三条假设记录，不宣称做了推理。</li>
+<li>查到一个榜单只给两个总分。为了做配对区间，至少还需要哪些记录？</li>
+</ol>
+<p><a href="../../solutions/07-uncertainty/index.html">交卷后核对</a> · <a href="../../docs/08-runner/index.html">进入第 08 章</a></p>
+</article><div class="pager"><a href="../../docs/06-metrics/"><svg aria-hidden="true" class="ico i-left" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7 7-7-7 7-7"/></svg>上一章</a><button id="mark"><svg aria-hidden="true" class="ico i-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 6"/></svg><span>标记完成</span></button><a href="../../docs/08-runner/">下一章<svg aria-hidden="true" class="ico i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><p id="save-note" class="notice">进度仅在当前浏览器保存。练习答案请在练习页导出。</p></main>
+<aside class="toc"><b>本页内容</b><a href="#section-1">热身　从 M 系列表过渡到 Q 系列</a><a href="#section-2">A　表格复核</a><a href="#section-3">B　程序和互动页</a><a href="#section-4">C　加练与自测</a><a href="#main">返回顶部 ↑</a></aside>
+</div>
+<footer class="foot"><div class="shell"><span>Easy-Bench　·　从零开始学习大模型评测</span>
+<nav><a href="../../docs/start-here.html">新手指南</a><a href="../../references/">参考资料</a>
+<a href="https://benchhub.wiki/">BenchHub <svg aria-hidden="true" class="ico i-external" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M11 13l10-10M9 5H4v15h15v-5"/></svg></a><a href="https://github.com/maxwell-orange/Easy-Bench">GitHub <svg aria-hidden="true" class="ico i-external" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M11 13l10-10M9 5H4v15h15v-5"/></svg></a></nav>
+</div></footer>
+<dialog id="finder" aria-label="搜索课程"><div class="query"><svg aria-hidden="true" class="ico i-search" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></svg><input type="search" aria-label="关键词" placeholder="搜索章节、概念或问题" autocomplete="off">
+<button data-close aria-label="关闭"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="matches" aria-live="polite"></div></dialog>
+<dialog id="mobile" aria-label="课程导航"><div class="query"><a class="logo" href="../../index.html"><img src="../../assets/mark.svg" width="33" height="33" alt="">Easy-Bench</a><button data-close aria-label="关闭"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<nav><a href="../../index.html#catalog">课程目录</a><a href="../../docs/paths/">学习路线</a><a href="../../projects/part5.html">毕业项目</a><a href="../../docs/glossary/">术语表</a><a href="../../docs/start-here.html">新手指南</a><a href="https://github.com/maxwell-orange/Easy-Bench">GitHub</a></nav></dialog>
+</body></html>

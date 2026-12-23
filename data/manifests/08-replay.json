@@ -1,0 +1,23 @@
+{
+  "mode": "offline-replay",
+  "data_version": "qinghe-04-v1",
+  "prompt_version": "library-v1",
+  "candidates": [
+    "A",
+    "B"
+  ],
+  "model_versions": {
+    "A": "模拟旧版",
+    "B": "模拟新版"
+  },
+  "sampling": "未知",
+  "context_budget": "未知",
+  "tool_budget": "未知",
+  "max_attempts": 2,
+  "retry_on": [
+    "rate_limit",
+    "timeout"
+  ],
+  "format_policy": "strict-v1",
+  "manual_policy": "binary-v1"
+}

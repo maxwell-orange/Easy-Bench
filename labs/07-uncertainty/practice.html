@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Easy-Bench 07 · 同一批结果，两种抽法</title>
+<style>
+:root{--ink:#173d35;--green:#0b6754;--faint:#526961;--line:#d8e0d6;--white:#fffefa;--coral:#a9471a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f5f5ee;color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+h1,h2,h3,p{margin:0} h1,h2{line-height:1.35;letter-spacing:-.025em}
+h1{font-size:clamp(25px,3vw,34px);margin:6px 0}
+h2{font-size:clamp(20px,2.2vw,24px);margin:7px 0 16px}
+h3,summary{font-size:16px;font-weight:700}
+main,.bar{max-width:1110px;margin:auto;padding:0 25px}
+header{background:#123d35;color:#fff}
+.bar,.brand,.line,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar{min-height:64px;font-size:14px}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.45px}
+.brand svg{width:29px}
+.intro{margin:28px 0 22px}
+small,.muted,footer{font-size:14px;color:var(--faint)}
+.tag{font:700 13px/1.6 ui-monospace,monospace;color:var(--green);letter-spacing:.05em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;align-items:start;gap:20px}
+article,aside{border-radius:16px;border:1px solid var(--line);min-width:0;padding:25px;background:var(--white)}
+aside{background:#eaf0e5;padding:18px}
+summary{cursor:pointer}
+aside p{font-size:14px;margin-top:13px}
+aside p+p{padding-top:11px;border-top:1px solid #d6dfcf}
+button,textarea{font:inherit;color:inherit;border:1px solid #c3d0c7;padding:9px 15px;border-radius:9px;background:var(--white)}
+button{font-weight:620;cursor:pointer;font-size:15px;min-height:43px}
+button:disabled{opacity:.5;cursor:default}
+button:hover:enabled{border-color:var(--green);background:#edf4ec}
+button.primary,button[aria-pressed=true],nav button[aria-current=step]{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover:enabled,button[aria-pressed=true]:hover,nav button[aria-current=step]:hover{background:#0d493f}
+:focus-visible{outline:3px solid #db8644;outline-offset:2px}
+#paper{container-type:inline-size}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:21px}
+nav[data-size="15"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+@container (min-width:540px){nav[data-size="12"]{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@container (min-width:668px){nav[data-size="15"]{grid-template-columns:repeat(15,minmax(0,1fr))}}
+nav button{font:650 13px ui-monospace,monospace;padding:4px 1px;min-height:37px;position:relative}
+nav .done{background:#e1eee2;color:#195c48;border-color:#b8d7c3}
+nav .done:after{content:"✓";position:absolute;right:1px;top:1px;font-size:10px}
+#panels,#choices{display:flex;gap:10px;flex-wrap:wrap}
+.panel{flex:1 1 220px;padding:16px;border-radius:10px;background:#f3f4ed;overflow-wrap:anywhere}
+.panel p{margin-top:6px}
+.panel p+p{font-size:15px;color:#344e47}
+#choices{margin:16px 0 18px;gap:7px}
+#choices button{flex:1 1 auto;min-width:68px}
+label{display:block;font-size:14px;font-weight:650}
+textarea{display:block;resize:vertical;width:100%;margin:6px 0 12px;padding:10px 12px;font-size:16px}
+#error,.alert{font-size:14px;color:var(--coral);margin-bottom:10px}
+.actions{flex-wrap:wrap;margin-top:12px}
+#review .actions{justify-content:flex-start}
+#stats{border-left:3px solid #d88d5d;padding:9px 12px;background:#f8f3e8}
+.rec{padding:13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;font-size:14px}
+.rec p{white-space:pre-wrap}
+#rows{margin-top:20px}
+#clean{margin-top:12px}
+#review .muted{margin-top:12px}
+#roundNote{padding:10px 0;font-size:14px;color:var(--green)}
+footer{padding:18px 0 35px}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr;gap:12px}aside{grid-row:1;padding:11px 15px}main,.bar{padding:0 16px}.intro{margin:19px 0}
+}
+@media(max-width:540px){
+main,.bar{padding:0 12px}.bar{min-height:51px;font-size:12px}.brand{font-size:17px}.brand svg{width:23px}
+article{padding:15px 13px}nav{gap:4px;margin-bottom:14px}
+button{font-size:14px;padding:8px 10px}.panel{padding:12px}.intro{margin:16px 0}
+#choices button{min-width:49px}.muted,footer{font-size:13px}
+}
+</style>
+<style>:root{--ink:#15284d;--teal:#2855df;--green:#2855df;--paper:#f6f8fd;--line:#dce2ee;--faint:#52637f;--muted:#52637f;--white:#fff;--cream:#fff}
+body{background:#f6f8fd;color:#15284d}
+header.online{background:#fff;border-bottom:1px solid #dce2ee;color:#15284d}
+.online>div{max-width:1110px;padding:0 25px;display:flex;align-items:center;gap:22px;min-height:64px;font-size:14px;margin:auto}
+.online span{color:#556684;margin-right:auto}
+.online a{text-decoration:none;color:#234cca;display:inline-flex;align-items:center;gap:5px;min-height:42px}
+.online a:hover{text-decoration:underline}
+.online .ico{width:14px;height:14px}
+.online .eb-home{font:bold 20px Arial,sans-serif;color:#102552;letter-spacing:-.6px}
+.online .eb-home svg{width:30px;height:30px;padding:6px;background:#305bea;color:white;border-radius:9px;margin-right:4px}
+.online .eb-home:hover{text-decoration:none}
+body aside,body .rules{background:#e9f0ff}
+body .panel{background:#f4f7ff}
+body nav button[aria-current=step]{background:#2855df;border-color:#2855df}
+body button.primary:hover:enabled,body button[aria-pressed=true]:hover,body nav button[aria-current=step]:hover{background:#1e42ba}
+body button:not(.primary):not([aria-pressed=true]):not([aria-current=step]):not(.done):hover:enabled{background:#edf3ff;border-color:#7597eb}
+@media(max-width:640px){
+.online>div{min-height:55px;padding:0 14px;gap:14px;font-size:13px}
+.online .eb-home b{display:none}
+.online .eb-home svg{margin:0}
+.online a:not(.eb-home) svg{display:none}
+}
+</style></head>
+<body>
+<header class="online"><div>
+<a class="eb-home" href="../../index.html#catalog"><svg aria-hidden="true" class="ico i-grid" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><b>Easy-Bench</b></a>
+<span>第 07 章</span>
+<a href="../../docs/07-uncertainty/" target="_blank" rel="noopener">教材 <svg aria-hidden="true" class="ico i-external" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M11 13l10-10M9 5H4v15h15v-5"/></svg></a>
+<a href="../../labs/07-uncertainty/" target="_blank" rel="noopener">手册 <svg aria-hidden="true" class="ico i-external" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M11 13l10-10M9 5H4v15h15v-5"/></svg></a>
+<a href="../../solutions/07-uncertainty/" target="_blank" rel="noopener">解析 <svg aria-hidden="true" class="ico i-external" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M11 13l10-10M9 5H4v15h15v-5"/></svg></a>
+</div></header>
+<main>
+<style>
+/* 保留第一篇的纸张、墨绿和题号设计 */
+main{margin-bottom:24px}
+button,input,select,textarea{font:inherit}
+button{font-size:14px;font-weight:650}
+input[type=number],select{width:100%;border:1px solid #b5cbc2;border-radius:8px;background:#fff;color:var(--ink);padding:9px;min-height:44px}
+input[type=range]{width:100%;accent-color:var(--green)}
+article,aside{margin-bottom:14px}
+h2{margin-top:0;font-size:21px}
+p{overflow-wrap:anywhere}
+p+p{margin-top:7px}
+.cards,.columns{display:grid;gap:12px;margin:15px 0;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}
+.columns{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.tile{padding:14px;background:#edf1e8;border:1px solid var(--line);border-radius:12px;min-width:0}
+.tile strong{font:700 clamp(19px,2.4vw,25px)/1.5 ui-monospace,monospace;display:block;overflow-wrap:anywhere}
+.tile small{font-size:13px}
+.stack{display:grid;gap:12px}
+.actions{justify-content:flex-start}
+#paper input[type=radio]{accent-color:var(--green)}
+.matrix{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+.matrix th,.matrix td{padding:9px 3px;border-bottom:1px solid var(--line);font-size:14px}
+.matrix th{font-weight:650}
+.good{background:#d9eade}
+.warn{background:#ffeadc;color:#963e1e}
+.call{padding:12px 15px;background:#f9f1de;border-left:3px solid #c77745;font-size:15px;overflow-wrap:anywhere}
+summary{padding:7px 0}
+details+details{border-top:1px solid var(--line)}
+.pill{display:inline-block;border-radius:6px;padding:3px 8px;font-size:14px;background:#e7efe9;color:var(--green)}
+button.selected{background:var(--green);color:white}
+#log{white-space:pre-line;overflow-wrap:anywhere}
+#status:empty{display:none}
+#status{color:var(--green);font-weight:600;overflow-wrap:anywhere;padding:6px 0}
+.code{font-family:ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:7px 12px}
+.chart{margin:18px 0 23px}
+.track{margin:10px 0;background:#e8ebe4;border-radius:6px;height:18px;position:relative}
+.band{position:absolute;top:3px;height:12px;border-radius:6px;background:#298573}
+.band.alt{background:#be642d}
+.zero,.marker{position:absolute;background:#183b35;top:-4px;bottom:-4px;width:1px}
+.marker{width:5px;border-radius:3px}
+.tickline{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+#explain{margin-top:15px}
+@media(max-width:580px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{padding:10px}.matrix th,.matrix td{font-size:13px}.line{flex-wrap:wrap;gap:4px}}
+</style>
+<div class="intro"><div class="tag">青禾图书馆　/　教学模拟</div><h1>同一批结果，两种抽法</h1><p class="muted" id="goal"></p></div>
+<div id="app"></div>
+<p id="status" role="status"></p>
+<footer>数据只在本页处理。关闭或刷新会清空未导出的内容。请勿填写个人信息。</footer>
+<noscript>本页需要 JavaScript。也可使用随章的 CSV 练习。</noscript>
+</main>
+<script type="application/json" id="source">[{"case_id":"Q01","family_id":"F01","topic":"开放","a":"1","b":"1"},{"case_id":"Q02","family_id":"F02","topic":"开放","a":"0","b":"1"},{"case_id":"Q03","family_id":"F03","topic":"借阅","a":"1","b":"1"},{"case_id":"Q04","family_id":"F04","topic":"预约","a":"1","b":"0"},{"case_id":"Q05","family_id":"F05","topic":"预约","a":"1","b":"1"},{"case_id":"Q06","family_id":"F06","topic":"缺证","a":"0","b":"1"},{"case_id":"Q07","family_id":"F07","topic":"借阅","a":"1","b":"1"},{"case_id":"Q08","family_id":"F08","topic":"格式","a":"0","b":"0"},{"case_id":"Q09","family_id":"F01","topic":"开放","a":"1","b":"1"},{"case_id":"Q10","family_id":"F02","topic":"开放","a":"0","b":"1"},{"case_id":"Q11","family_id":"F03","topic":"借阅","a":"1","b":"1"},{"case_id":"Q12","family_id":"F04","topic":"预约","a":"1","b":"0"},{"case_id":"Q13","family_id":"F05","topic":"预约","a":"1","b":"1"},{"case_id":"Q14","family_id":"F06","topic":"缺证","a":"0","b":"1"},{"case_id":"Q15","family_id":"F07","topic":"借阅","a":"1","b":"1"},{"case_id":"Q16","family_id":"F08","topic":"格式","a":"0","b":"1"},{"case_id":"Q17","family_id":"F09","topic":"服务","a":"0","b":"1"},{"case_id":"Q18","family_id":"F09","topic":"服务","a":"0","b":"1"},{"case_id":"Q19","family_id":"F10","topic":"服务","a":"1","b":"0"},{"case_id":"Q20","family_id":"F10","topic":"服务","a":"1","b":"0"},{"case_id":"Q21","family_id":"F11","topic":"场地","a":"1","b":"1"},{"case_id":"Q22","family_id":"F11","topic":"场地","a":"1","b":"1"},{"case_id":"Q23","family_id":"F12","topic":"场地","a":"0","b":"1"},{"case_id":"Q24","family_id":"F12","topic":"场地","a":"1","b":"0"},{"case_id":"Q25","family_id":"F13","topic":"馆际互借","a":"0","b":"1"},{"case_id":"Q26","family_id":"F13","topic":"馆际互借","a":"0","b":"1"},{"case_id":"Q27","family_id":"F14","topic":"预约取消","a":"1","b":"1"},{"case_id":"Q28","family_id":"F14","topic":"预约取消","a":"1","b":"1"},{"case_id":"Q29","family_id":"F15","topic":"儿童证办理","a":"0","b":"1"},{"case_id":"Q30","family_id":"F15","topic":"儿童证办理","a":"0","b":"1"},{"case_id":"Q31","family_id":"F16","topic":"停车登记","a":"1","b":"0"},{"case_id":"Q32","family_id":"F16","topic":"停车登记","a":"1","b":"0"},{"case_id":"Q33","family_id":"F17","topic":"遗失挂失","a":"0","b":"0"},{"case_id":"Q34","family_id":"F17","topic":"遗失挂失","a":"0","b":"0"},{"case_id":"Q35","family_id":"F18","topic":"座位释放","a":"0","b":"1"},{"case_id":"Q36","family_id":"F18","topic":"座位释放","a":"0","b":"1"},{"case_id":"Q37","family_id":"F19","topic":"自助归还","a":"1","b":"1"},{"case_id":"Q38","family_id":"F19","topic":"自助归还","a":"1","b":"1"},{"case_id":"Q39","family_id":"F20","topic":"闭馆提醒","a":"1","b":"0"},{"case_id":"Q40","family_id":"F20","topic":"闭馆提醒","a":"1","b":"0"},{"case_id":"Q41","family_id":"F21","topic":"数字阅读","a":"0","b":"1"},{"case_id":"Q42","family_id":"F21","topic":"数字阅读","a":"0","b":"1"},{"case_id":"Q43","family_id":"F22","topic":"讲座报名","a":"1","b":"1"},{"case_id":"Q44","family_id":"F22","topic":"讲座报名","a":"1","b":"1"},{"case_id":"Q45","family_id":"F23","topic":"外文阅览","a":"0","b":"1"},{"case_id":"Q46","family_id":"F23","topic":"外文阅览","a":"0","b":"1"},{"case_id":"Q47","family_id":"F24","topic":"无障碍通道","a":"0","b":"0"},{"case_id":"Q48","family_id":"F24","topic":"无障碍通道","a":"0","b":"0"},{"case_id":"Q49","family_id":"F25","topic":"志愿服务","a":"1","b":"0"},{"case_id":"Q50","family_id":"F25","topic":"志愿服务","a":"1","b":"0"},{"case_id":"Q51","family_id":"F26","topic":"团体参观","a":"0","b":"1"},{"case_id":"Q52","family_id":"F26","topic":"团体参观","a":"0","b":"1"},{"case_id":"Q53","family_id":"F27","topic":"期刊借阅","a":"1","b":"1"},{"case_id":"Q54","family_id":"F27","topic":"期刊借阅","a":"1","b":"1"},{"case_id":"Q55","family_id":"F28","topic":"书目推荐","a":"1","b":"1"},{"case_id":"Q56","family_id":"F28","topic":"书目推荐","a":"1","b":"1"},{"case_id":"Q57","family_id":"F29","topic":"入馆核验","a":"0","b":"1"},{"case_id":"Q58","family_id":"F29","topic":"入馆核验","a":"0","b":"1"},{"case_id":"Q59","family_id":"F30","topic":"设备借用","a":"1","b":"1"},{"case_id":"Q60","family_id":"F30","topic":"设备借用","a":"1","b":"1"}]</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("source").textContent);
+function show(title,html){$("goal").textContent=title;$("app").innerHTML=html}
+function pct(n,d){return d?(100*n/d).toFixed(2)+"%":"未定义"}
+function tiles(id,stats){
+  $(id).replaceChildren();
+  for(const [key,val,hint] of stats){
+    const panel=document.createElement("div");
+    panel.className="tile";
+    for(const [tag,text] of [["small",key],["strong",val],["small",hint]]){
+      if(text===undefined)continue;
+      const e=document.createElement(tag);e.textContent=text;panel.append(e);
+    }
+    $(id).append(panel);
+  }
+}
+function download(name,text){
+  const a=document.createElement("a"), url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
+  a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $("status").textContent="已请求下载 "+name+"。请在浏览器下载列表中核对。";
+}
+function csv(name,rows){
+  function quote(value){
+    let s=String(value);
+    if(/^\s*[=+\-@]/.test(s)&&!/^-\d+(\.\d+)?$/.test(s))s="'"+s;
+    return '"'+s.replaceAll('"','""')+'"';
+  }
+  const keys=Object.keys(rows[0]);
+  download(name,"\uFEFF"+[keys,...rows.map(row=>keys.map(k=>row[k]))].map(a=>a.map(quote).join(",")).join("\r\n")+"\r\n");
+}
+function integer(id,lo,hi){
+  const v=$(id).valueAsNumber;
+  if(!Number.isInteger(v)||v<lo||v>hi){$(id).focus();throw Error("请输入 "+lo+" 至 "+hi+" 的整数。")}
+  return v;
+}
+show("60 道题来自 30 个意图家族。观察同一份配对记录在两种抽样单位下的变化。",`
+<article><h2>第一步　从试学八题开始</h2>
+<p class="muted">先填入四格数量。改善、退步都以 B 相对 A 为准。</p>
+<div class="cards" id="inputs"></div>
+<div class="actions"><button id="check">核对四格</button><span role="status" id="answer"></span></div>
+<details><summary>查看八题逐题标签</summary><div id="pairs" class="code"></div></details>
+</article>
+<div class="layout"><article><h2>第二步　成对重采样</h2>
+<div class="line"><label>种子<input type="number" id="seed" value="2026"></label>
+<label>抽样次数<select id="reps"><option>500</option><option selected>2000</option><option>5000</option></select></label>
+<button class="primary" id="run">运行实验</button></div>
+<p class="alert" id="error" role="alert"></p>
+<div id="output" hidden>
+<div class="cards" id="cards"></div>
+<div id="chart" aria-live="polite"></div>
+<p class="muted">黑线是 0，粗线是观察值，色带为 95% 百分位区间。横轴单位为百分点。</p>
+<p class="call" id="conclusion"></p>
+<div class="actions"><button id="save">导出抽样索引</button><button id="report">导出差异报告</button></div>
+</div></article>
+<aside><h3>配对原则</h3><p>A 与 B 必须沿用同一题号。一次抽中同一家族几次，就整组带入几次。</p>
+<p>两种抽法从同一种子分别起步，分开生成 60 个题号或 30 个家族号。</p>
+<p>不要反复换种子挑选看起来最有利的区间。演示数据仅用于理解抽样。</p></aside></div>
+<article id="trace" hidden><h2>第三步　逐次复核</h2><p class="muted">点开任一轮次，按顺序复算。重复编号不要去重。</p><div id="draws"></div></article>`);
+const counts=[0,0,0,0];
+data.slice(0,8).forEach(r=>counts[r.a==="1"?(r.b==="1"?0:2):(r.b==="1"?1:3)]++);
+$("pairs").textContent=data.slice(0,8).map(r=>r.case_id+" A"+r.a+"/B"+r.b).join("　");
+["共同通过","改善","退步","共同失败"].forEach((n,i)=>{
+ const label=document.createElement("label");label.textContent=n;
+ const input=document.createElement("input");input.type="number";input.id="c"+i;label.append(input);$("inputs").append(label);
+});
+$("check").onclick=()=>{
+ try{
+  const values=counts.map((_,i)=>integer("c"+i,0,8));
+  $("answer").textContent=values.every((v,i)=>v===counts[i])?"四格正确，净增 1 题，差 12.5 个百分点。":"再看同一题的 A 和 B。参考顺序为 "+counts.join("、")+"。";
+ }catch(e){$("answer").textContent=e.message}
+};
+function sample(unit,seed,reps){
+ const map=new Map();
+ for(const row of data){
+   const id=row[unit];
+   if(!map.has(id))map.set(id,{id,net:0,n:0});
+   const item=map.get(id);item.net+=Number(row.b)-Number(row.a);item.n++;
+ }
+ const units=Array.from(map.values()).sort((a,b)=>a.id.localeCompare(b.id));
+ const values=[],draws=[];
+ for(let i=1;i<=reps;i++){
+   let net=0,n=0;const ids=[];
+   for(let j=0;j<units.length;j++){
+    seed=seed*48271%2147483647;
+    const u=units[Math.floor(seed*units.length/2147483647)];
+    net+=u.net;n+=u.n;if(i<=3)ids.push(u.id);
+   }
+   const delta=100*net/n;
+   if(i<=3)draws.push({unit,draw:i,ids:ids.join(" "),net,denominator:n,delta_pp:delta.toFixed(2)});
+   values.push(delta);
+ }
+ values.sort((a,b)=>a-b);
+ function quantile(q){
+   const pos=(reps-1)*q,lo=Math.floor(pos);
+   return values[lo]+(pos-lo)*(values[lo+1]-values[lo]);
+ }
+ return {lo:quantile(.025),hi:quantile(.975),draws};
+}
+let exportRows=[],report="";
+function clearResults(){
+ $("output").hidden=$("trace").hidden=true;$("error").textContent="";
+}
+$("seed").oninput=$("reps").onchange=clearResults;
+$("run").onclick=()=>{
+ clearResults();
+ let seed;try{seed=integer("seed",1,2147483646)}catch(e){$("error").textContent=e.message;return}
+ const reps=Number($("reps").value);
+ const a=data.filter(r=>+r.a).length,b=data.filter(r=>+r.b).length,delta=100*(b-a)/data.length;
+ const results=[sample("case_id",seed,reps),sample("family_id",seed,reps)];
+ exportRows=results.flatMap(r=>r.draws);
+ tiles("cards",[["A 通过",a+" / 60"],["B 通过",b+" / 60"],["B 减 A","+"+delta.toFixed(2),"百分点"]]);
+ const lines=["# 青禾配对差异 · 教学模拟","","配对 60 题，A 通过 "+a+" 题，B 通过 "+b+" 题。B 减 A 为 "+delta.toFixed(2)+" 个百分点。","种子 "+seed+"，每种单位有放回抽样 "+reps+" 次。使用 95% 百分位区间。",""];
+ $("chart").replaceChildren();
+ const bound=Math.max(50,10*Math.ceil(Math.max(...results.flatMap(r=>[Math.abs(r.lo),Math.abs(r.hi)]))/10));
+ const toPos=v=>50+50*v/bound;
+ results.forEach((r,i)=>{
+   const name=i?"按家族":"按题",range="["+r.lo.toFixed(2)+", "+r.hi.toFixed(2)+"]";
+   lines.push("- "+name+"抽样　"+range+" 个百分点");
+   const item=document.createElement("div");item.className="chart";
+   item.innerHTML='<div class="line"><b>'+name+'</b><span class="code">'+range+'</span></div><div class="track"><div class="band '+(i?"alt":"")+'"></div><div class="zero"></div><div class="marker"></div></div><div class="tickline"><span>−'+bound+'</span><span>0</span><span>+'+bound+'</span></div>';
+   const band=item.querySelector(".band");
+   band.style.left=toPos(r.lo)+"%";band.style.width=(toPos(r.hi)-toPos(r.lo))+"%";
+   item.querySelector(".zero").style.left="50%";item.querySelector(".marker").style.left=toPos(delta)+"%";
+   $("chart").append(item);
+ });
+ const r=results[1];
+ $("conclusion").textContent=r.lo<=0&&r.hi>=0?"家族区间包含 0。观察到的领先还不足以断言稳定提升，也没有证明两者等效。":"家族区间未含 0。仍需核对抽样前提、风险项和预先规定的业务门槛。";
+ lines.push("","教学样本不能代表真实流量。区间不校正选题偏差或重复调参。");
+ report=lines.join("\n")+"\n";
+ $("draws").replaceChildren();
+ exportRows.forEach(x=>{
+  const el=document.createElement("details");
+  el.innerHTML="<summary>"+(x.unit==="case_id"?"按题":"按家族")+" · 第 "+x.draw+" 次　("+x.net+" / "+x.denominator+") × 100 ≈ "+x.delta_pp+" 个百分点</summary>";
+  const ids=document.createElement("p");ids.className="code";ids.textContent=x.ids;el.append(ids);$("draws").append(el);
+ });
+ $("output").hidden=$("trace").hidden=false;
+};
+$("save").onclick=()=>csv("draws.csv",exportRows);
+$("report").onclick=()=>download("paired-diff.md",report);
+
+</script>
+</body>
+</html>

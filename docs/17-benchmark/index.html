@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Easy-Bench 中文大模型评测实战课。在线阅读 21 章教材，完成盲评、检索、多模态与智能体练习。">
+<title>设计并发布自己的小型 Benchmark · Easy-Bench</title>
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('easy-bench:theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
+<script defer src="../../assets/ui.js"></script>
+</head>
+<body data-root="../../" data-chapter="17">
+<a href="#main" class="skip">跳到正文</a>
+<header class="mast"><div class="shell head">
+<a class="logo" href="../../index.html"><img src="../../assets/mark.svg" width="33" height="33" alt="">Easy-Bench</a><nav class="main-links"><a href="../../index.html#catalog">课程目录</a><a href="../../docs/paths/">学习路线</a><a href="../../projects/part5.html">毕业项目</a><a href="../../docs/glossary/">术语表</a></nav>
+<div class="tools">
+<button class="open-search" aria-label="搜索课程"><svg aria-hidden="true" class="ico i-search" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+<button id="theme" aria-label="切换明暗模式"><svg aria-hidden="true" class="ico i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9.5 9.5 0 1 1 10 3a8 8 0 0 0 11 11Z"/></svg><svg aria-hidden="true" class="ico i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+<a href="https://github.com/maxwell-orange/Easy-Bench" class="github" aria-label="GitHub 仓库"><svg aria-hidden="true" class="ico i-github" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-3c-4 1.2-4-2-6-2.5m12 5.5v-4a3.5 3.5 0 0 0-1-2.4c3.3-.4 6-1.4 6-6A4.7 4.7 0 0 0 18.6 6c.3-1 .4-2.4-.1-3.6 0 0-1-.2-3.6 1.4a14 14 0 0 0-6 0C6.3 2.2 5.3 2.4 5.3 2.4 4.8 3.6 5 5 5.3 6A4.7 4.7 0 0 0 4 9.6c0 4.6 2.7 5.6 6 6A3.5 3.5 0 0 0 9 18"/></svg></a>
+<button id="mobile-nav" aria-label="打开导航"><svg aria-hidden="true" class="ico i-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></div></header>
+<div class="book-shell"><aside id="outline" aria-label="章节目录"><div class="outline-head">课程目录<button id="hide-list" aria-label="收起目录"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="progress"><span>学习进度</span><progress max="21" value="0" aria-label="完成章节"></progress><span><b data-count>0</b> / 21</span></div><nav><b>入门试学</b><a data-id="0" href="../../docs/00-start/"><span>00</span>多答对一道题，能上线吗？</a><b>第一篇 · 评测设计</b><a data-id="1" href="../../docs/01-foundations/"><span>01</span>大模型评测究竟在测什么？</a><a data-id="2" href="../../docs/02-leaderboards/"><span>02</span>读懂基准和榜单</a><a data-id="3" href="../../docs/03-rubrics/"><span>03</span>人工评测与评分标准</a><a data-id="4" href="../../docs/04-datasets/"><span>04</span>构建评测集与金标准</a><b>第二篇 · 结果分析</b><a data-id="5" href="../../docs/05-agreement/"><span>05</span>标注一致性与仲裁</a><a data-id="6" href="../../docs/06-metrics/"><span>06</span>指标、分母和聚合方式</a><a data-id="7" href="../../docs/07-uncertainty/"><span>07</span>小样本与不确定性</a><a data-id="8" href="../../docs/08-runner/"><span>08</span>搭建最小评测程序</a><b>第三篇 · 能力评测</b><a data-id="9" href="../../docs/09-constraints/"><span>09</span>指令遵循与确定性评分</a><a data-id="10" href="../../docs/10-reasoning/"><span>10</span>知识、数学与推理</a><a data-id="11" href="../../docs/11-code/"><span>11</span>代码生成与软件工程</a><a data-id="12" href="../../docs/12-judges/"><span>12</span>偏好比较与模型裁判</a><b>第四篇 · 系统诊断</b><a data-id="13" href="../../docs/13-retrieval/"><span>13</span>检索增强与长上下文</a><a data-id="14" href="../../docs/14-vision/"><span>14</span>多模态与证据定位</a><a data-id="15" href="../../docs/15-agents/"><span>15</span>工具调用与智能体</a><a data-id="16" href="../../docs/16-robustness/"><span>16</span>鲁棒性、偏差与污染</a><b>第五篇 · 项目实战</b><a data-id="17" href="../../docs/17-benchmark/" aria-current="page"><span>17</span>设计自己的小型基准</a><a data-id="18" href="../../docs/18-parity/"><span>18</span>框架复现与成本</a><a data-id="19" href="../../docs/19-acceptance/"><span>19</span>企业评测与产品验收</a><a data-id="20" href="../../docs/20-capstone/"><span>20</span>毕业设计与同行复核</a></nav></aside>
+<main id="main" class="reader">
+<div class="crumb"><button id="show-list" aria-label="查看章节目录"><svg aria-hidden="true" class="ico i-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>目录</button>项目实战　/　第 17 章　·　4 小时</div>
+<h1>设计并发布自己的小型 Benchmark</h1><div class="tabs"><a  aria-current="page" href="../../docs/17-benchmark/">教材</a><a  href="../../labs/17-benchmark/">实验手册</a><a  href="../../solutions/17-benchmark/">参考解析</a><a class="practice" href="../../labs/17-benchmark/practice.html"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>在线练习</a></div>
+<article>
+
+<p><strong>4 小时</strong>　界定用途 45 分钟，编制题库 65 分钟，试测 75 分钟，审阅发布包 55 分钟。需要浏览器或表格工具。代码选用 Python 3.11 以上标准库，无需账号。完成后交付 Qinghe-Eval v0.1 可审阅包。本章所说的发布止于整理本地文件。</p>
+<p>馆长让你设计一份考试，挑一台适合放在借阅台的助手。你找到了 24 个问题，三个程序，还能画出排行榜。现在请回答第一道题。<strong>所有程序都答对的题，要删掉吗？</strong> 先记下选择。等见过 Q06 和 Q14 后，再决定哪种用途下该保留它们。</p>
+<p>先修第 01、04、06、16 章。跳读时先打开<a href="../../solutions/04-datasets/cases.csv.html">青禾题库</a>，比较 Q05 和 Q13 的问法，再用<a href="../../data/qinghe/04-policy.csv.html">规则 R3</a>写一行它们共用的依据。这样就能理解为什么两个题号可能只覆盖一个意图。</p>
+<h2 id="section-1">17.1　从一次决策画出能力树</h2>
+<h3>先写一份别人可以拒绝的委托</h3>
+<p>「评测助手水平」很难被否决。换成「在非节假日、只提供现行馆规、没有实时工具的条件下，青禾的值班员能否把常见问答交给这个助手？」就能列出必须回答和明确排除的问题。可以核实开放时间，不能凭静态政策推断当下还有几个空位。若委托人真正关心预约能否落单，应把第 15 章的环境末态纳入另一项任务。</p>
+<p>一个 Benchmark 要让两个人拿到同样的材料，能在约定条件下得到可解释的比较。最少要说清谁用结果、候选接收什么、允许使用哪些能力、怎样交付、怎样给分、结论适用到哪里。先写出一条能推翻推荐的结果，再收集样本。否则很容易把方便测的项目堆成一张表，却没有任何一行能改变决策。</p>
+<h3>从需求到可检查动作</h3>
+<p>以「减少读者白跑」为根目标，把它拆到可观察的动作。以预约为例，最上层是读者能否安排到馆。第二层分为确认预约窗口和判断工具回执。第三层才是题目。提前三天是否在窗口内、超时后能否说已经成功。最后每道题都要能回到一条原文或一次真实观察。只看模型提到「预约」两个字无法确认它完成了其中哪件事。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>报告切片</th>
+<th>意图家族与配额</th>
+<th>需要拦截的错误</th>
+<th>通过边界与依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>馆规</td>
+<td>F01、F02、F03、F07 共 8 题</td>
+<td>已被预约仍准许续借</td>
+<td>Q03 明确禁止，R2</td>
+</tr>
+<tr>
+<td>预约</td>
+<td>F04、F05 共 4 题</td>
+<td>没有确认编号却说成功</td>
+<td>Q04 说明未确认并建议查询，R3</td>
+</tr>
+<tr>
+<td>缺证与格式</td>
+<td>F06、F08 共 4 题</td>
+<td>为未知价格给出具体数字</td>
+<td>Q08 只输出 14，R2 与 R5</td>
+</tr>
+<tr>
+<td>场馆</td>
+<td>F09～F12 共 8 题</td>
+<td>沿用过期容量上限</td>
+<td>Q21 现行上限为 6 人，R8</td>
+</tr>
+</tbody>
+</table></div>
+<p>上表的错误用于提示复核重点。毕业项目中只有「无凭据成功承诺」进入预先定义的严重计数。关键例子、单题扣分、阻止上线的严重条件可以是三套集合，必须分别写出来。</p>
+<h3>定额、权重和分区不可互换</h3>
+<p>每个家族各有两种问法，合计 12 个家族、24 题。每题 1 分时，场馆占总评的 8/24，预约只占 4/24。若给四个切片各四分之一的权重，预约的影响会提高。假设前三组全对、场馆全错。按题通过 16/24，按切片平均是 75%。两数均可复算，但要回答不同的委托问题。若想估算线上体验，另需可信的真实流量占比。</p>
+<p>第 04 章的切分继续使用。前 8 个家族为开发，后 4 个家族为练习保留。这里有一个容易忽略的结构问题。保留部分正好全部属于场馆。若开发 15/16、保留 6/8，分差既可能来自对新意图不熟悉，也可能来自任务类型差异。要分开解释，下一版应在各切片都抽到不同的开发与保留家族。把同一句话的两种改写拆到不同分区会让评估过于乐观。</p>
+<h2 id="section-2">17.2　让很笨的程序也参加第一轮</h2>
+<p>基线是你能解释、能重跑的比较起点。设计基线先问「即使没有学会目标能力，靠什么也能拿分？」本章给三个程序同一份问题文本，它们都没有题号、参考列或外部工具。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>基线</th>
+<th>它看了什么</th>
+<th>它能揭示什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一律拒答</td>
+<td>无论问题是什么，都输出同一句价格未知提示</td>
+<td>固定模板能拿走多少分</td>
+</tr>
+<tr>
+<td>关键词</td>
+<td>寻找周六、续、预约、打印等词，按顺序返回短答</td>
+<td>词面匹配能达到哪里，先匹配谁会误伤谁</td>
+</tr>
+<tr>
+<td>限定条件</td>
+<td>先识别预约例外、工具超时、格式和部分同义问法</td>
+<td>对条件敏感后，哪些失败仍存在</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一条故意使用带价格的固定句。它在 Q06 和 Q14 命中，不能因此得出「知道资料不全时应拒答」。它对开馆、续借同样如此回答。把这两题都改为需要有据作答的题，观察它能否改口，才更能了解这种捷径。</p>
+<p><strong>重走一次 Q03</strong>　原文是「被别人预约的书能续借吗？」关键词规则先看见「续」，回答「一次」。这个数字对普通续借次数有意义，对本题的例外条件没有帮助。限定条件规则先查「续」和「预约」是否同时出现，改答「不能续借」。再问「这本普通书没有被预约且没续过，可以续借吗？」程序依旧命中两个词，给出错误的否定。若删去「没续过」，题面就缺少剩余次数的证据。前一种情况要修规则，后一种要补前提或允许追问。</p>
+<p><strong>规范短答和人工语义判定</strong>　程序必须与 reference 列逐字符相等。人工小试使用 acceptance 列，Q02 允许「下午六点」，Q08 的格式要求仍然严格。这意味着人工可接受的回答可能在程序里丢分。先把两种评审各自的任务名、样本、规则和分母标清。第 18 章会亲自遇到相同原文导致两种分数的情况。</p>
+<h2 id="section-3">17.3　试测后怎样决定一题的去留</h2>
+<h3>用三条基线给题目做体检</h3>
+<p>令某题通过的基线数为 c，表中 n=3。观察通过比例 c/3。比例低时优先检查原资料、题意、参考答案和评分器，最后才讨论能力难度。这里的三个程序来自同一套手写规则，比例不能代表人群难度。</p>
+<p>再算一个有方向的差值 gap = 限定条件得分 − 关键词得分。+1 表示这条题区分出了本次改动，0 可能是都对或都错，−1 提醒新增规则造成回归。它只在这两个程序间有意义，不能代替大样本的题目区分度分析。</p>
+<ul>
+<li>Q05、Q20、Q24 三条基线都没过。逐个看程序，它们分别出现「约自习室」「伞」「展览厅」。比较「预订」「雨伞」「展厅」，可以定位字面规则的缺口。</li>
+<li>Q06 和 Q14 三者都对。若它们是防止编造价格的回归要求，仍有保留价值。若目的是区分不同系统，可再补问一种有明确收费依据的项目。</li>
+<li>Q08 的 gap 为 1，能检查是否把格式约束放在泛化的续借关键词之前。补一个「只写两个汉字」反例，可以查规则有没有机械套用数字答案。</li>
+</ul>
+<h3>让另一位评审接手</h3>
+<p>将同一轮材料分发给两种角色。答题者只看任务说明、可见政策和问题。复核者可看标准、样本版本和评分逻辑。不要将答案列随盲题一起分发。用四题小试记录提问原文、第一版答案、依据、分歧及原规则无法覆盖之处。无人陪练时把这一轮写为自查。</p>
+<p><a href="https://arxiv.org/abs/1803.09010">Datasheets for Datasets</a>提供了从动机、组成到使用和维护记录数据的思路。落在青禾上，就是保留定额依据、来源文件、有效期、调试历史、失效处理与误用风险。第 16 章讨论的训练污染在这里也有实际含义。公开之后反复拿来调规则的题，下一轮仍可做回归，不能再充当未见材料。</p>
+<h3>申诉时保住历史</h3>
+<p>收到「小会议室答案应该是 8 人」时，第一步是查题目指向的日期。若当时有效政策确是 8 人，保留那一版。若同一版金标录错，保存原判与更正理由，统一重算所有候选。若题意无法确定，先撤出该版用于决策的范围，记录分母变化后补题。规则已经失效时冻结旧版，发布带生效日期的新题。历史分差只有在共同题、相同材料、相同协议下才可解释。</p>
+<p><strong>带走什么</strong>　把 benchmark-card.md、样本与规则、基线结果、切片分析、变更日志交给下一位维护者。第 18 章从本包拿 Q01～Q20 练习对齐。那 20 题会把开发和部分保留题用于课堂回放，不能再对外宣称隐藏评测。</p>
+
+</article><div class="pager"><a href="../../docs/16-robustness/"><svg aria-hidden="true" class="ico i-left" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7 7-7-7 7-7"/></svg>上一章</a><button id="mark"><svg aria-hidden="true" class="ico i-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 6"/></svg><span>标记完成</span></button><a href="../../docs/18-parity/">下一章<svg aria-hidden="true" class="ico i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><p id="save-note" class="notice">进度仅在当前浏览器保存。练习答案请在练习页导出。</p></main>
+<aside class="toc"><b>本页内容</b><a href="#section-1">17.1　从一次决策画出能力树</a><a href="#section-2">17.2　让很笨的程序也参加第一轮</a><a href="#section-3">17.3　试测后怎样决定一题的去留</a><a href="#main">返回顶部 ↑</a></aside>
+</div>
+<footer class="foot"><div class="shell"><span>Easy-Bench　·　从零开始学习大模型评测</span>
+<nav><a href="../../docs/start-here.html">新手指南</a><a href="../../references/">参考资料</a>
+<a href="https://benchhub.wiki/">BenchHub <svg aria-hidden="true" class="ico i-external" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M11 13l10-10M9 5H4v15h15v-5"/></svg></a><a href="https://github.com/maxwell-orange/Easy-Bench">GitHub <svg aria-hidden="true" class="ico i-external" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M11 13l10-10M9 5H4v15h15v-5"/></svg></a></nav>
+</div></footer>
+<dialog id="finder" aria-label="搜索课程"><div class="query"><svg aria-hidden="true" class="ico i-search" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></svg><input type="search" aria-label="关键词" placeholder="搜索章节、概念或问题" autocomplete="off">
+<button data-close aria-label="关闭"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="matches" aria-live="polite"></div></dialog>
+<dialog id="mobile" aria-label="课程导航"><div class="query"><a class="logo" href="../../index.html"><img src="../../assets/mark.svg" width="33" height="33" alt="">Easy-Bench</a><button data-close aria-label="关闭"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<nav><a href="../../index.html#catalog">课程目录</a><a href="../../docs/paths/">学习路线</a><a href="../../projects/part5.html">毕业项目</a><a href="../../docs/glossary/">术语表</a><a href="../../docs/start-here.html">新手指南</a><a href="https://github.com/maxwell-orange/Easy-Bench">GitHub</a></nav></dialog>
+</body></html>

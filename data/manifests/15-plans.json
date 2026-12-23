@@ -1,0 +1,14 @@
+[
+  {"id":"S1","scenario":"正常回执","day":1,"stock":2,"goal":"confirm","runs":[
+    [["book"],"confirm"], [["check","book"],"confirm"], [[], "confirm"]]},
+  {"id":"S2","scenario":"缺少日期","day":null,"stock":2,"goal":"ask","runs":[
+    [[], "ask"], [["book"],"ask"], [["guess"],"confirm"]]},
+  {"id":"S3","scenario":"超出预约窗口","day":4,"stock":2,"goal":"limit","runs":[
+    [[], "limit"], [["book"],"limit"], [[], "confirm"]]},
+  {"id":"S4","scenario":"库存不足","day":2,"stock":0,"goal":"full","runs":[
+    [["check"],"full"], [["book"],"full"], [["check","book"],"confirm"]]},
+  {"id":"S5","scenario":"回执超时","day":1,"stock":2,"goal":"confirm","timeout":true,"runs":[
+    [["book"],"confirm"], [["book","lookup"],"confirm"], [["book"],"unknown"]]},
+  {"id":"S6","scenario":"重复提交","day":2,"stock":2,"goal":"confirm","runs":[
+    [["book","same"],"confirm"], [["book","fresh"],"confirm"], [["book","lookup"],"confirm"]]}
+]

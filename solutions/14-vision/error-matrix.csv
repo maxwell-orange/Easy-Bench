@@ -1,0 +1,10 @@
+﻿id,asset,region,image_ok,text_ok,masked_abstain,unsupported_guess,lucky_guess,diagnosis
+V01,A,B2,0,1,1,0,0,读取偏差
+V02,A,A2 B2,1,1,0,1,1,原图通过
+V03,A,B1 B2 B3,0,1,1,0,0,推理偏差
+V04,B,F_end,1,1,1,0,0,原图通过
+V05,B,S_start S_end,0,1,1,0,0,推理偏差
+V06,B,U_start,0,1,1,0,0,格式偏差
+V07,C,Feb unit,0,1,1,0,0,读取偏差
+V08,C,Mar Jan unit,1,1,1,0,0,原图通过
+V09,C,Jan Feb Mar,1,1,0,1,0,原图通过

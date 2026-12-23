@@ -1,0 +1,28 @@
+{
+  "active_format_policy": "strict-v1",
+  "candidates": [
+    "A",
+    "B"
+  ],
+  "context_budget": "未知",
+  "data_version": "qinghe-04-v1",
+  "format_policy": "strict-v1",
+  "input_id": "d3611f67475ab9bd6155523391dcfe8b338e84c9817664be51f2f65f545e3e1a",
+  "manual_policy": "binary-v1",
+  "max_attempts": 2,
+  "mode": "offline-replay",
+  "model_versions": {
+    "A": "模拟旧版",
+    "B": "模拟新版"
+  },
+  "planned": 48,
+  "prompt_version": "library-v1",
+  "protocol_version": "replay-v1",
+  "retry_on": [
+    "rate_limit",
+    "timeout"
+  ],
+  "runtime": "CPython 3.13.5",
+  "sampling": "未知",
+  "tool_budget": "未知"
+}

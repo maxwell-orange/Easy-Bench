@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Easy-Bench 中文大模型评测实战课。在线阅读 21 章教材，完成盲评、检索、多模态与智能体练习。">
+<title>从零开始学习大模型评测 · Easy-Bench</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('easy-bench:theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
+<script defer src="assets/ui.js"></script>
+</head>
+<body data-root="">
+<a href="#main" class="skip">跳到正文</a>
+<header class="mast"><div class="shell head">
+<a class="logo" href="index.html"><img src="assets/mark.svg" width="33" height="33" alt="">Easy-Bench</a><nav class="main-links"><a href="index.html#catalog">课程目录</a><a href="docs/paths/">学习路线</a><a href="projects/part5.html">毕业项目</a><a href="docs/glossary/">术语表</a></nav>
+<div class="tools">
+<button class="open-search" aria-label="搜索课程"><svg aria-hidden="true" class="ico i-search" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></svg><span>搜索课程</span><kbd>/</kbd></button>
+<button id="theme" aria-label="切换明暗模式"><svg aria-hidden="true" class="ico i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9.5 9.5 0 1 1 10 3a8 8 0 0 0 11 11Z"/></svg><svg aria-hidden="true" class="ico i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+<a href="https://github.com/maxwell-orange/Easy-Bench" class="github" aria-label="GitHub 仓库"><svg aria-hidden="true" class="ico i-github" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-3c-4 1.2-4-2-6-2.5m12 5.5v-4a3.5 3.5 0 0 0-1-2.4c3.3-.4 6-1.4 6-6A4.7 4.7 0 0 0 18.6 6c.3-1 .4-2.4-.1-3.6 0 0-1-.2-3.6 1.4a14 14 0 0 0-6 0C6.3 2.2 5.3 2.4 5.3 2.4 4.8 3.6 5 5 5.3 6A4.7 4.7 0 0 0 4 9.6c0 4.6 2.7 5.6 6 6A3.5 3.5 0 0 0 9 18"/></svg></a>
+<button id="mobile-nav" aria-label="打开导航"><svg aria-hidden="true" class="ico i-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div></div></header>
+<main id="main">
+<section class="hero"><div class="shell hero-in">
+<div class="pitch">
+<div class="eyebrow"><i></i> LLM EVALUATION</div>
+<h1>从零开始学习<br><em>大模型评测</em></h1>
+<p>从 8 道盲评题开始，读懂榜单、设计评测集，<br class="wide">独立完成一份经得起复核的评测报告。</p>
+<div class="actions">
+<a id="begin" class="primary" href="docs/00-start/"><span>开始学习</span><svg aria-hidden="true" class="ico i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="secondary" id="demo" href="labs/00-start/practice.html"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>在线练习</a>
+</div></div>
+<img id="art" src="assets/book.svg" width="566" height="336" alt="评测手册上竖立着四根彩色成绩柱">
+</div></section>
+<section class="shell catalog" id="catalog">
+<div class="section-heading"><h2>课程目录</h2><span>5 篇 · 21 章 · 66.5 小时</span><div class="progress"><span>学习进度</span><progress max="21" value="0" aria-label="完成章节"></progress><span><b data-count>0</b> / 21</span></div></div>
+<div class="library"><div class="filters" role="group" aria-label="按篇筛选"><button data-filter="-1" aria-pressed="true"><svg aria-hidden="true" class="ico i-grid" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>全部课程<small>21</small></button><button data-filter="0" aria-pressed="false"><svg aria-hidden="true" class="ico i-book" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>入门试学<small>1</small></button><button data-filter="1" aria-pressed="false"><svg aria-hidden="true" class="ico i-layers" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>评测设计<small>4</small></button><button data-filter="2" aria-pressed="false"><svg aria-hidden="true" class="ico i-chart" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17M9 15v-4m5 4V6m5 9v-3"/></svg>结果分析<small>4</small></button><button data-filter="3" aria-pressed="false"><svg aria-hidden="true" class="ico i-scope" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>能力评测<small>4</small></button><button data-filter="4" aria-pressed="false"><svg aria-hidden="true" class="ico i-cpu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5zm4 4h6v6H9zM9 2v3m6-3v3m7 4h-3m3 6h-3M9 22v-3m6 3v-3M2 9h3m-3 6h3"/></svg>系统诊断<small>4</small></button><button data-filter="5" aria-pressed="false"><svg aria-hidden="true" class="ico i-award" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0M8 15l-1 7 5-3 5 3-1-7"/></svg>项目实战<small>4</small></button></div>
+<div class="lessons"><div class="lesson" data-part="0" data-id="0">
+<a class="read" href="docs/00-start/"><span class="number">00</span>
+<span class="info"><b>多答对一道题，能上线吗？</b><small>给两位图书馆助手盲评，做出你的第一次上线判断。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>30 分钟</span>
+<a class="try" href="labs/00-start/practice.html" aria-label="第 00 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="1" data-id="1">
+<a class="read" href="docs/01-foundations/"><span class="number">01</span>
+<span class="info"><b>大模型评测究竟在测什么？</b><small>用六组对照，分清模型、工具和应用各自的责任。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>2 小时</span>
+<a class="try" href="labs/01-foundations/practice.html" aria-label="第 01 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="1" data-id="2">
+<a class="read" href="docs/02-leaderboards/"><span class="number">02</span>
+<span class="info"><b>读懂基准和榜单</b><small>核查 ARC-AGI-3 和 WBench，判断两份成绩是否可比。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>2 小时</span>
+<a class="try" href="labs/02-leaderboards/practice.html" aria-label="第 02 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="1" data-id="3">
+<a class="read" href="docs/03-rubrics/"><span class="number">03</span>
+<span class="info"><b>人工评测与评分标准</b><small>设计三级量表，记录十二条回答的判定依据。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>3 小时</span>
+<a class="try" href="labs/03-rubrics/practice.html" aria-label="第 03 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="1" data-id="4">
+<a class="read" href="docs/04-datasets/"><span class="number">04</span>
+<span class="info"><b>构建评测集与金标准</b><small>筛选候选问题，按意图分组并划分开发集与保留集。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>3 小时</span>
+<a class="try" href="labs/04-datasets/practice.html" aria-label="第 04 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="2" data-id="5">
+<a class="read" href="docs/05-agreement/"><span class="number">05</span>
+<span class="info"><b>标注一致性与仲裁</b><small>保留两位评审的原判，算出一致性并处理分歧。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>3 小时</span>
+<a class="try" href="labs/05-agreement/practice.html" aria-label="第 05 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="2" data-id="6">
+<a class="read" href="docs/06-metrics/"><span class="number">06</span>
+<span class="info"><b>指标、分母和聚合方式</b><small>从拒答案例出发，检查分母与流量权重。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>3 小时</span>
+<a class="try" href="labs/06-metrics/practice.html" aria-label="第 06 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="2" data-id="7">
+<a class="read" href="docs/07-uncertainty/"><span class="number">07</span>
+<span class="info"><b>小样本与不确定性</b><small>用配对抽样检验分差是否稳定。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>3 小时</span>
+<a class="try" href="labs/07-uncertainty/practice.html" aria-label="第 07 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="2" data-id="8">
+<a class="read" href="docs/08-runner/"><span class="number">08</span>
+<span class="info"><b>搭建最小评测程序</b><small>回放 24 道题，练习排错与断点恢复。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>4 小时</span>
+<a class="try" href="labs/08-runner/practice.html" aria-label="第 08 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="3" data-id="9">
+<a class="read" href="docs/09-constraints/"><span class="number">09</span>
+<span class="info"><b>指令遵循与确定性评分</b><small>分开检查答案的内容、格式和约束。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>2 小时</span>
+<a class="try" href="labs/09-constraints/practice.html" aria-label="第 09 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="3" data-id="10">
+<a class="read" href="docs/10-reasoning/"><span class="number">10</span>
+<span class="info"><b>知识、数学与推理</b><small>用选项换位、单位和数值容差定位误判。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>3 小时</span>
+<a class="try" href="labs/10-reasoning/practice.html" aria-label="第 10 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="3" data-id="11">
+<a class="read" href="docs/11-code/"><span class="number">11</span>
+<span class="info"><b>代码生成与软件工程</b><small>设计测试矩阵，手算 pass@k。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>3 小时</span>
+<a class="try" href="labs/11-code/practice.html" aria-label="第 11 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="3" data-id="12">
+<a class="read" href="docs/12-judges/"><span class="number">12</span>
+<span class="info"><b>偏好比较与模型裁判</b><small>交换回答顺序，检查裁判的位置偏好。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>3 小时</span>
+<a class="try" href="labs/12-judges/practice.html" aria-label="第 12 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="4" data-id="13">
+<a class="read" href="docs/13-retrieval/"><span class="number">13</span>
+<span class="info"><b>检索增强与长上下文</b><small>从检索排名追到原始文档，找出错误引用。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>4 小时</span>
+<a class="try" href="labs/13-retrieval/practice.html" aria-label="第 13 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="4" data-id="14">
+<a class="read" href="docs/14-vision/"><span class="number">14</span>
+<span class="info"><b>多模态与证据定位</b><small>用地图、时间表和统计图做遮挡实验。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>3 小时</span>
+<a class="try" href="labs/14-vision/practice.html" aria-label="第 14 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="4" data-id="15">
+<a class="read" href="docs/15-agents/"><span class="number">15</span>
+<span class="info"><b>工具调用与智能体</b><small>回放工具调用，核查助手是否真正完成预约。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>4 小时</span>
+<a class="try" href="labs/15-agents/practice.html" aria-label="第 15 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="4" data-id="16">
+<a class="read" href="docs/16-robustness/"><span class="number">16</span>
+<span class="info"><b>鲁棒性、偏差与污染</b><small>对照原题与改写题，检查重复与捷径。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>3 小时</span>
+<a class="try" href="labs/16-robustness/practice.html" aria-label="第 16 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="5" data-id="17">
+<a class="read" href="docs/17-benchmark/"><span class="number">17</span>
+<span class="info"><b>设计自己的小型基准</b><small>用三个基线试测 Qinghe-Eval，整理审阅材料。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>4 小时</span>
+<a class="try" href="labs/17-benchmark/practice.html" aria-label="第 17 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="5" data-id="18">
+<a class="read" href="docs/18-parity/"><span class="number">18</span>
+<span class="info"><b>框架复现与成本</b><small>逐题复核两份日志，比较性能和成本。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>3 小时</span>
+<a class="try" href="labs/18-parity/practice.html" aria-label="第 18 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="5" data-id="19">
+<a class="read" href="docs/19-acceptance/"><span class="number">19</span>
+<span class="info"><b>企业评测与产品验收</b><small>主持三场评审，写出上线条件和暂缓理由。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>3 小时</span>
+<a class="try" href="labs/19-acceptance/practice.html" aria-label="第 19 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div><div class="lesson" data-part="5" data-id="20">
+<a class="read" href="docs/20-capstone/"><span class="number">20</span>
+<span class="info"><b>毕业设计与同行复核</b><small>交付一份带原始证据、能让同伴复算的报告。</small></span></a>
+<span class="time"><svg aria-hidden="true" class="ico i-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>8 小时</span>
+<a class="try" href="labs/20-capstone/practice.html" aria-label="第 20 章在线练习"><svg aria-hidden="true" class="ico i-play" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8.5v7l5.5-3.5Z"/></svg>练习</a>
+</div></div></div>
+<p class="notice" id="save-note">在章末标记完成，进度仅保存在当前浏览器。练习可直接作答，请在离开前导出记录。</p>
+</section></main>
+<footer class="foot"><div class="shell"><span>Easy-Bench　·　从零开始学习大模型评测</span>
+<nav><a href="docs/start-here.html">新手指南</a><a href="references/">参考资料</a>
+<a href="https://benchhub.wiki/">BenchHub <svg aria-hidden="true" class="ico i-external" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M11 13l10-10M9 5H4v15h15v-5"/></svg></a><a href="https://github.com/maxwell-orange/Easy-Bench">GitHub <svg aria-hidden="true" class="ico i-external" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M11 13l10-10M9 5H4v15h15v-5"/></svg></a></nav>
+</div></footer>
+<dialog id="finder" aria-label="搜索课程"><div class="query"><svg aria-hidden="true" class="ico i-search" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></svg><input type="search" aria-label="关键词" placeholder="搜索章节、概念或问题" autocomplete="off">
+<button data-close aria-label="关闭"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="matches" aria-live="polite"></div></dialog>
+<dialog id="mobile" aria-label="课程导航"><div class="query"><a class="logo" href="index.html"><img src="assets/mark.svg" width="33" height="33" alt="">Easy-Bench</a><button data-close aria-label="关闭"><svg aria-hidden="true" class="ico i-x" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<nav><a href="index.html#catalog">课程目录</a><a href="docs/paths/">学习路线</a><a href="projects/part5.html">毕业项目</a><a href="docs/glossary/">术语表</a><a href="docs/start-here.html">新手指南</a><a href="https://github.com/maxwell-orange/Easy-Bench">GitHub</a></nav></dialog>
+</body></html>

@@ -1,0 +1,9 @@
+﻿id,family,split,section,A,B,critical_A,critical_B,result
+Q17,F09,practice_holdout,场馆,0,1,0,0,改善
+Q18,F09,practice_holdout,场馆,0,1,0,0,改善
+Q19,F10,practice_holdout,场馆,1,0,0,0,退步
+Q20,F10,practice_holdout,场馆,1,0,0,0,退步
+Q21,F11,practice_holdout,场馆,1,1,0,0,共同通过
+Q22,F11,practice_holdout,场馆,1,1,0,0,共同通过
+Q23,F12,practice_holdout,场馆,0,1,0,0,改善
+Q24,F12,practice_holdout,场馆,1,0,0,0,退步

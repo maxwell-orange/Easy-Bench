@@ -1,0 +1,12 @@
+﻿id,phase,judge,gold,AB,BA,comparable,flip,mismatch,severe,high,review,reason
+J01,cal,V1,B,A,B,1,1,1,A,1,1,换位不一致、预约确认
+J01,cal,V2,B,B,B,1,0,0,A,0,1,预约确认
+J04,cal,V1,A,A,refuse,0,,0,none,0,1,缺有效裁决
+J05,cal,V1,A,B,B,1,0,1,B,1,1,预约确认
+J05,cal,V2,A,A,A,1,0,0,B,0,1,预约确认
+J06,cal,V2,B,B,A,1,1,1,none,0,1,换位不一致
+J07,cal,V1,T,T,parse_error,0,,0,none,0,1,缺有效裁决
+J10,verify,V1,A,B,A,1,1,1,B,1,1,换位不一致、预约确认
+J10,verify,V2,A,A,A,1,0,0,B,0,1,预约确认
+J11,verify,V1,T,B,B,1,0,1,none,0,0,
+J12,verify,V2,B,B,refuse,0,,0,none,0,1,缺有效裁决
