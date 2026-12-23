@@ -1,0 +1,4 @@
+﻿trial,steps,returns,orders,proof,stock,cost,passed
+D1,book,timeout,1,0,1,2,0
+D2,book → check,timeout → available,1,0,1,3,0
+D3,book → lookup,timeout → QH-00,1,1,1,3,1

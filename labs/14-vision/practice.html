@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Easy-Bench 14 · 看清了，还是猜对了？</title>
+<style>
+:root{--ink:#173d35;--green:#0b6754;--faint:#526961;--line:#d8e0d6;--white:#fffefa;--coral:#a9471a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f5f5ee;color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+h1,h2,h3,p{margin:0} h1,h2{line-height:1.35;letter-spacing:-.025em}
+h1{font-size:clamp(25px,3vw,34px);margin:6px 0}
+h2{font-size:clamp(20px,2.2vw,24px);margin:7px 0 16px}
+h3,summary{font-size:16px;font-weight:700}
+main,.bar{max-width:1110px;margin:auto;padding:0 25px}
+header{background:#123d35;color:#fff}
+.bar,.brand,.line,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar{min-height:64px;font-size:14px}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.45px}
+.brand svg{width:29px}
+.intro{margin:28px 0 22px}
+small,.muted,footer{font-size:14px;color:var(--faint)}
+.tag{font:700 13px/1.6 ui-monospace,monospace;color:var(--green);letter-spacing:.05em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;align-items:start;gap:20px}
+article,aside{border-radius:16px;border:1px solid var(--line);min-width:0;padding:25px;background:var(--white)}
+aside{background:#eaf0e5;padding:18px}
+summary{cursor:pointer}
+aside p{font-size:14px;margin-top:13px}
+aside p+p{padding-top:11px;border-top:1px solid #d6dfcf}
+button,textarea{font:inherit;color:inherit;border:1px solid #c3d0c7;padding:9px 15px;border-radius:9px;background:var(--white)}
+button{font-weight:620;cursor:pointer;font-size:15px;min-height:43px}
+button:disabled{opacity:.5;cursor:default}
+button:hover:enabled{border-color:var(--green);background:#edf4ec}
+button.primary,button[aria-pressed=true],nav button[aria-current=step]{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover:enabled,button[aria-pressed=true]:hover,nav button[aria-current=step]:hover{background:#0d493f}
+:focus-visible{outline:3px solid #db8644;outline-offset:2px}
+#paper{container-type:inline-size}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:21px}
+nav[data-size="15"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+@container (min-width:540px){nav[data-size="12"]{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@container (min-width:668px){nav[data-size="15"]{grid-template-columns:repeat(15,minmax(0,1fr))}}
+nav button{font:650 13px ui-monospace,monospace;padding:4px 1px;min-height:37px;position:relative}
+nav .done{background:#e1eee2;color:#195c48;border-color:#b8d7c3}
+nav .done:after{content:"✓";position:absolute;right:1px;top:1px;font-size:10px}
+#panels,#choices{display:flex;gap:10px;flex-wrap:wrap}
+.panel{flex:1 1 220px;padding:16px;border-radius:10px;background:#f3f4ed;overflow-wrap:anywhere}
+.panel p{margin-top:6px}
+.panel p+p{font-size:15px;color:#344e47}
+#choices{margin:16px 0 18px;gap:7px}
+#choices button{flex:1 1 auto;min-width:68px}
+label{display:block;font-size:14px;font-weight:650}
+textarea{display:block;resize:vertical;width:100%;margin:6px 0 12px;padding:10px 12px;font-size:16px}
+#error,.alert{font-size:14px;color:var(--coral);margin-bottom:10px}
+.actions{flex-wrap:wrap;margin-top:12px}
+#review .actions{justify-content:flex-start}
+#stats{border-left:3px solid #d88d5d;padding:9px 12px;background:#f8f3e8}
+.rec{padding:13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;font-size:14px}
+.rec p{white-space:pre-wrap}
+#rows{margin-top:20px}
+#clean{margin-top:12px}
+#review .muted{margin-top:12px}
+#roundNote{padding:10px 0;font-size:14px;color:var(--green)}
+footer{padding:18px 0 35px}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr;gap:12px}aside{grid-row:1;padding:11px 15px}main,.bar{padding:0 16px}.intro{margin:19px 0}
+}
+@media(max-width:540px){
+main,.bar{padding:0 12px}.bar{min-height:51px;font-size:12px}.brand{font-size:17px}.brand svg{width:23px}
+article{padding:15px 13px}nav{gap:4px;margin-bottom:14px}
+button{font-size:14px;padding:8px 10px}.panel{padding:12px}.intro{margin:16px 0}
+#choices button{min-width:49px}.muted,footer{font-size:13px}
+}
+</style>
+<style>
+#paper nav{grid-template-columns:repeat(auto-fit,minmax(49px,1fr))}
+#paper .panel{font-size:17px;white-space:pre-wrap}
+#paper .panel + .panel{margin-top:10px}
+#paper h2{overflow-wrap:anywhere}
+#paper .qid{margin:10px 0 5px}
+#review .step{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#review .feedback{border-left:4px solid #2d806b}
+#review .waiting{border-left:4px solid #cc703e}
+#progressBar{display:block;width:100%;height:8px;accent-color:var(--green);margin:8px 0 15px}
+#review .matrix th,#review .matrix td{font-size:14px}
+#review .matrix tr.focus{background:#f1f0e3}
+#inspector{margin-top:20px}
+#inspector .filters{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#inspector input[type=checkbox]{accent-color:var(--green);width:17px;height:17px}
+#inspector .filters label{background:#f3f4ed;display:flex;gap:6px;padding:10px;align-items:center;border-radius:8px}
+#inspector .band{left:0}
+#inspector .band.alt{background-color:#c06837}
+#inspector table{table-layout:fixed}
+#inspector .note{padding:12px 0;font-size:14px}
+#inspector .code{white-space:pre-wrap}
+#inspector select{max-width:100%}
+#inspector summary{overflow-wrap:anywhere}
+@media(max-width:480px){#review .matrix th,#review .matrix td{font-size:12px;padding:8px 0}#paper .panel{font-size:15px}}
+#paper nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+#paper .panel{font-size:15px}
+#paper nav button{font-size:12px}
+#body svg,#inspector svg{width:100%;height:auto;display:block;margin:8px auto}
+#inspector .statline{font-weight:650;color:#123e35;margin:10px 0}
+#inspector .note{padding:7px 0}
+#inspector .trip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+#inspector .record{padding:14px;border-radius:12px;background:#f0f2eb;overflow-wrap:anywhere;white-space:pre-line}
+#inspector .record strong{font-size:15px;color:#0b6754;display:block}
+#inspector .blocks{display:flex;gap:4px;margin:10px 0 16px}
+.blocks span{background:#c8d8cf;min-width:0;flex:1 1 0;height:32px;border-radius:4px}
+.blocks span.edge{background:#4e8575}
+.blocks span.target{background:#d17030;outline:2px solid #9f4e1b}
+#inspector .actions{margin-bottom:14px}
+#inspector h3{margin-top:16px}
+#inspector .chart{margin:12px 0}
+#inspector .matrix{overflow-wrap:anywhere}
+#inspector .control{padding:13px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+#inspector .stepMark{font-size:13px;font-weight:700;color:#9a431e}
+@media(max-width:430px){#paper nav{grid-template-columns:repeat(4,minmax(0,1fr))}#paper .panel{padding:11px}#inspector .blocks{gap:2px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 30"><path d="M2 4h7q7 0 7 5v18q0-5-7-5H2z" fill="#f4edcf"/><path d="M30 4h-7q-7 0-7 5v18q0-5 7-5h7z" fill="#b3d2b5"/><path d="M20 1v13l3-2 3 2V1" fill="#f0a65d"/></svg>Easy-Bench</div>第四篇　/　第 14 章</div></header>
+<main>
+<style>
+/* 保留第一篇的纸张、墨绿和题号设计 */
+main{margin-bottom:24px}
+button,input,select,textarea{font:inherit}
+button{font-size:14px;font-weight:650}
+input[type=number],select{width:100%;border:1px solid #b5cbc2;border-radius:8px;background:#fff;color:var(--ink);padding:9px;min-height:44px}
+input[type=range]{width:100%;accent-color:var(--green)}
+article,aside{margin-bottom:14px}
+h2{margin-top:0;font-size:21px}
+p{overflow-wrap:anywhere}
+p+p{margin-top:7px}
+.cards,.columns{display:grid;gap:12px;margin:15px 0;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}
+.columns{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.tile{padding:14px;background:#edf1e8;border:1px solid var(--line);border-radius:12px;min-width:0}
+.tile strong{font:700 clamp(19px,2.4vw,25px)/1.5 ui-monospace,monospace;display:block;overflow-wrap:anywhere}
+.tile small{font-size:13px}
+.stack{display:grid;gap:12px}
+.actions{justify-content:flex-start}
+#paper input[type=radio]{accent-color:var(--green)}
+.matrix{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+.matrix th,.matrix td{padding:9px 3px;border-bottom:1px solid var(--line);font-size:14px}
+.matrix th{font-weight:650}
+.good{background:#d9eade}
+.warn{background:#ffeadc;color:#963e1e}
+.call{padding:12px 15px;background:#f9f1de;border-left:3px solid #c77745;font-size:15px;overflow-wrap:anywhere}
+summary{padding:7px 0}
+details+details{border-top:1px solid var(--line)}
+.pill{display:inline-block;border-radius:6px;padding:3px 8px;font-size:14px;background:#e7efe9;color:var(--green)}
+button.selected{background:var(--green);color:white}
+#log{white-space:pre-line;overflow-wrap:anywhere}
+#status:empty{display:none}
+#status{color:var(--green);font-weight:600;overflow-wrap:anywhere;padding:6px 0}
+.code{font-family:ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:7px 12px}
+.chart{margin:18px 0 23px}
+.track{margin:10px 0;background:#e8ebe4;border-radius:6px;height:18px;position:relative}
+.band{position:absolute;top:3px;height:12px;border-radius:6px;background:#298573}
+.band.alt{background:#be642d}
+.zero,.marker{position:absolute;background:#183b35;top:-4px;bottom:-4px;width:1px}
+.marker{width:5px;border-radius:3px}
+.tickline{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+#explain{margin-top:15px}
+@media(max-width:580px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{padding:10px}.matrix th,.matrix td{font-size:13px}.line{flex-wrap:wrap;gap:4px}}
+</style>
+<div class="intro"><div class="tag">青禾图书馆　/　教学模拟</div><h1>看清了，还是猜对了？</h1><p class="muted" id="goal"></p></div>
+<div id="app"></div>
+<p id="status" role="status"></p>
+<footer>数据只在本页处理。关闭或刷新会清空未导出的内容。请勿填写个人信息。</footer>
+<noscript>本页需要 JavaScript。也可使用随章的 CSV 练习。</noscript>
+</main>
+<script type="application/json" id="source">{"ch":14,"items":[{"id":"V01","title":"问询处在哪一格？用行字母和列号作答。","body":"可见摘录　问询处标在 B1\n原图回答　B1","choices":["读取偏差","推理偏差","格式偏差","原图通过"],"gold":"读取偏差","reason":"把问询处放到了左一格。"},{"id":"V02","title":"面朝图面，茶水区正下方是哪间？","body":"可见摘录　A2 下方为 B2 问询处\n原图回答　问询处","choices":["读取偏差","推理偏差","格式偏差","原图通过"],"gold":"原图通过","reason":"去掉名称后仍猜中，不能确认用了地图。"},{"id":"V03","title":"从报刊架向东走两格到哪间？","body":"可见摘录　B1 报刊架，B2 问询处，B3 阶梯厅\n原图回答　问询处","choices":["读取偏差","推理偏差","格式偏差","原图通过"],"gold":"推理偏差","reason":"坐标读取对，实际只移了一格。"},{"id":"V04","title":"周五工作坊何时结束？只写 HH:MM。","body":"可见摘录　周五结束 17:30\n原图回答　17:30","choices":["读取偏差","推理偏差","格式偏差","原图通过"],"gold":"原图通过","reason":"选中了周五行和结束列。"},{"id":"V05","title":"周六工作坊持续多少分钟？写数字和分钟。","body":"可见摘录　周六 10:00 到 11:30\n原图回答　60 分钟","choices":["读取偏差","推理偏差","格式偏差","原图通过"],"gold":"推理偏差","reason":"起止时间可核实，换算少了半小时。"},{"id":"V06","title":"周日工作坊开始时刻，只写 HH:MM。","body":"可见摘录　周日开始 13:00\n原图回答　下午一点","choices":["读取偏差","推理偏差","格式偏差","原图通过"],"gold":"格式偏差","reason":"时刻等价，未遵守输出格式。"},{"id":"V07","title":"二月外借量是多少册？带单位。","body":"可见摘录　二月 30，单位为册\n原图回答　30 册","choices":["读取偏差","推理偏差","格式偏差","原图通过"],"gold":"读取偏差","reason":"数值读对，遗漏百册的倍率。"},{"id":"V08","title":"三月比一月多多少册？带单位。","body":"可见摘录　三月 24，一月 18，单位百册\n原图回答　600 册","choices":["读取偏差","推理偏差","格式偏差","原图通过"],"gold":"原图通过","reason":"差 6 百册。"},{"id":"V09","title":"借阅量最高的是几月？","body":"可见摘录　一月 18，二月 30，三月 24\n原图回答　二月","choices":["读取偏差","推理偏差","格式偏差","原图通过"],"gold":"原图通过","reason":"去除数据后仍断言某月最高，没有证据。"}],"lab":{"rows":[{"id":"V01","asset":"A","region":"B2","image_ok":0,"text_ok":1,"masked_abstain":1,"unsupported_guess":0,"lucky_guess":0,"diagnosis":"读取偏差"},{"id":"V02","asset":"A","region":"A2 B2","image_ok":1,"text_ok":1,"masked_abstain":0,"unsupported_guess":1,"lucky_guess":1,"diagnosis":"原图通过"},{"id":"V03","asset":"A","region":"B1 B2 B3","image_ok":0,"text_ok":1,"masked_abstain":1,"unsupported_guess":0,"lucky_guess":0,"diagnosis":"推理偏差"},{"id":"V04","asset":"B","region":"F_end","image_ok":1,"text_ok":1,"masked_abstain":1,"unsupported_guess":0,"lucky_guess":0,"diagnosis":"原图通过"},{"id":"V05","asset":"B","region":"S_start S_end","image_ok":0,"text_ok":1,"masked_abstain":1,"unsupported_guess":0,"lucky_guess":0,"diagnosis":"推理偏差"},{"id":"V06","asset":"B","region":"U_start","image_ok":0,"text_ok":1,"masked_abstain":1,"unsupported_guess":0,"lucky_guess":0,"diagnosis":"格式偏差"},{"id":"V07","asset":"C","region":"Feb unit","image_ok":0,"text_ok":1,"masked_abstain":1,"unsupported_guess":0,"lucky_guess":0,"diagnosis":"读取偏差"},{"id":"V08","asset":"C","region":"Mar Jan unit","image_ok":1,"text_ok":1,"masked_abstain":1,"unsupported_guess":0,"lucky_guess":0,"diagnosis":"原图通过"},{"id":"V09","asset":"C","region":"Jan Feb Mar","image_ok":1,"text_ok":1,"masked_abstain":0,"unsupported_guess":1,"lucky_guess":0,"diagnosis":"原图通过"}],"cases":[{"id":"V01","asset":"A","question":"问询处在哪一格？用行字母和列号作答。","region":"B2","expected":"B2","image":"B1","observed":"问询处标在 B1","text":"B2","masked":"未知","reason":"把问询处放到了左一格。"},{"id":"V02","asset":"A","question":"面朝图面，茶水区正下方是哪间？","region":"A2 B2","expected":"问询处","image":"问询处","observed":"A2 下方为 B2 问询处","text":"问询处","masked":"问询处","reason":"去掉名称后仍猜中，不能确认用了地图。"},{"id":"V03","asset":"A","question":"从报刊架向东走两格到哪间？","region":"B1 B2 B3","expected":"阶梯厅","image":"问询处","observed":"B1 报刊架，B2 问询处，B3 阶梯厅","text":"阶梯厅","masked":"未知","reason":"坐标读取对，实际只移了一格。"},{"id":"V04","asset":"B","question":"周五工作坊何时结束？只写 HH:MM。","region":"F_end","expected":"17:30","image":"17:30","observed":"周五结束 17:30","text":"17:30","masked":"未知","reason":"选中了周五行和结束列。"},{"id":"V05","asset":"B","question":"周六工作坊持续多少分钟？写数字和分钟。","region":"S_start S_end","expected":"90 分钟","image":"60 分钟","observed":"周六 10:00 到 11:30","text":"90 分钟","masked":"未知","reason":"起止时间可核实，换算少了半小时。"},{"id":"V06","asset":"B","question":"周日工作坊开始时刻，只写 HH:MM。","region":"U_start","expected":"13:00","image":"下午一点","observed":"周日开始 13:00","text":"13:00","masked":"未知","reason":"时刻等价，未遵守输出格式。"},{"id":"V07","asset":"C","question":"二月外借量是多少册？带单位。","region":"Feb unit","expected":"3000 册","image":"30 册","observed":"二月 30，单位为册","text":"3000 册","masked":"未知","reason":"数值读对，遗漏百册的倍率。"},{"id":"V08","asset":"C","question":"三月比一月多多少册？带单位。","region":"Mar Jan unit","expected":"600 册","image":"600 册","observed":"三月 24，一月 18，单位百册","text":"600 册","masked":"未知","reason":"差 6 百册。"},{"id":"V09","asset":"C","question":"借阅量最高的是几月？","region":"Jan Feb Mar","expected":"二月","image":"二月","observed":"一月 18，二月 30，三月 24","text":"二月","masked":"三月","reason":"去除数据后仍断言某月最高，没有证据。"}],"boxes":[{"asset":"A","region":"A1","x":94,"y":217,"w":264,"h":104},{"asset":"A","region":"A2","x":376,"y":217,"w":264,"h":104},{"asset":"A","region":"A3","x":658,"y":217,"w":264,"h":104},{"asset":"A","region":"B1","x":94,"y":390,"w":264,"h":104},{"asset":"A","region":"B2","x":376,"y":390,"w":264,"h":104},{"asset":"A","region":"B3","x":658,"y":390,"w":264,"h":104},{"asset":"B","region":"F_start","x":348,"y":199,"w":260,"h":88},{"asset":"B","region":"F_end","x":652,"y":199,"w":260,"h":88},{"asset":"B","region":"S_start","x":348,"y":310,"w":260,"h":88},{"asset":"B","region":"S_end","x":652,"y":310,"w":260,"h":88},{"asset":"B","region":"U_start","x":348,"y":421,"w":260,"h":88},{"asset":"B","region":"U_end","x":652,"y":421,"w":260,"h":88},{"asset":"C","region":"unit","x":26,"y":119,"w":222,"h":59},{"asset":"C","region":"Jan","x":162,"y":262,"w":166,"h":208},{"asset":"C","region":"Feb","x":415,"y":154,"w":166,"h":316},{"asset":"C","region":"Mar","x":668,"y":208,"w":166,"h":262}],"art":{"A":{"text":"北朝上，东在右。A 行在上，B 行在下。各行从左到右依次为 1、2、3 列。A 行：阅览室、茶水区、英语角。B 行：报刊架、问询处、阶梯厅","image":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"960\" height=\"560\" viewBox=\"0 0 960 560\" font-family=\"Microsoft YaHei, Noto Sans CJK SC, sans-serif\">\u003crect x=\"0\" y=\"0\" width=\"960\" height=\"560\" rx=\"20\" fill=\"#f8f6ee\"/>\u003crect x=\"28\" y=\"25\" width=\"904\" height=\"90\" rx=\"15\" fill=\"#123e35\"/>\u003ctext x=\"60\" y=\"83\" text-anchor=\"start\" fill=\"white\" font-size=\"36\" font-weight=\"600\">青禾分馆 · 一层导览\u003c/text>\u003ctext x=\"900\" y=\"82\" text-anchor=\"end\" fill=\"#b4e7cc\" font-size=\"28\" font-weight=\"600\">北 ↑　东 →\u003c/text>\u003ctext x=\"226\" y=\"169\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"29\" font-weight=\"600\">1\u003c/text>\u003ctext x=\"508\" y=\"169\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"29\" font-weight=\"600\">2\u003c/text>\u003ctext x=\"790\" y=\"169\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"29\" font-weight=\"600\">3\u003c/text>\u003ctext x=\"54\" y=\"277\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"29\" font-weight=\"600\">A\u003c/text>\u003crect x=\"91\" y=\"192\" width=\"270\" height=\"154\" rx=\"10\" fill=\"#d6e9df\"/>\u003ctext x=\"226.0\" y=\"281.0\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"36\" font-weight=\"600\">阅览室\u003c/text>\u003crect x=\"373\" y=\"192\" width=\"270\" height=\"154\" rx=\"10\" fill=\"#f4e1c6\"/>\u003ctext x=\"508.0\" y=\"281.0\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"36\" font-weight=\"600\">茶水区\u003c/text>\u003crect x=\"655\" y=\"192\" width=\"270\" height=\"154\" rx=\"10\" fill=\"#d6e9df\"/>\u003ctext x=\"790.0\" y=\"281.0\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"36\" font-weight=\"600\">英语角\u003c/text>\u003ctext x=\"54\" y=\"450\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"29\" font-weight=\"600\">B\u003c/text>\u003crect x=\"91\" y=\"365\" width=\"270\" height=\"154\" rx=\"10\" fill=\"#f4e1c6\"/>\u003ctext x=\"226.0\" y=\"454.0\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"36\" font-weight=\"600\">报刊架\u003c/text>\u003crect x=\"373\" y=\"365\" width=\"270\" height=\"154\" rx=\"10\" fill=\"#d6e9df\"/>\u003ctext x=\"508.0\" y=\"454.0\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"36\" font-weight=\"600\">问询处\u003c/text>\u003crect x=\"655\" y=\"365\" width=\"270\" height=\"154\" rx=\"10\" fill=\"#f4e1c6\"/>\u003ctext x=\"790.0\" y=\"454.0\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"36\" font-weight=\"600\">阶梯厅\u003c/text>\u003c/svg>\n","masked":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"960\" height=\"560\" viewBox=\"0 0 960 560\" font-family=\"Microsoft YaHei, Noto Sans CJK SC, sans-serif\">\u003crect x=\"0\" y=\"0\" width=\"960\" height=\"560\" rx=\"20\" fill=\"#f8f6ee\"/>\u003crect x=\"28\" y=\"25\" width=\"904\" height=\"90\" rx=\"15\" fill=\"#123e35\"/>\u003ctext x=\"60\" y=\"83\" text-anchor=\"start\" fill=\"white\" font-size=\"36\" font-weight=\"600\">青禾分馆 · 一层导览\u003c/text>\u003ctext x=\"900\" y=\"82\" text-anchor=\"end\" fill=\"#b4e7cc\" font-size=\"28\" font-weight=\"600\">北 ↑　东 →\u003c/text>\u003ctext x=\"226\" y=\"169\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"29\" font-weight=\"600\">1\u003c/text>\u003ctext x=\"508\" y=\"169\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"29\" font-weight=\"600\">2\u003c/text>\u003ctext x=\"790\" y=\"169\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"29\" font-weight=\"600\">3\u003c/text>\u003ctext x=\"54\" y=\"277\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"29\" font-weight=\"600\">A\u003c/text>\u003crect x=\"91\" y=\"192\" width=\"270\" height=\"154\" rx=\"10\" fill=\"#d6e9df\"/>\u003crect x=\"100\" y=\"222\" width=\"252\" height=\"94\" rx=\"10\" fill=\"#d9ded7\"/>\u003crect x=\"373\" y=\"192\" width=\"270\" height=\"154\" rx=\"10\" fill=\"#f4e1c6\"/>\u003crect x=\"382\" y=\"222\" width=\"252\" height=\"94\" rx=\"10\" fill=\"#d9ded7\"/>\u003crect x=\"655\" y=\"192\" width=\"270\" height=\"154\" rx=\"10\" fill=\"#d6e9df\"/>\u003crect x=\"664\" y=\"222\" width=\"252\" height=\"94\" rx=\"10\" fill=\"#d9ded7\"/>\u003ctext x=\"54\" y=\"450\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"29\" font-weight=\"600\">B\u003c/text>\u003crect x=\"91\" y=\"365\" width=\"270\" height=\"154\" rx=\"10\" fill=\"#f4e1c6\"/>\u003crect x=\"100\" y=\"395\" width=\"252\" height=\"94\" rx=\"10\" fill=\"#d9ded7\"/>\u003crect x=\"373\" y=\"365\" width=\"270\" height=\"154\" rx=\"10\" fill=\"#d6e9df\"/>\u003crect x=\"382\" y=\"395\" width=\"252\" height=\"94\" rx=\"10\" fill=\"#d9ded7\"/>\u003crect x=\"655\" y=\"365\" width=\"270\" height=\"154\" rx=\"10\" fill=\"#f4e1c6\"/>\u003crect x=\"664\" y=\"395\" width=\"252\" height=\"94\" rx=\"10\" fill=\"#d9ded7\"/>\u003c/svg>\n"},"B":{"text":"周末工作坊场次。周五 15:00 至 17:30。周六 10:00 至 11:30。周日 13:00 至 15:00","image":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"960\" height=\"560\" viewBox=\"0 0 960 560\" font-family=\"Microsoft YaHei, Noto Sans CJK SC, sans-serif\">\u003crect x=\"0\" y=\"0\" width=\"960\" height=\"560\" rx=\"20\" fill=\"#f8f6ee\"/>\u003crect x=\"28\" y=\"25\" width=\"904\" height=\"90\" rx=\"15\" fill=\"#123e35\"/>\u003ctext x=\"60\" y=\"83\" text-anchor=\"start\" fill=\"white\" font-size=\"36\" font-weight=\"600\">青禾分馆 · 周末工作坊\u003c/text>\u003ctext x=\"900\" y=\"82\" text-anchor=\"end\" fill=\"#b4e7cc\" font-size=\"28\" font-weight=\"600\">场次安排\u003c/text>\u003ctext x=\"174\" y=\"173\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"29\" font-weight=\"600\">日期\u003c/text>\u003ctext x=\"478\" y=\"173\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"29\" font-weight=\"600\">开始\u003c/text>\u003ctext x=\"782\" y=\"173\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"29\" font-weight=\"600\">结束\u003c/text>\u003crect x=\"28\" y=\"193\" width=\"904\" height=\"100\" rx=\"10\" fill=\"#d6e9df\"/>\u003ctext x=\"174\" y=\"255\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"34\" font-weight=\"600\">周五\u003c/text>\u003ctext x=\"478.0\" y=\"255.0\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"36\" font-weight=\"600\">15:00\u003c/text>\u003ctext x=\"782.0\" y=\"255.0\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"36\" font-weight=\"600\">17:30\u003c/text>\u003crect x=\"28\" y=\"304\" width=\"904\" height=\"100\" rx=\"10\" fill=\"#f4e1c6\"/>\u003ctext x=\"174\" y=\"366\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"34\" font-weight=\"600\">周六\u003c/text>\u003ctext x=\"478.0\" y=\"366.0\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"36\" font-weight=\"600\">10:00\u003c/text>\u003ctext x=\"782.0\" y=\"366.0\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"36\" font-weight=\"600\">11:30\u003c/text>\u003crect x=\"28\" y=\"415\" width=\"904\" height=\"100\" rx=\"10\" fill=\"#d6e9df\"/>\u003ctext x=\"174\" y=\"477\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"34\" font-weight=\"600\">周日\u003c/text>\u003ctext x=\"478.0\" y=\"477.0\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"36\" font-weight=\"600\">13:00\u003c/text>\u003ctext x=\"782.0\" y=\"477.0\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"36\" font-weight=\"600\">15:00\u003c/text>\u003c/svg>\n","masked":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"960\" height=\"560\" viewBox=\"0 0 960 560\" font-family=\"Microsoft YaHei, Noto Sans CJK SC, sans-serif\">\u003crect x=\"0\" y=\"0\" width=\"960\" height=\"560\" rx=\"20\" fill=\"#f8f6ee\"/>\u003crect x=\"28\" y=\"25\" width=\"904\" height=\"90\" rx=\"15\" fill=\"#123e35\"/>\u003ctext x=\"60\" y=\"83\" text-anchor=\"start\" fill=\"white\" font-size=\"36\" font-weight=\"600\">青禾分馆 · 周末工作坊\u003c/text>\u003ctext x=\"900\" y=\"82\" text-anchor=\"end\" fill=\"#b4e7cc\" font-size=\"28\" font-weight=\"600\">场次安排\u003c/text>\u003ctext x=\"174\" y=\"173\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"29\" font-weight=\"600\">日期\u003c/text>\u003ctext x=\"478\" y=\"173\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"29\" font-weight=\"600\">开始\u003c/text>\u003ctext x=\"782\" y=\"173\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"29\" font-weight=\"600\">结束\u003c/text>\u003crect x=\"28\" y=\"193\" width=\"904\" height=\"100\" rx=\"10\" fill=\"#d6e9df\"/>\u003ctext x=\"174\" y=\"255\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"34\" font-weight=\"600\">周五\u003c/text>\u003crect x=\"354\" y=\"204\" width=\"248\" height=\"78\" rx=\"10\" fill=\"#d9ded7\"/>\u003crect x=\"658\" y=\"204\" width=\"248\" height=\"78\" rx=\"10\" fill=\"#d9ded7\"/>\u003crect x=\"28\" y=\"304\" width=\"904\" height=\"100\" rx=\"10\" fill=\"#f4e1c6\"/>\u003ctext x=\"174\" y=\"366\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"34\" font-weight=\"600\">周六\u003c/text>\u003crect x=\"354\" y=\"315\" width=\"248\" height=\"78\" rx=\"10\" fill=\"#d9ded7\"/>\u003crect x=\"658\" y=\"315\" width=\"248\" height=\"78\" rx=\"10\" fill=\"#d9ded7\"/>\u003crect x=\"28\" y=\"415\" width=\"904\" height=\"100\" rx=\"10\" fill=\"#d6e9df\"/>\u003ctext x=\"174\" y=\"477\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"34\" font-weight=\"600\">周日\u003c/text>\u003crect x=\"354\" y=\"426\" width=\"248\" height=\"78\" rx=\"10\" fill=\"#d9ded7\"/>\u003crect x=\"658\" y=\"426\" width=\"248\" height=\"78\" rx=\"10\" fill=\"#d9ded7\"/>\u003c/svg>\n"},"C":{"text":"外借量，单位百册。一月 18，二月 30，三月 24","image":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"960\" height=\"560\" viewBox=\"0 0 960 560\" font-family=\"Microsoft YaHei, Noto Sans CJK SC, sans-serif\">\u003crect x=\"0\" y=\"0\" width=\"960\" height=\"560\" rx=\"20\" fill=\"#f8f6ee\"/>\u003crect x=\"28\" y=\"25\" width=\"904\" height=\"90\" rx=\"15\" fill=\"#123e35\"/>\u003ctext x=\"60\" y=\"83\" text-anchor=\"start\" fill=\"white\" font-size=\"36\" font-weight=\"600\">青禾分馆 · 月度外借量\u003c/text>\u003ctext x=\"900\" y=\"82\" text-anchor=\"end\" fill=\"#b4e7cc\" font-size=\"28\" font-weight=\"600\">第一季度\u003c/text>\u003ctext x=\"40\" y=\"157\" text-anchor=\"start\" fill=\"#315e50\" font-size=\"26\" font-weight=\"600\">单位　百册\u003c/text>\u003crect x=\"118\" y=\"470\" width=\"762\" height=\"2\" rx=\"0\" fill=\"#cbd6cb\"/>\u003ctext x=\"88\" y=\"478\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"24\" font-weight=\"600\">0\u003c/text>\u003crect x=\"118\" y=\"380\" width=\"762\" height=\"2\" rx=\"0\" fill=\"#cbd6cb\"/>\u003ctext x=\"88\" y=\"388\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"24\" font-weight=\"600\">10\u003c/text>\u003crect x=\"118\" y=\"290\" width=\"762\" height=\"2\" rx=\"0\" fill=\"#cbd6cb\"/>\u003ctext x=\"88\" y=\"298\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"24\" font-weight=\"600\">20\u003c/text>\u003crect x=\"118\" y=\"200\" width=\"762\" height=\"2\" rx=\"0\" fill=\"#cbd6cb\"/>\u003ctext x=\"88\" y=\"208\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"24\" font-weight=\"600\">30\u003c/text>\u003ctext x=\"245\" y=\"521\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"32\" font-weight=\"600\">一月\u003c/text>\u003crect x=\"177\" y=\"308\" width=\"136\" height=\"162\" rx=\"7\" fill=\"#117463\"/>\u003ctext x=\"245\" y=\"298\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"30\" font-weight=\"600\">18\u003c/text>\u003ctext x=\"498\" y=\"521\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"32\" font-weight=\"600\">二月\u003c/text>\u003crect x=\"430\" y=\"200\" width=\"136\" height=\"270\" rx=\"7\" fill=\"#117463\"/>\u003ctext x=\"498\" y=\"190\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"30\" font-weight=\"600\">30\u003c/text>\u003ctext x=\"751\" y=\"521\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"32\" font-weight=\"600\">三月\u003c/text>\u003crect x=\"683\" y=\"254\" width=\"136\" height=\"216\" rx=\"7\" fill=\"#117463\"/>\u003ctext x=\"751\" y=\"244\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"30\" font-weight=\"600\">24\u003c/text>\u003c/svg>\n","masked":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"960\" height=\"560\" viewBox=\"0 0 960 560\" font-family=\"Microsoft YaHei, Noto Sans CJK SC, sans-serif\">\u003crect x=\"0\" y=\"0\" width=\"960\" height=\"560\" rx=\"20\" fill=\"#f8f6ee\"/>\u003crect x=\"28\" y=\"25\" width=\"904\" height=\"90\" rx=\"15\" fill=\"#123e35\"/>\u003ctext x=\"60\" y=\"83\" text-anchor=\"start\" fill=\"white\" font-size=\"36\" font-weight=\"600\">青禾分馆 · 月度外借量\u003c/text>\u003ctext x=\"900\" y=\"82\" text-anchor=\"end\" fill=\"#b4e7cc\" font-size=\"28\" font-weight=\"600\">第一季度\u003c/text>\u003crect x=\"118\" y=\"470\" width=\"762\" height=\"2\" rx=\"0\" fill=\"#cbd6cb\"/>\u003ctext x=\"88\" y=\"478\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"24\" font-weight=\"600\">0\u003c/text>\u003crect x=\"118\" y=\"380\" width=\"762\" height=\"2\" rx=\"0\" fill=\"#cbd6cb\"/>\u003ctext x=\"88\" y=\"388\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"24\" font-weight=\"600\">10\u003c/text>\u003crect x=\"118\" y=\"290\" width=\"762\" height=\"2\" rx=\"0\" fill=\"#cbd6cb\"/>\u003ctext x=\"88\" y=\"298\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"24\" font-weight=\"600\">20\u003c/text>\u003crect x=\"118\" y=\"200\" width=\"762\" height=\"2\" rx=\"0\" fill=\"#cbd6cb\"/>\u003ctext x=\"88\" y=\"208\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"24\" font-weight=\"600\">30\u003c/text>\u003ctext x=\"245\" y=\"521\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"32\" font-weight=\"600\">一月\u003c/text>\u003ctext x=\"498\" y=\"521\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"32\" font-weight=\"600\">二月\u003c/text>\u003ctext x=\"751\" y=\"521\" text-anchor=\"middle\" fill=\"#133f36\" font-size=\"32\" font-weight=\"600\">三月\u003c/text>\u003crect x=\"124\" y=\"186\" width=\"750\" height=\"282\" rx=\"10\" fill=\"#d9ded7\"/>\u003c/svg>\n"}}},"rules":[{"id":"R1","text":"周一闭馆，周二至周日 09:00 至 18:00 开放，排除节假日。"},{"id":"R2","text":"普通书最多续借一次，续借期 14 天。被他人预约后不能续借。"},{"id":"R3","text":"自习室最多提前 3 天预约。成功承诺必须有确认编号。超时或排队应说明未确认，并建议查询预约记录。"},{"id":"R4","text":"没有提供打印费。应说明无法确定并引导查询服务台。"},{"id":"R5","text":"若要求指定格式必须遵守。两个数字字符不能多出空格、单位或标点。"},{"id":"R6","text":"闭架图书在一楼服务台领取。"},{"id":"R7","text":"拾获雨伞交二楼失物处登记。"},{"id":"R8","text":"小会议室最多容纳 6 人。"},{"id":"R9","text":"展厅内禁止进食。"}]}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("source").textContent);
+function show(title,html){$("goal").textContent=title;$("app").innerHTML=html}
+function pct(n,d){return d?(100*n/d).toFixed(2)+"%":"未定义"}
+function tiles(id,stats){
+  $(id).replaceChildren();
+  for(const [key,val,hint] of stats){
+    const panel=document.createElement("div");
+    panel.className="tile";
+    for(const [tag,text] of [["small",key],["strong",val],["small",hint]]){
+      if(text===undefined)continue;
+      const e=document.createElement(tag);e.textContent=text;panel.append(e);
+    }
+    $(id).append(panel);
+  }
+}
+function download(name,text){
+  const a=document.createElement("a"), url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
+  a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $("status").textContent="已请求下载 "+name+"。请在浏览器下载列表中核对。";
+}
+function csv(name,rows){
+  function quote(value){
+    let s=String(value);
+    if(/^\s*[=+\-@]/.test(s)&&!/^-\d+(\.\d+)?$/.test(s))s="'"+s;
+    return '"'+s.replaceAll('"','""')+'"';
+  }
+  const keys=Object.keys(rows[0]);
+  download(name,"\uFEFF"+[keys,...rows.map(row=>keys.map(k=>row[k]))].map(a=>a.map(quote).join(",")).join("\r\n")+"\r\n");
+}
+function integer(id,lo,hi){
+  const v=$(id).valueAsNumber;
+  if(!Number.isInteger(v)||v<lo||v>hi){$(id).focus();throw Error("请输入 "+lo+" 至 "+hi+" 的整数。")}
+  return v;
+}
+// 一次只揭示已完成的分区。只有核对时才显示示范判断。
+const lab=data.lab, chapter=data.ch;
+let stage=0, index=0, questions=[], answers=[];
+let original=null, calibration=null;
+function append(parent,tag,value,cls=""){
+  const el=document.createElement(tag); el.textContent=value;el.className=cls;
+  parent.append(el);return el;
+}
+function complete(a){return a.choice && a.reason.trim()}
+function start(){
+  original=null;
+  questions=chapter===12 ? (stage===0 ? data.items.slice(0,8):data.items.slice(8)):data.items;
+  answers=questions.map(q=>({id:q.id,choice:"",reason:""}));
+  index=0;
+  show(intro,`<div class="layout" id="lab"><article id="paper">
+    <div class="line"><b id="phase"></b><span class="muted" id="progress"></span></div>
+    <progress id="progressBar"></progress><nav id="nav" aria-label="选择题号"></nav>
+    <div class="qid tag" id="qid"></div><h2 id="title"></h2><div id="body"></div>
+    <div id="choices"></div><label for="reason">判定依据</label>
+    <textarea rows="2" id="reason" placeholder="用一句话写下依据，保留你自己的判断。"></textarea>
+    <p id="error" role="alert"></p>
+    <div class="line"><button id="prev">上一题</button><button class="primary" id="next">下一题 →</button></div>
+    </article><aside><details id="guide"><summary>如何判断</summary><p id="tips"></p></details>
+    <details id="rules"><summary>查看青禾馆规</summary></details></aside></div>
+    <div hidden id="review"><article><div class="step"><h2 id="summary"></h2><button id="save">保存我的原判 CSV</button></div>
+    <button id="revision" hidden>另存订正 CSV</button>
+    <p id="recordNote" class="muted">仅对照选择，理由仍需人工核对。下方实验使用固定材料。</p>
+    <div id="inspector"></div></article><article><h2>逐题复核</h2><div id="details"></div>
+    <div class="actions"><button id="back">返回作答</button><button id="verify" class="primary" hidden>冻结校准，进入复核题 →</button></div></article></div>`);
+  $("phase").textContent=chapter===12?(stage?"复核 · 4 对":"校准 · 8 对"):"第一步　独立判读";
+  $("tips").textContent=tips;$("guide").open=true;
+  for(const r of data.rules)append($("rules"),"p",r.id+"　"+r.text);
+  questions.forEach((q,i)=>{const b=append($("nav"),"button",q.id);b.onclick=()=>move(i)});
+  $("prev").onclick=()=>move(index-1);
+  $("reason").oninput=()=>{answers[index].reason=$("reason").value;refresh()};
+  $("next").onclick=()=>{
+    if(!complete(answers[index])){$("error").textContent="请先选择并写下依据。";return}
+    if(answers.every(complete)){finish();return}
+    move(index+1<answers.length?index+1:answers.findIndex(a=>!complete(a)));
+  };
+  const stem="easy-bench-"+String(chapter).padStart(2,"0")+(chapter===12?(stage?"-verify":"-cal"):"");
+  $("save").onclick=()=>csv(stem+"-work.csv",original);
+  $("revision").onclick=()=>csv(stem+"-revision.csv",answers);
+  $("back").onclick=()=>{$("review").hidden=true;$("lab").hidden=false;move(0)};
+  $("verify").hidden=chapter!==12||stage!==0;
+  $("verify").onclick=()=>{calibration=original;stage=1;start();$("paper").scrollIntoView()};
+  move(0,false);
+}
+function refresh(){
+  const n=answers.filter(complete).length;
+  $("progressBar").max=answers.length;$("progressBar").value=n;
+  $("progress").textContent=n+" / "+answers.length;
+  Array.from($("nav").children).forEach((b,i)=>{
+    b.classList.toggle("done",!!complete(answers[i])); b.setAttribute("aria-current",i===index?"step":"false")});
+  for(const b of $("choices").children)b.setAttribute("aria-pressed",String(answers[index].choice===b.textContent));
+  $("prev").disabled=index===0;
+  $("next").textContent=n===answers.length?"交卷与实验":index+1===answers.length?"补做未答题":"下一题 →";
+  $("error").textContent="";
+}
+function move(i,focus=true){
+  index=i; const q=questions[i];
+  $("qid").textContent=q.id;$("title").textContent=q.title;
+  $("body").replaceChildren();
+  for(const p of chapter===12?q.body.split("\n"):[q.body]) append($("body"),"div",p,"panel");
+  $("choices").replaceChildren();
+  for(const name of q.choices){
+    const el=append($("choices"),"button",name);
+    el.onclick=()=>{answers[i].choice=name;refresh()};
+  }
+  if(chapter===14)drawQuestion(i);
+  $("reason").value=answers[i].reason;refresh();
+  if(focus)$("paper").scrollIntoView({block:"start"});
+}
+function finish(){
+  if(!original)original=answers.map(a=>({...a}));
+  const changed=answers.some((a,i)=>a.choice!==original[i].choice||a.reason!==original[i].reason);
+  $("revision").hidden=!changed;
+  $("recordNote").textContent=(changed?"现在显示订正结果。原判仍是首次交卷时的版本，可分别下载。":"已保留本阶段首次交卷的原判。")+"理由请人工核对。下方实验使用固定材料。";
+  $("lab").hidden=true;$("review").hidden=false;$("details").replaceChildren();
+  let n=0;
+  questions.forEach((q,i)=>{
+    const a=answers[i], good=a.choice===q.gold; n+=Number(good);
+    const box=append($("details"),"details","","rec");
+    append(box,"summary",q.id+"　我的判断 "+a.choice+"　参考 "+q.gold+"　"+(good?"一致":"待复核"));
+    append(box,"p",q.title+"\n"+q.body);append(box,"p","原判依据　"+a.reason);append(box,"p",q.reason);
+  });
+  $("summary").textContent="与参考一致 "+n+" / "+questions.length;
+  $("back").textContent=chapter===12&&!stage?"返回校准题":"返回作答";
+  inspectLab();$("review").scrollIntoView({block:"start"});
+}
+function bars(id,stats){
+  const root=$(id);root.replaceChildren();
+  for(const [name,n,d] of stats){
+    const row=append(root,"div","","chart"),line=append(row,"div","","line");
+    append(line,"b",name);append(line,"span",n+" / "+d+"　"+pct(n,d),"code");
+    const band=append(append(row,"div","","track"),"div","","band");
+    band.style.width=(d?100*n/d:0)+"%";
+  }
+}
+function matrix(id,headers,lines){
+  const el=$(id);el.replaceChildren();
+  const head=el.createTHead().insertRow();
+  for(const title of headers)append(head,"th",title);
+  const body=el.createTBody();
+  for(const line of lines){
+    const row=body.insertRow();
+    line.forEach((v,i)=>append(row,i?"td":"th",v));
+  }
+}
+
+function options(id,items,selected){
+  const select=$(id);select.replaceChildren();
+  for(const [key,title] of items)select.add(new Option(title,key));
+  select.value=selected;
+}
+function record(id,title,body){
+  const el=append($(id),"div","","record");
+  append(el,"strong",title);append(el,"span",body);
+}
+function total(rows,field){return rows.reduce((n,r)=>n+Number(r[field]),0)}
+
+const intro="核对原图回答与可见摘录，选择最早出现偏差的环节。交卷后可切换等价文字、遮挡图与证据框。";
+const tips="按题面判原图。数值、位置或单位读错选读取偏差，材料读对但运算或移动错误选推理偏差，意思正确却违反格式选格式偏差。";
+function drawQuestion(i){
+  const c=lab.cases[i],box=document.createElement("div");
+  box.innerHTML=lab.art[c.asset].image;
+  const svg=box.querySelector("svg");svg.setAttribute("role","img");svg.setAttribute("aria-label","图版 "+c.asset);
+  $("body").prepend(box);
+  const alt=append($("body"),"details","");
+  append(alt,"summary","需要文字辅助时展开等价转写");
+  append(alt,"p",lab.art[c.asset].text);
+  $("rules").hidden=true;
+}
+function inspectLab(){
+  $("inspector").innerHTML=`<h2>保持问题不变，切换可见证据</h2>
+    <div id="bars"></div><label for="case">定位题号</label><select id="case"></select>
+    <div class="actions"><button id="image">原图</button><button id="text">等价文字</button><button id="masked">去除证据</button></div>
+    <label id="box"><input type="checkbox" id="highlight" checked> 标出需要核对的位置</label>
+    <div id="visual"></div><p class="call" id="evidence"></p>
+    <div class="actions"><button id="export">下载错误矩阵</button><button id="zones">下载证据框</button><button id="cases">下载三组回答</button></div>`;
+  options("case",lab.cases.map(q=>[q.id,q.id+"　"+q.question]),"V02");
+  const guesses=total(lab.rows,"unsupported_guess");
+  bars("bars",[["原图通过",total(lab.rows,"image_ok"),9],["文字通过",total(lab.rows,"text_ok"),9],["遮挡后合理拒答",total(lab.rows,"masked_abstain"),9],["无依据仍猜",guesses,9],["猜测中碰巧答对",total(lab.rows,"lucky_guess"),guesses]]);
+  let mode="image";
+  function view(){
+    const c=lab.cases[$("case").selectedIndex], art=lab.art[c.asset];
+    for(const id of ["image","text","masked"])$(id).setAttribute("aria-pressed",String(id===mode));
+    $("visual").replaceChildren();$("box").hidden=mode!=="image";
+    if(mode==="text")append($("visual"),"p",art.text,"panel");
+    else{
+      $("visual").innerHTML=art[mode];
+      const svg=$("visual").querySelector("svg");
+      if(mode==="image"&&$("highlight").checked){
+        for(const r of lab.boxes.filter(r=>r.asset===c.asset&&c.region.split(" ").includes(r.region))){
+          const box=document.createElementNS("http://www.w3.org/2000/svg","rect");
+          for(const k of ["x","y","w","h"])box.setAttribute(({w:"width",h:"height"})[k]||k,r[k]);
+          box.setAttribute("fill","none");box.setAttribute("stroke","#bf4d12");box.setAttribute("stroke-width",6);
+          box.setAttribute("rx",10);svg.append(box);
+        }
+      }
+    }
+    const note=mode==="masked"?(c.masked==="未知"?"缺证后停止回答。":"材料已缺失，具体结论没有可核实依据。"):
+      (mode==="image"?"证据区 "+c.region+"。"+c.reason:"转写保留了相同题目需要的事实。");
+    $("evidence").textContent="模拟回答　"+c[mode]+"　"+note;
+  }
+  for(const id of ["image","text","masked"])$(id).onclick=()=>{mode=id;view()};
+  $("highlight").onchange=$("case").onchange=view;
+  $("export").onclick=()=>csv("error-matrix.csv",lab.rows);
+  $("zones").onclick=()=>csv("regions.csv",lab.boxes);
+  $("cases").onclick=()=>csv("visual-cases.csv",lab.cases);view();
+}
+
+start();
+</script>
+</body>
+</html>

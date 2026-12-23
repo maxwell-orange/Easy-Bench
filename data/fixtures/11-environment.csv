@@ -1,0 +1,3 @@
+﻿trace,candidate,status,reason
+L1,P4,env_error,运行器未启动，没有执行测试
+L2,P4,ready,环境恢复，按原版本重跑全部测试

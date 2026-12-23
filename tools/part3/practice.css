@@ -1,0 +1,23 @@
+#paper nav{grid-template-columns:repeat(auto-fit,minmax(49px,1fr))}
+#paper .panel{font-size:17px;white-space:pre-wrap}
+#paper .panel + .panel{margin-top:10px}
+#paper h2{overflow-wrap:anywhere}
+#paper .qid{margin:10px 0 5px}
+#review .step{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#review .feedback{border-left:4px solid #2d806b}
+#review .waiting{border-left:4px solid #cc703e}
+#progressBar{display:block;width:100%;height:8px;accent-color:var(--green);margin:8px 0 15px}
+#review .matrix th,#review .matrix td{font-size:14px}
+#review .matrix tr.focus{background:#f1f0e3}
+#inspector{margin-top:20px}
+#inspector .filters{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#inspector input[type=checkbox]{accent-color:var(--green);width:17px;height:17px}
+#inspector .filters label{background:#f3f4ed;display:flex;gap:6px;padding:10px;align-items:center;border-radius:8px}
+#inspector .band{left:0}
+#inspector .band.alt{background-color:#c06837}
+#inspector table{table-layout:fixed}
+#inspector .note{padding:12px 0;font-size:14px}
+#inspector .code{white-space:pre-wrap}
+#inspector select{max-width:100%}
+#inspector summary{overflow-wrap:anywhere}
+@media(max-width:480px){#review .matrix th,#review .matrix td{font-size:12px;padding:8px 0}#paper .panel{font-size:15px}}

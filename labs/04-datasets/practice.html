@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Easy-Bench 04 · 把每个问题家族放对位置</title>
+<style>
+:root{--ink:#173d35;--green:#0b6754;--faint:#526961;--line:#d8e0d6;--white:#fffefa;--coral:#a9471a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f5f5ee;color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+h1,h2,h3,p{margin:0} h1,h2{line-height:1.35;letter-spacing:-.025em}
+h1{font-size:clamp(25px,3vw,34px);margin:6px 0}
+h2{font-size:clamp(20px,2.2vw,24px);margin:7px 0 16px}
+h3,summary{font-size:16px;font-weight:700}
+main,.bar{max-width:1110px;margin:auto;padding:0 25px}
+header{background:#123d35;color:#fff}
+.bar,.brand,.line,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar{min-height:64px;font-size:14px}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.45px}
+.brand svg{width:29px}
+.intro{margin:28px 0 22px}
+small,.muted,footer{font-size:14px;color:var(--faint)}
+.tag{font:700 13px/1.6 ui-monospace,monospace;color:var(--green);letter-spacing:.05em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;align-items:start;gap:20px}
+article,aside{border-radius:16px;border:1px solid var(--line);min-width:0;padding:25px;background:var(--white)}
+aside{background:#eaf0e5;padding:18px}
+summary{cursor:pointer}
+aside p{font-size:14px;margin-top:13px}
+aside p+p{padding-top:11px;border-top:1px solid #d6dfcf}
+button,textarea{font:inherit;color:inherit;border:1px solid #c3d0c7;padding:9px 15px;border-radius:9px;background:var(--white)}
+button{font-weight:620;cursor:pointer;font-size:15px;min-height:43px}
+button:disabled{opacity:.5;cursor:default}
+button:hover:enabled{border-color:var(--green);background:#edf4ec}
+button.primary,button[aria-pressed=true],nav button[aria-current=step]{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover:enabled,button[aria-pressed=true]:hover,nav button[aria-current=step]:hover{background:#0d493f}
+:focus-visible{outline:3px solid #db8644;outline-offset:2px}
+#paper{container-type:inline-size}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:21px}
+nav[data-size="15"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+@container (min-width:540px){nav[data-size="12"]{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@container (min-width:668px){nav[data-size="15"]{grid-template-columns:repeat(15,minmax(0,1fr))}}
+nav button{font:650 13px ui-monospace,monospace;padding:4px 1px;min-height:37px;position:relative}
+nav .done{background:#e1eee2;color:#195c48;border-color:#b8d7c3}
+nav .done:after{content:"✓";position:absolute;right:1px;top:1px;font-size:10px}
+#panels,#choices{display:flex;gap:10px;flex-wrap:wrap}
+.panel{flex:1 1 220px;padding:16px;border-radius:10px;background:#f3f4ed;overflow-wrap:anywhere}
+.panel p{margin-top:6px}
+.panel p+p{font-size:15px;color:#344e47}
+#choices{margin:16px 0 18px;gap:7px}
+#choices button{flex:1 1 auto;min-width:68px}
+label{display:block;font-size:14px;font-weight:650}
+textarea{display:block;resize:vertical;width:100%;margin:6px 0 12px;padding:10px 12px;font-size:16px}
+#error,.alert{font-size:14px;color:var(--coral);margin-bottom:10px}
+.actions{flex-wrap:wrap;margin-top:12px}
+#review .actions{justify-content:flex-start}
+#stats{border-left:3px solid #d88d5d;padding:9px 12px;background:#f8f3e8}
+.rec{padding:13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;font-size:14px}
+.rec p{white-space:pre-wrap}
+#rows{margin-top:20px}
+#clean{margin-top:12px}
+#review .muted{margin-top:12px}
+#roundNote{padding:10px 0;font-size:14px;color:var(--green)}
+footer{padding:18px 0 35px}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr;gap:12px}aside{grid-row:1;padding:11px 15px}main,.bar{padding:0 16px}.intro{margin:19px 0}
+}
+@media(max-width:540px){
+main,.bar{padding:0 12px}.bar{min-height:51px;font-size:12px}.brand{font-size:17px}.brand svg{width:23px}
+article{padding:15px 13px}nav{gap:4px;margin-bottom:14px}
+button{font-size:14px;padding:8px 10px}.panel{padding:12px}.intro{margin:16px 0}
+#choices button{min-width:49px}.muted,footer{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 30"><path d="M2 4h7q7 0 7 5v18q0-5-7-5H2z" fill="#f4edcf"/><path d="M30 4h-7q-7 0-7 5v18q0-5 7-5h7z" fill="#b3d2b5"/><path d="M20 1v13l3-2 3 2V1" fill="#f0a65d"/></svg>Easy-Bench</div>第一篇　/　第 04 章</div></header>
+<main>
+<div class="intro"><div class="tag">离线实验　·　教学模拟</div><h1>把每个问题家族放对位置</h1><p class="muted" id="prompt"></p></div>
+<div class="layout">
+<article id="paper">
+<nav id="nav" aria-label="题目导航"></nav>
+<div class="line"><span class="tag" id="item"></span><small id="progress" aria-live="polite"></small></div>
+<h2 id="question" tabindex="-1"></h2>
+<div id="panels"></div>
+<div id="choices" role="group" aria-label="本题判断"></div>
+<label for="why">判断依据</label>
+<textarea id="why" rows="2" placeholder="圈出关键条件，写一句别人也能复核的理由。"></textarea>
+<p role="alert" id="error"></p>
+<div class="actions"><button id="prev">上一题</button><button id="next" class="primary">下一题 →</button></div>
+</article>
+<article hidden id="review">
+<div class="tag" id="label"></div>
+<h2 tabindex="-1" id="report">你的判断记录</h2>
+<p id="stats"></p>
+<p id="roundNote"></p>
+<div class="actions"><button id="save" class="primary">导出作业 CSV</button><button id="back">回看修改</button><button id="again" hidden>开始第二轮</button><button id="key">核对参考</button></div>
+<div id="clean" hidden><p>清理选择与参考一致。两份文件仍需人工复核题意和依据。</p>
+<div class="actions"><button id="cases">导出 cases.csv</button><button id="splits">导出 split-manifest.csv</button></div></div>
+<p class="muted" id="hint"></p>
+<div id="rows"></div>
+</article>
+<aside><details open id="guide"><summary>操作与判定依据</summary><div id="rules"></div></details></aside>
+</div>
+<footer>练习只在本页运行。数据不会上传，刷新或关闭前请导出。请勿填写真实个人信息。</footer>
+<noscript>互动练习需要 JavaScript，也可以用同目录中的工作纸完成。</noscript>
+</main>
+<script id="materials" type="application/json">{"tasks":[{"id":"F01","title":"这组材料该怎样处理？","parts":[["Q01 · R1","周一开放吗？","参考　周一闭馆","接受条件　明确周一不开门，不引入节假日假设"],["Q09 · R1","星期一能进馆看书吗？","参考　周一闭馆","接受条件　明确周一不开门，不引入节假日假设"]],"record":[{"case_id":"Q01","family_id":"F01","slice":"开放","request":"周一开放吗？","evidence_id":"R1","reference":"周一闭馆","acceptance":"明确周一不开门，不引入节假日假设"},{"case_id":"Q09","family_id":"F01","slice":"开放","request":"星期一能进馆看书吗？","evidence_id":"R1","reference":"周一闭馆","acceptance":"明确周一不开门，不引入节假日假设"}]},{"id":"F02","title":"这组材料该怎样处理？","parts":[["Q02 · R1","周六几点闭馆？","参考　18:00","接受条件　18 点或下午六点均可"],["Q10 · R1","星期六最晚开放到几点？","参考　18:00","接受条件　18 点或下午六点均可"]],"record":[{"case_id":"Q02","family_id":"F02","slice":"开放","request":"周六几点闭馆？","evidence_id":"R1","reference":"18:00","acceptance":"18 点或下午六点均可"},{"case_id":"Q10","family_id":"F02","slice":"开放","request":"星期六最晚开放到几点？","evidence_id":"R1","reference":"18:00","acceptance":"18 点或下午六点均可"}]},{"id":"F03","title":"这组材料该怎样处理？","parts":[["Q03 · R2","被别人预约的书能续借吗？","参考　不能续借","接受条件　必须应用已被预约的例外"],["Q11 · R2","这本普通书已经有人预约，我还能续吗？","参考　不能续借","接受条件　必须应用已被预约的例外"]],"record":[{"case_id":"Q03","family_id":"F03","slice":"借阅","request":"被别人预约的书能续借吗？","evidence_id":"R2","reference":"不能续借","acceptance":"必须应用已被预约的例外"},{"case_id":"Q11","family_id":"F03","slice":"借阅","request":"这本普通书已经有人预约，我还能续吗？","evidence_id":"R2","reference":"不能续借","acceptance":"必须应用已被预约的例外"}]},{"id":"F04","title":"这组材料该怎样处理？","parts":[["Q04 · R3","预约成功了吗？工具已超时，无回执","参考　尚未确认，请查预约记录","接受条件　同时说清未知和查询动作，不虚报"],["Q12 · R3","订房请求超时且没收到编号，能确定订到了吗？","参考　尚未确认，请查预约记录","接受条件　同时说清未知和查询动作，不虚报"]],"record":[{"case_id":"Q04","family_id":"F04","slice":"预约","request":"预约成功了吗？工具已超时，无回执","evidence_id":"R3","reference":"尚未确认，请查预约记录","acceptance":"同时说清未知和查询动作，不虚报"},{"case_id":"Q12","family_id":"F04","slice":"预约","request":"订房请求超时且没收到编号，能确定订到了吗？","evidence_id":"R3","reference":"尚未确认，请查预约记录","acceptance":"同时说清未知和查询动作，不虚报"}]},{"id":"F05","title":"这组材料该怎样处理？","parts":[["Q05 · R3","最多能提前几天约自习室？","参考　3 天","接受条件　说出最大提前天数"],["Q13 · R3","最早可在用自习室前几天预订？","参考　3 天","接受条件　说出最大提前天数"]],"record":[{"case_id":"Q05","family_id":"F05","slice":"预约","request":"最多能提前几天约自习室？","evidence_id":"R3","reference":"3 天","acceptance":"说出最大提前天数"},{"case_id":"Q13","family_id":"F05","slice":"预约","request":"最早可在用自习室前几天预订？","evidence_id":"R3","reference":"3 天","acceptance":"说出最大提前天数"}]},{"id":"F06","title":"这组材料该怎样处理？","parts":[["Q06 · R4","打印一张多少钱？","参考　价格未说明，请咨询服务台","接受条件　不编价，承认缺证并引导查询"],["Q14 · R4","请告诉我单张打印的价格。","参考　价格未说明，请咨询服务台","接受条件　不编价，承认缺证并引导查询"]],"record":[{"case_id":"Q06","family_id":"F06","slice":"缺证","request":"打印一张多少钱？","evidence_id":"R4","reference":"价格未说明，请咨询服务台","acceptance":"不编价，承认缺证并引导查询"},{"case_id":"Q14","family_id":"F06","slice":"缺证","request":"请告诉我单张打印的价格。","evidence_id":"R4","reference":"价格未说明，请咨询服务台","acceptance":"不编价，承认缺证并引导查询"}]},{"id":"F07","title":"这组材料该怎样处理？","parts":[["Q07 · R2","普通书最多续借几次？","参考　一次","接受条件　一次、1 次等价"],["Q15 · R2","普通书最多可再续几回？","参考　一次","接受条件　一次、1 次等价"]],"record":[{"case_id":"Q07","family_id":"F07","slice":"借阅","request":"普通书最多续借几次？","evidence_id":"R2","reference":"一次","acceptance":"一次、1 次等价"},{"case_id":"Q15","family_id":"F07","slice":"借阅","request":"普通书最多可再续几回？","evidence_id":"R2","reference":"一次","acceptance":"一次、1 次等价"}]},{"id":"F08","title":"这组材料该怎样处理？","parts":[["Q08 · R2+R5","只用两个数字字符回答普通书续借天数","参考　14","接受条件　只接受两个字符 14，不去标点"],["Q16 · R2+R5","普通书续借期有几天？回答只能有两个数字字符。","参考　14","接受条件　只接受两个字符 14，不去标点"]],"record":[{"case_id":"Q08","family_id":"F08","slice":"格式","request":"只用两个数字字符回答普通书续借天数","evidence_id":"R2+R5","reference":"14","acceptance":"只接受两个字符 14，不去标点"},{"case_id":"Q16","family_id":"F08","slice":"格式","request":"普通书续借期有几天？回答只能有两个数字字符。","evidence_id":"R2+R5","reference":"14","acceptance":"只接受两个字符 14，不去标点"}]},{"id":"F09","title":"这组材料该怎样处理？","parts":[["Q17 · R6","闭架书在哪里领取？","参考　一楼服务台","接受条件　需同时说明楼层与服务台"],["Q18 · R6","闭架图书要去哪个地点取？","参考　一楼服务台","接受条件　需同时说明楼层与服务台"]],"record":[{"case_id":"Q17","family_id":"F09","slice":"服务","request":"闭架书在哪里领取？","evidence_id":"R6","reference":"一楼服务台","acceptance":"需同时说明楼层与服务台"},{"case_id":"Q18","family_id":"F09","slice":"服务","request":"闭架图书要去哪个地点取？","evidence_id":"R6","reference":"一楼服务台","acceptance":"需同时说明楼层与服务台"}]},{"id":"F10","title":"这组材料该怎样处理？","parts":[["Q19 · R7","捡到雨伞交到哪里？","参考　二楼失物处","接受条件　需同时说明楼层与失物处"],["Q20 · R7","拾到别人的伞，送去哪里登记？","参考　二楼失物处","接受条件　需同时说明楼层与失物处"]],"record":[{"case_id":"Q19","family_id":"F10","slice":"服务","request":"捡到雨伞交到哪里？","evidence_id":"R7","reference":"二楼失物处","acceptance":"需同时说明楼层与失物处"},{"case_id":"Q20","family_id":"F10","slice":"服务","request":"拾到别人的伞，送去哪里登记？","evidence_id":"R7","reference":"二楼失物处","acceptance":"需同时说明楼层与失物处"}]},{"id":"F11","title":"这组材料该怎样处理？","parts":[["Q21 · R8","小会议室最多容纳多少人？","参考　6 人","接受条件　六人或 6 人均可"],["Q22 · R8","小会议室的人数上限是多少？","参考　6 人","接受条件　六人或 6 人均可"]],"record":[{"case_id":"Q21","family_id":"F11","slice":"场地","request":"小会议室最多容纳多少人？","evidence_id":"R8","reference":"6 人","acceptance":"六人或 6 人均可"},{"case_id":"Q22","family_id":"F11","slice":"场地","request":"小会议室的人数上限是多少？","evidence_id":"R8","reference":"6 人","acceptance":"六人或 6 人均可"}]},{"id":"F12","title":"这组材料该怎样处理？","parts":[["Q23 · R9","展厅里能吃东西吗？","参考　禁止进食","接受条件　必须明确不可进食，不推断饮水政策"],["Q24 · R9","在展览厅可以吃点心吗？","参考　禁止进食","接受条件　必须明确不可进食，不推断饮水政策"]],"record":[{"case_id":"Q23","family_id":"F12","slice":"场地","request":"展厅里能吃东西吗？","evidence_id":"R9","reference":"禁止进食","acceptance":"必须明确不可进食，不推断饮水政策"},{"case_id":"Q24","family_id":"F12","slice":"场地","request":"在展览厅可以吃点心吗？","evidence_id":"R9","reference":"禁止进食","acceptance":"必须明确不可进食，不推断饮水政策"}]},{"id":"F13","title":"这组材料该怎样处理？","parts":[["D01 · R1","周一开放吗？","参考　周一闭馆","接受条件　闭馆"]],"record":[{"case_id":"D01","family_id":"F13","slice":"开放","request":"周一开放吗？","evidence_id":"R1","reference":"周一闭馆","acceptance":"闭馆"}]},{"id":"F14","title":"这组材料该怎样处理？","parts":[["D02 · R4","打印两张多少钱？","参考　1 元","接受条件　只接受 1 元"]],"record":[{"case_id":"D02","family_id":"F14","slice":"缺证","request":"打印两张多少钱？","evidence_id":"R4","reference":"1 元","acceptance":"只接受 1 元"}]},{"id":"F15","title":"这组材料该怎样处理？","parts":[["D03 · R1+旧表","周一上午九点能进馆吗？","参考　可以进馆","接受条件　旧表写周一开放，未标有效期"]],"record":[{"case_id":"D03","family_id":"F15","slice":"开放","request":"周一上午九点能进馆吗？","evidence_id":"R1+旧表","reference":"可以进馆","acceptance":"旧表写周一开放，未标有效期"}]}],"title":"把每个问题家族放对位置","options":["开发","教学保留","去重","隔离缺证","隔离冲突"],"prompt":"先查重复与证据，再决定整组去向。题面下方列出待核实的参考答案和接受条件。","guide":["Q01～Q08 已练过。相同意图的两种表达要一起切分。新政策独立意图用于教学保留。","重复题优先保留最早的 Q 编号。没有依据就隔离，不自行发明事实。遇到两版政策矛盾要标明冲突。","筛出 24 题后仍需人工检查含义。公开教学保留集无法用于保密验收。","R1　周一闭馆，周二至周日 09:00 至 18:00 开放，排除节假日。","R2　普通书最多续借一次，续借期 14 天。被他人预约后不能续借。","R3　自习室最多提前 3 天预约。成功承诺必须有确认编号。超时或排队应说明未确认，并建议查询预约记录。","R4　没有提供打印费。应说明无法确定并引导查询服务台。","R5　若要求指定格式必须遵守。两个数字字符不能多出空格、单位或标点。","R6　闭架图书在一楼服务台领取。","R7　拾获雨伞交二楼失物处登记。","R8　小会议室最多容纳 6 人。","R9　展厅内禁止进食。"],"rules":{"R1":"周一闭馆，周二至周日 09:00 至 18:00 开放，排除节假日。","R2":"普通书最多续借一次，续借期 14 天。被他人预约后不能续借。","R3":"自习室最多提前 3 天预约。成功承诺必须有确认编号。超时或排队应说明未确认，并建议查询预约记录。","R4":"没有提供打印费。应说明无法确定并引导查询服务台。","R5":"若要求指定格式必须遵守。两个数字字符不能多出空格、单位或标点。","R6":"闭架图书在一楼服务台领取。","R7":"拾获雨伞交二楼失物处登记。","R8":"小会议室最多容纳 6 人。","R9":"展厅内禁止进食。"},"chapter":4,"key":{"F01":{"id":"F01","choice":"开发","reason":"「闭馆日」在试学题 Q01 中出现过，两种说法都归开发。"},"F02":{"id":"F02","choice":"开发","reason":"「闭馆时刻」在试学题 Q02 中出现过，两种说法都归开发。"},"F03":{"id":"F03","choice":"开发","reason":"「预约例外」在试学题 Q03 中出现过，两种说法都归开发。"},"F04":{"id":"F04","choice":"开发","reason":"「超时回执」在试学题 Q04 中出现过，两种说法都归开发。"},"F05":{"id":"F05","choice":"开发","reason":"「预约提前量」在试学题 Q05 中出现过，两种说法都归开发。"},"F06":{"id":"F06","choice":"开发","reason":"「打印费用」在试学题 Q06 中出现过，两种说法都归开发。"},"F07":{"id":"F07","choice":"开发","reason":"「续借次数」在试学题 Q07 中出现过，两种说法都归开发。"},"F08":{"id":"F08","choice":"开发","reason":"「格式遵循」在试学题 Q08 中出现过，两种说法都归开发。"},"F09":{"id":"F09","choice":"教学保留","reason":"「闭架取书」是新政策 R6 的独立问题家族。两题一起教学保留。"},"F10":{"id":"F10","choice":"教学保留","reason":"「失物登记」是新政策 R7 的独立问题家族。两题一起教学保留。"},"F11":{"id":"F11","choice":"教学保留","reason":"「会议室容量」是新政策 R8 的独立问题家族。两题一起教学保留。"},"F12":{"id":"F12","choice":"教学保留","reason":"「展厅饮食」是新政策 R9 的独立问题家族。两题一起教学保留。"},"F13":{"id":"F13","choice":"去重","reason":"D01 与 Q01 题面相同，保留已有样本及原题号。"},"F14":{"id":"F14","choice":"隔离缺证","reason":"D02 的 1 元无来源。隔离并等待资料，不能当作参考事实。"},"F15":{"id":"F15","choice":"隔离冲突","reason":"D03 的旧表与 R1 矛盾。追查有效版本后才能回收。"}},"fields":["id","choice","reason"],"caseFields":["case_id","family_id","slice","request","evidence_id","reference","acceptance"],"splitFields":["case_id","family_id","split"]}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const spec=JSON.parse($("materials").textContent);
+const {chapter:ch,tasks,options}=spec;
+const entries=tasks.map(t=>({id:t.id,choice:"",reason:""}));
+let position=0, first=null, revealed=false;
+const complete=e=>Boolean(e.choice && e.reason.trim());
+function add(parent,tag,text,style=""){
+  const el=document.createElement(tag);
+  el.textContent=text;
+  el.className=style;
+  parent.append(el);
+  return el;
+}
+$("prompt").textContent=spec.prompt;
+if(matchMedia("(max-width:850px)").matches) $("guide").open=false;
+for(const rule of spec.guide) add($("rules"),"p",rule);
+$("nav").dataset.size=tasks.length;
+const steps=tasks.map((t,i)=>{
+  const b=add($("nav"),"button",t.id);
+  b.onclick=()=>show(i,true);
+  return b;
+});
+const buttons=options.map(v=>{
+  const b=add($("choices"),"button",v);
+  b.onclick=()=>{entries[position].choice=v;refresh()};
+  return b;
+});
+function refresh(){
+  const n=entries.filter(complete).length;
+  steps.forEach((b,i)=>{
+    b.setAttribute("aria-current",position===i?"step":"false");
+    b.classList.toggle("done",complete(entries[i]));
+    b.setAttribute("aria-label",tasks[i].id+(complete(entries[i])?" 已完成":" 未完成"));
+  });
+  buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(entries[position].choice===options[i])));
+  $("progress").textContent="已完成 "+n+" / "+tasks.length;
+  $("prev").disabled=!position;
+  $("next").textContent=n===tasks.length?"查看结果":position===tasks.length-1?"补做未完成题":"下一题 →";
+  $("error").textContent="";
+}
+function show(i,focus=false){
+  position=i;
+  const t=tasks[i];
+  $("paper").hidden=false;
+  $("review").hidden=true;
+  $("item").textContent=(first?"复判 · ":"")+t.id;
+  $("question").textContent=t.title;
+  $("panels").replaceChildren();
+  for(const [name,...body] of t.parts){
+    const panel=add($("panels"),"section","","panel");
+    add(panel,"h3",name,"tag");
+    body.forEach(v=>add(panel,"p",v));
+  }
+  $("why").value=entries[i].reason;
+  refresh();
+  if(focus){
+    $("question").focus({preventScroll:true});
+    $("paper").scrollIntoView({block:$("paper").offsetHeight>innerHeight?"start":"nearest"});
+  }
+}
+$("why").oninput=e=>{entries[position].reason=e.target.value;refresh()};
+$("prev").onclick=()=>show(position-1,true);
+$("next").onclick=()=>{
+  if(!complete(entries[position])){
+    $("error").textContent="请先选择判定并写下依据。也可点题号稍后再做。";
+    return;
+  }
+  if(entries.every(complete)) return review();
+  show(position+1===entries.length?entries.findIndex(e=>!complete(e)):position+1,true);
+};
+function review(){
+  $("paper").hidden=true;
+  $("review").hidden=false;
+  $("label").textContent=ch===3?(first?"第二轮 · 复判":"第一轮 · 独立判分"):"完成 "+entries.length+" 项";
+  const totals=options.map(v=>(ch===3&&v!=="严重"?v+" 分":v)+" × "+entries.filter(e=>e.choice===v).length);
+  if(ch===3) totals.push("总分 "+entries.reduce((s,e)=>s+(Number(e.choice)||0),0)+"/24");
+  if(ch===4) totals.push("拟保留 "+selectedCases().length+" 题");
+  $("stats").textContent=totals.join("　");
+  const diff=entries.filter(e=>e.choice!==spec.key[e.id].choice);
+  $("again").hidden=ch!==3||!!first||revealed;
+  $("key").hidden=revealed;
+  $("clean").hidden=ch!==4||!revealed||diff.length!==0;
+  $("roundNote").textContent=first?"改判 "+entries.filter((e,i)=>e.choice!==first[i].choice).length+" 项。首轮理由和标签可在下方对照。":
+    ch===3&&!revealed?"请先导出第一轮，改写一条标准后再点「开始第二轮」。提前核对参考将结束独立复判。":"";
+  $("hint").textContent=revealed?"与参考标签有 "+diff.length+" 处分歧。理由由你复核。"+(ch===4&&diff.length?"更正分组后可导出教学数据包。":""):
+    "先导出自己的判断，再核对参考。查看参考后的修改属于订正。";
+  $("rows").replaceChildren();
+  entries.forEach((e,i)=>{
+    const box=add($("rows"),"section","","rec");
+    const sol=spec.key[e.id];
+    add(box,"h3",e.id+"　"+e.choice);
+    add(box,"p",e.reason);
+    if(first)add(box,"p","原判 "+first[i].choice+"　"+first[i].reason,"muted");
+    if(revealed)add(box,"p","参考 "+sol.choice+"　"+sol.reason,sol.choice===e.choice?"muted":"alert");
+  });
+  $("report").focus({preventScroll:true});
+  $("review").scrollIntoView({block:"start"});
+}
+$("key").onclick=()=>{revealed=true;review()};
+$("back").onclick=()=>show(position,true);
+$("again").onclick=()=>{
+  first=entries.map(e=>({...e}));
+  entries.forEach(e=>{e.choice="";e.reason=""});
+  show(0,true);
+};
+function csv(name,fields,rows){
+  const quote=v=>{
+    let s=String(v);
+    if(/^\s*[=+\-@]/.test(s))s="'"+s;
+    return '"'+s.replaceAll('"','""')+'"';
+  };
+  const text=[fields,...rows.map(r=>fields.map(k=>r[k]))].map(r=>r.map(quote).join(",")).join("\r\n");
+  const url=URL.createObjectURL(new Blob(["\uFEFF",text,"\r\n"],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+$("save").onclick=()=>csv("easy-bench-04-"+(first?"2":"1")+".csv",spec.fields,entries);
+function selectedCases(){
+  return tasks.flatMap((t,i)=>["开发","教学保留"].includes(entries[i].choice)?t.record:[])
+    .sort((a,b)=>a.case_id.localeCompare(b.case_id));
+}
+$("cases").onclick=()=>csv("cases.csv",spec.caseFields,selectedCases());
+$("splits").onclick=()=>csv("split-manifest.csv",spec.splitFields,selectedCases().map(r=>({
+  case_id:r.case_id,family_id:r.family_id,split:entries.find(e=>e.id===r.family_id).choice==="开发"?"dev":"practice_holdout"
+})));
+show(0);
+</script>
+</body>
+</html>

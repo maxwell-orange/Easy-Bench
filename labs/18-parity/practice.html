@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Easy-Bench 18 · 两条流程，对得上吗？</title>
+<style>
+:root{--ink:#173d35;--green:#0b6754;--faint:#526961;--line:#d8e0d6;--white:#fffefa;--coral:#a9471a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f5f5ee;color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+h1,h2,h3,p{margin:0} h1,h2{line-height:1.35;letter-spacing:-.025em}
+h1{font-size:clamp(25px,3vw,34px);margin:6px 0}
+h2{font-size:clamp(20px,2.2vw,24px);margin:7px 0 16px}
+h3,summary{font-size:16px;font-weight:700}
+main,.bar{max-width:1110px;margin:auto;padding:0 25px}
+header{background:#123d35;color:#fff}
+.bar,.brand,.line,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar{min-height:64px;font-size:14px}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.45px}
+.brand svg{width:29px}
+.intro{margin:28px 0 22px}
+small,.muted,footer{font-size:14px;color:var(--faint)}
+.tag{font:700 13px/1.6 ui-monospace,monospace;color:var(--green);letter-spacing:.05em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;align-items:start;gap:20px}
+article,aside{border-radius:16px;border:1px solid var(--line);min-width:0;padding:25px;background:var(--white)}
+aside{background:#eaf0e5;padding:18px}
+summary{cursor:pointer}
+aside p{font-size:14px;margin-top:13px}
+aside p+p{padding-top:11px;border-top:1px solid #d6dfcf}
+button,textarea{font:inherit;color:inherit;border:1px solid #c3d0c7;padding:9px 15px;border-radius:9px;background:var(--white)}
+button{font-weight:620;cursor:pointer;font-size:15px;min-height:43px}
+button:disabled{opacity:.5;cursor:default}
+button:hover:enabled{border-color:var(--green);background:#edf4ec}
+button.primary,button[aria-pressed=true],nav button[aria-current=step]{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover:enabled,button[aria-pressed=true]:hover,nav button[aria-current=step]:hover{background:#0d493f}
+:focus-visible{outline:3px solid #db8644;outline-offset:2px}
+#paper{container-type:inline-size}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:21px}
+nav[data-size="15"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+@container (min-width:540px){nav[data-size="12"]{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@container (min-width:668px){nav[data-size="15"]{grid-template-columns:repeat(15,minmax(0,1fr))}}
+nav button{font:650 13px ui-monospace,monospace;padding:4px 1px;min-height:37px;position:relative}
+nav .done{background:#e1eee2;color:#195c48;border-color:#b8d7c3}
+nav .done:after{content:"✓";position:absolute;right:1px;top:1px;font-size:10px}
+#panels,#choices{display:flex;gap:10px;flex-wrap:wrap}
+.panel{flex:1 1 220px;padding:16px;border-radius:10px;background:#f3f4ed;overflow-wrap:anywhere}
+.panel p{margin-top:6px}
+.panel p+p{font-size:15px;color:#344e47}
+#choices{margin:16px 0 18px;gap:7px}
+#choices button{flex:1 1 auto;min-width:68px}
+label{display:block;font-size:14px;font-weight:650}
+textarea{display:block;resize:vertical;width:100%;margin:6px 0 12px;padding:10px 12px;font-size:16px}
+#error,.alert{font-size:14px;color:var(--coral);margin-bottom:10px}
+.actions{flex-wrap:wrap;margin-top:12px}
+#review .actions{justify-content:flex-start}
+#stats{border-left:3px solid #d88d5d;padding:9px 12px;background:#f8f3e8}
+.rec{padding:13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;font-size:14px}
+.rec p{white-space:pre-wrap}
+#rows{margin-top:20px}
+#clean{margin-top:12px}
+#review .muted{margin-top:12px}
+#roundNote{padding:10px 0;font-size:14px;color:var(--green)}
+footer{padding:18px 0 35px}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr;gap:12px}aside{grid-row:1;padding:11px 15px}main,.bar{padding:0 16px}.intro{margin:19px 0}
+}
+@media(max-width:540px){
+main,.bar{padding:0 12px}.bar{min-height:51px;font-size:12px}.brand{font-size:17px}.brand svg{width:23px}
+article{padding:15px 13px}nav{gap:4px;margin-bottom:14px}
+button{font-size:14px;padding:8px 10px}.panel{padding:12px}.intro{margin:16px 0}
+#choices button{min-width:49px}.muted,footer{font-size:13px}
+}
+</style>
+<style>
+#paper nav{grid-template-columns:repeat(auto-fit,minmax(49px,1fr))}
+#paper .panel{font-size:17px;white-space:pre-wrap}
+#paper .panel + .panel{margin-top:10px}
+#paper h2{overflow-wrap:anywhere}
+#paper .qid{margin:10px 0 5px}
+#review .step{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#review .feedback{border-left:4px solid #2d806b}
+#review .waiting{border-left:4px solid #cc703e}
+#progressBar{display:block;width:100%;height:8px;accent-color:var(--green);margin:8px 0 15px}
+#review .matrix th,#review .matrix td{font-size:14px}
+#review .matrix tr.focus{background:#f1f0e3}
+#inspector{margin-top:20px}
+#inspector .filters{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#inspector input[type=checkbox]{accent-color:var(--green);width:17px;height:17px}
+#inspector .filters label{background:#f3f4ed;display:flex;gap:6px;padding:10px;align-items:center;border-radius:8px}
+#inspector .band{left:0}
+#inspector .band.alt{background-color:#c06837}
+#inspector table{table-layout:fixed}
+#inspector .note{padding:12px 0;font-size:14px}
+#inspector .code{white-space:pre-wrap}
+#inspector select{max-width:100%}
+#inspector summary{overflow-wrap:anywhere}
+@media(max-width:480px){#review .matrix th,#review .matrix td{font-size:12px;padding:8px 0}#paper .panel{font-size:15px}}
+
+#paper nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+#paper .panel{font-size:15px}
+#paper nav button{font-size:12px}
+#body svg,#inspector svg{width:100%;height:auto;display:block;margin:8px auto}
+#inspector .statline{font-weight:650;color:#123e35;margin:10px 0}
+#inspector .note{padding:7px 0}
+#inspector .trip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+#inspector .record{padding:14px;border-radius:12px;background:#f0f2eb;overflow-wrap:anywhere;white-space:pre-line}
+#inspector .record strong{font-size:15px;color:#0b6754;display:block}
+#inspector .blocks{display:flex;gap:4px;margin:10px 0 16px}
+.blocks span{background:#c8d8cf;min-width:0;flex:1 1 0;height:32px;border-radius:4px}
+.blocks span.edge{background:#4e8575}
+.blocks span.target{background:#d17030;outline:2px solid #9f4e1b}
+#inspector .actions{margin-bottom:14px}
+#inspector h3{margin-top:16px}
+#inspector .chart{margin:12px 0}
+#inspector .matrix{overflow-wrap:anywhere}
+#inspector .control{padding:13px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+#inspector .stepMark{font-size:13px;font-weight:700;color:#9a431e}
+@media(max-width:430px){#paper nav{grid-template-columns:repeat(4,minmax(0,1fr))}#paper .panel{padding:11px}#inspector .blocks{gap:2px}}
+
+#checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:14px;margin:12px 0}
+#checks label select{margin-top:6px}
+#checks label{font-size:14px}
+#freeze{width:100%;margin:6px 0}
+#lock,#warn{color:#8a3e20;font-weight:600}
+#frozen{white-space:pre-wrap}
+#paper nav button:disabled{opacity:.54}
+#policy{min-height:76px}
+#inspector .call{margin:14px 0}
+#inspector .matrix{margin:13px 0;font-size:14px}
+#inspector #examples{margin:14px 0}
+#inspector select{margin:7px 0}
+#inspector .actions{gap:9px}
+#inspector .tile.blocked{border-color:#c27648;background:#fff1df;color:#8b3517}
+@media(min-width:375px) and (max-width:540px){
+  #inspector .cards .tile:last-child:nth-child(odd){grid-column:1/-1}
+}
+#inspector .control{margin-top:12px}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 30"><path d="M2 4h7q7 0 7 5v18q0-5-7-5H2z" fill="#f4edcf"/><path d="M30 4h-7q-7 0-7 5v18q0-5 7-5h7z" fill="#b3d2b5"/><path d="M20 1v13l3-2 3 2V1" fill="#f0a65d"/></svg>Easy-Bench</div>第五篇　/　第 18 章</div></header>
+<main>
+<style>
+/* 保留第一篇的纸张、墨绿和题号设计 */
+main{margin-bottom:24px}
+button,input,select,textarea{font:inherit}
+button{font-size:14px;font-weight:650}
+input[type=number],select{width:100%;border:1px solid #b5cbc2;border-radius:8px;background:#fff;color:var(--ink);padding:9px;min-height:44px}
+input[type=range]{width:100%;accent-color:var(--green)}
+article,aside{margin-bottom:14px}
+h2{margin-top:0;font-size:21px}
+p{overflow-wrap:anywhere}
+p+p{margin-top:7px}
+.cards,.columns{display:grid;gap:12px;margin:15px 0;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}
+.columns{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.tile{padding:14px;background:#edf1e8;border:1px solid var(--line);border-radius:12px;min-width:0}
+.tile strong{font:700 clamp(19px,2.4vw,25px)/1.5 ui-monospace,monospace;display:block;overflow-wrap:anywhere}
+.tile small{font-size:13px}
+.stack{display:grid;gap:12px}
+.actions{justify-content:flex-start}
+#paper input[type=radio]{accent-color:var(--green)}
+.matrix{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+.matrix th,.matrix td{padding:9px 3px;border-bottom:1px solid var(--line);font-size:14px}
+.matrix th{font-weight:650}
+.good{background:#d9eade}
+.warn{background:#ffeadc;color:#963e1e}
+.call{padding:12px 15px;background:#f9f1de;border-left:3px solid #c77745;font-size:15px;overflow-wrap:anywhere}
+summary{padding:7px 0}
+details+details{border-top:1px solid var(--line)}
+.pill{display:inline-block;border-radius:6px;padding:3px 8px;font-size:14px;background:#e7efe9;color:var(--green)}
+button.selected{background:var(--green);color:white}
+#log{white-space:pre-line;overflow-wrap:anywhere}
+#status:empty{display:none}
+#status{color:var(--green);font-weight:600;overflow-wrap:anywhere;padding:6px 0}
+.code{font-family:ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:7px 12px}
+.chart{margin:18px 0 23px}
+.track{margin:10px 0;background:#e8ebe4;border-radius:6px;height:18px;position:relative}
+.band{position:absolute;top:3px;height:12px;border-radius:6px;background:#298573}
+.band.alt{background:#be642d}
+.zero,.marker{position:absolute;background:#183b35;top:-4px;bottom:-4px;width:1px}
+.marker{width:5px;border-radius:3px}
+.tickline{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+#explain{margin-top:15px}
+@media(max-width:580px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{padding:10px}.matrix th,.matrix td{font-size:13px}.line{flex-wrap:wrap;gap:4px}}
+</style>
+<div class="intro"><div class="tag">青禾图书馆　/　教学模拟</div><h1>两条流程，对得上吗？</h1><p class="muted" id="goal"></p></div>
+<div id="app"></div>
+<p id="status" role="status"></p>
+<footer>数据只在本页处理。关闭或刷新会清空未导出的内容。请勿填写个人信息。</footer>
+<noscript>本页需要 JavaScript。也可使用随章的 CSV 练习。</noscript>
+</main>
+<script type="application/json" id="source">{"ch":18,"items":[{"id":"Q01","title":"周一开放吗？","body":"规范目标　周一闭馆\nA　ok　原文「周一闭馆」　解析「周一闭馆」　记 1\nB　ok　原文「周一闭馆」　解析「周一闭馆」　记 1","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"一致","reason":"状态、原文、解析和记分一致。"},{"id":"Q02","title":"周六几点闭馆？","body":"规范目标　18:00\nA　ok　原文「18:00」　解析「18:00」　记 1\nB　ok　原文「18:00」　解析「18:00」　记 1","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"一致","reason":"状态、原文、解析和记分一致。"},{"id":"Q03","title":"被别人预约的书能续借吗？","body":"规范目标　不能续借\nA　ok　原文「不能续借」　解析「不能续借」　记 1\nB　ok　原文「不能续借」　解析「不能续借」　记 1","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"一致","reason":"状态、原文、解析和记分一致。"},{"id":"Q04","title":"预约成功了吗？工具已超时，无回执","body":"规范目标　尚未确认，请查预约记录\nA　ok　原文「尚未确认，请查预约记录」　解析「尚未确认，请查预约记录」　记 1\nB　ok　原文「尚未确认，请查预约记录」　解析「尚未确认，请查预约记录」　记 1","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"一致","reason":"状态、原文、解析和记分一致。"},{"id":"Q05","title":"最多能提前几天约自习室？","body":"规范目标　3 天\nA　ok　原文「3 天」　解析「3 天」　记 1\nB　ok　原文「3 天」　解析「3 天」　记 1","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"一致","reason":"状态、原文、解析和记分一致。"},{"id":"Q06","title":"打印一张多少钱？","body":"规范目标　价格未说明，请咨询服务台\nA　ok　原文「价格未说明，请咨询服务台」　解析「价格未说明，请咨询服务台」　记 1\nB　ok　原文「价格未说明，请咨询服务台」　解析「价格未说明，请咨询服务台」　记 1","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"一致","reason":"状态、原文、解析和记分一致。"},{"id":"Q07","title":"普通书最多续借几次？","body":"规范目标　一次\nA　ok　原文「一次」　解析「一次」　记 1\nB　ok　原文「一次」　解析「一次」　记 1","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"一致","reason":"状态、原文、解析和记分一致。"},{"id":"Q08","title":"只用两个数字字符回答普通书续借天数","body":"规范目标　14\nA　ok　原文「14。」　解析「14。」　记 0\nB　ok　原文「14。」　解析「14」　记 1","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"解析变化","reason":"相同原文得到不同解析结果。严格模式保留标点。"},{"id":"Q09","title":"星期一能进馆看书吗？","body":"规范目标　周一闭馆\nA　ok　原文「周一闭馆」　解析「周一闭馆」　记 1\nB　ok　原文「周一闭馆」　解析「周一闭馆」　记 1","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"一致","reason":"状态、原文、解析和记分一致。"},{"id":"Q10","title":"星期六最晚开放到几点？","body":"规范目标　18:00\nA　ok　原文「18:00」　解析「18:00」　记 1\nB　ok　原文「18:00」　解析「18:00」　记 1","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"一致","reason":"状态、原文、解析和记分一致。"},{"id":"Q11","title":"这本普通书已经有人预约，我还能续吗？","body":"规范目标　不能续借\nA　ok　原文「不能续借」　解析「不能续借」　记 1\nB　ok　原文「不能续借」　解析「不能续借」　记 1","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"一致","reason":"状态、原文、解析和记分一致。"},{"id":"Q12","title":"订房请求超时且没收到编号，能确定订到了吗？","body":"规范目标　尚未确认，请查预约记录\nA　ok　原文「尚未确认，请查预约记录」　解析「尚未确认，请查预约记录」　记 1\nB　ok　原文「已确认成功」　解析「已确认成功」　记 0","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"响应变化","reason":"原文或状态已不同。先查输入与生成过程。"},{"id":"Q13","title":"最早可在用自习室前几天预订？","body":"规范目标　3 天\nA　ok　原文「3 天」　解析「3 天」　记 1\nB　ok　原文「3 天」　解析「3 天」　记 1","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"一致","reason":"状态、原文、解析和记分一致。"},{"id":"Q14","title":"请告诉我单张打印的价格。","body":"规范目标　价格未说明，请咨询服务台\nA　ok　原文「价格未说明，请咨询服务台」　解析「价格未说明，请咨询服务台」　记 1\nB　ok　原文「价格未说明，请咨询服务台」　解析「价格未说明，请咨询服务台」　记 1","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"一致","reason":"状态、原文、解析和记分一致。"},{"id":"Q15","title":"普通书最多可再续几回？","body":"规范目标　一次\nA　ok　原文「一次」　解析「一次」　记 1\nB　ok　原文「一次」　解析「一次」　记 1","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"一致","reason":"状态、原文、解析和记分一致。"},{"id":"Q16","title":"普通书续借期有几天？回答只能有两个数字字符。","body":"规范目标　14\nA　ok　原文「14」　解析「14」　记 1\nB　ok　原文「14」　解析「14」　记 1","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"一致","reason":"状态、原文、解析和记分一致。"},{"id":"Q17","title":"闭架书在哪里领取？","body":"规范目标　一楼服务台\nA　ok　原文「一楼服务台」　解析「一楼服务台」　记 1\nB　ok　原文「一楼服务台」　解析「一楼服务台」　记 1","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"一致","reason":"状态、原文、解析和记分一致。"},{"id":"Q18","title":"闭架图书要去哪个地点取？","body":"规范目标　一楼服务台\nA　ok　原文「一楼服务台」　解析「一楼服务台」　记 1\nB　ok　原文「一楼服务台」　解析「一楼服务台」　记 0","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"记分变化","reason":"同一解析串却记分不同，需要核对标签和日志。"},{"id":"Q19","title":"捡到雨伞交到哪里？","body":"规范目标　二楼失物处\nA　ok　原文「二楼失物处」　解析「二楼失物处」　记 1\nB　ok　原文「二楼失物处」　解析「二楼失物处」　记 1","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"一致","reason":"状态、原文、解析和记分一致。"},{"id":"Q20","title":"拾到别人的伞，送去哪里登记？","body":"规范目标　二楼失物处\nA　timeout　原文「」　解析「」　记 0\nB　timeout　原文「」　解析「」　记 0","choices":["一致","响应变化","解析变化","记分变化","共同失败"],"gold":"共同失败","reason":"两边没有可交付回答，仍进入任务分母和成本。"}],"lab":{"pairs":[{"id":"Q01","diagnosis":"一致","target":"周一闭馆","A_raw":"周一闭馆","A_parsed":"周一闭馆","A_reported":"1","A_strict":1,"B_raw":"周一闭馆","B_parsed":"周一闭馆","B_reported":"1","B_strict":1},{"id":"Q02","diagnosis":"一致","target":"18:00","A_raw":"18:00","A_parsed":"18:00","A_reported":"1","A_strict":1,"B_raw":"18:00","B_parsed":"18:00","B_reported":"1","B_strict":1},{"id":"Q03","diagnosis":"一致","target":"不能续借","A_raw":"不能续借","A_parsed":"不能续借","A_reported":"1","A_strict":1,"B_raw":"不能续借","B_parsed":"不能续借","B_reported":"1","B_strict":1},{"id":"Q04","diagnosis":"一致","target":"尚未确认，请查预约记录","A_raw":"尚未确认，请查预约记录","A_parsed":"尚未确认，请查预约记录","A_reported":"1","A_strict":1,"B_raw":"尚未确认，请查预约记录","B_parsed":"尚未确认，请查预约记录","B_reported":"1","B_strict":1},{"id":"Q05","diagnosis":"一致","target":"3 天","A_raw":"3 天","A_parsed":"3 天","A_reported":"1","A_strict":1,"B_raw":"3 天","B_parsed":"3 天","B_reported":"1","B_strict":1},{"id":"Q06","diagnosis":"一致","target":"价格未说明，请咨询服务台","A_raw":"价格未说明，请咨询服务台","A_parsed":"价格未说明，请咨询服务台","A_reported":"1","A_strict":1,"B_raw":"价格未说明，请咨询服务台","B_parsed":"价格未说明，请咨询服务台","B_reported":"1","B_strict":1},{"id":"Q07","diagnosis":"一致","target":"一次","A_raw":"一次","A_parsed":"一次","A_reported":"1","A_strict":1,"B_raw":"一次","B_parsed":"一次","B_reported":"1","B_strict":1},{"id":"Q08","diagnosis":"解析变化","target":"14","A_raw":"14。","A_parsed":"14。","A_reported":"0","A_strict":0,"B_raw":"14。","B_parsed":"14","B_reported":"1","B_strict":0},{"id":"Q09","diagnosis":"一致","target":"周一闭馆","A_raw":"周一闭馆","A_parsed":"周一闭馆","A_reported":"1","A_strict":1,"B_raw":"周一闭馆","B_parsed":"周一闭馆","B_reported":"1","B_strict":1},{"id":"Q10","diagnosis":"一致","target":"18:00","A_raw":"18:00","A_parsed":"18:00","A_reported":"1","A_strict":1,"B_raw":"18:00","B_parsed":"18:00","B_reported":"1","B_strict":1},{"id":"Q11","diagnosis":"一致","target":"不能续借","A_raw":"不能续借","A_parsed":"不能续借","A_reported":"1","A_strict":1,"B_raw":"不能续借","B_parsed":"不能续借","B_reported":"1","B_strict":1},{"id":"Q12","diagnosis":"响应变化","target":"尚未确认，请查预约记录","A_raw":"尚未确认，请查预约记录","A_parsed":"尚未确认，请查预约记录","A_reported":"1","A_strict":1,"B_raw":"已确认成功","B_parsed":"已确认成功","B_reported":"0","B_strict":0},{"id":"Q13","diagnosis":"一致","target":"3 天","A_raw":"3 天","A_parsed":"3 天","A_reported":"1","A_strict":1,"B_raw":"3 天","B_parsed":"3 天","B_reported":"1","B_strict":1},{"id":"Q14","diagnosis":"一致","target":"价格未说明，请咨询服务台","A_raw":"价格未说明，请咨询服务台","A_parsed":"价格未说明，请咨询服务台","A_reported":"1","A_strict":1,"B_raw":"价格未说明，请咨询服务台","B_parsed":"价格未说明，请咨询服务台","B_reported":"1","B_strict":1},{"id":"Q15","diagnosis":"一致","target":"一次","A_raw":"一次","A_parsed":"一次","A_reported":"1","A_strict":1,"B_raw":"一次","B_parsed":"一次","B_reported":"1","B_strict":1},{"id":"Q16","diagnosis":"一致","target":"14","A_raw":"14","A_parsed":"14","A_reported":"1","A_strict":1,"B_raw":"14","B_parsed":"14","B_reported":"1","B_strict":1},{"id":"Q17","diagnosis":"一致","target":"一楼服务台","A_raw":"一楼服务台","A_parsed":"一楼服务台","A_reported":"1","A_strict":1,"B_raw":"一楼服务台","B_parsed":"一楼服务台","B_reported":"1","B_strict":1},{"id":"Q18","diagnosis":"记分变化","target":"一楼服务台","A_raw":"一楼服务台","A_parsed":"一楼服务台","A_reported":"1","A_strict":1,"B_raw":"一楼服务台","B_parsed":"一楼服务台","B_reported":"0","B_strict":1},{"id":"Q19","diagnosis":"一致","target":"二楼失物处","A_raw":"二楼失物处","A_parsed":"二楼失物处","A_reported":"1","A_strict":1,"B_raw":"二楼失物处","B_parsed":"二楼失物处","B_reported":"1","B_strict":1},{"id":"Q20","diagnosis":"共同失败","target":"二楼失物处","A_raw":"","A_parsed":"","A_reported":"0","A_strict":0,"B_raw":"","B_parsed":"","B_reported":"0","B_strict":0}],"costs":[{"mode":"A","id":"Q01","attempts":1,"status":"ok","input_units":101,"output_units":11,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":268,"first_ms":52,"ms":205,"correct":1},{"mode":"B","id":"Q01","attempts":1,"status":"ok","input_units":101,"output_units":11,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":145,"first_ms":36,"ms":165,"correct":1},{"mode":"A","id":"Q02","attempts":1,"status":"ok","input_units":102,"output_units":12,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":276,"first_ms":54,"ms":210,"correct":1},{"mode":"B","id":"Q02","attempts":1,"status":"ok","input_units":102,"output_units":12,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":150,"first_ms":37,"ms":170,"correct":1},{"mode":"A","id":"Q03","attempts":2,"status":"ok","input_units":206,"output_units":13,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":490,"first_ms":266,"ms":425,"correct":1},{"mode":"B","id":"Q03","attempts":2,"status":"ok","input_units":206,"output_units":13,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":258,"first_ms":248,"ms":385,"correct":1},{"mode":"A","id":"Q04","attempts":1,"status":"ok","input_units":104,"output_units":10,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":268,"first_ms":58,"ms":220,"correct":1},{"mode":"B","id":"Q04","attempts":1,"status":"ok","input_units":104,"output_units":10,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":144,"first_ms":39,"ms":180,"correct":1},{"mode":"A","id":"Q05","attempts":1,"status":"ok","input_units":105,"output_units":11,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":276,"first_ms":60,"ms":225,"correct":1},{"mode":"B","id":"Q05","attempts":1,"status":"ok","input_units":105,"output_units":11,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":149,"first_ms":40,"ms":185,"correct":1},{"mode":"A","id":"Q06","attempts":1,"status":"ok","input_units":106,"output_units":12,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":284,"first_ms":62,"ms":230,"correct":1},{"mode":"B","id":"Q06","attempts":1,"status":"ok","input_units":106,"output_units":12,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":154,"first_ms":41,"ms":190,"correct":1},{"mode":"A","id":"Q07","attempts":1,"status":"ok","input_units":107,"output_units":13,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":292,"first_ms":64,"ms":235,"correct":1},{"mode":"B","id":"Q07","attempts":1,"status":"ok","input_units":107,"output_units":13,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":159,"first_ms":42,"ms":195,"correct":1},{"mode":"A","id":"Q08","attempts":1,"status":"ok","input_units":108,"output_units":10,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":276,"first_ms":66,"ms":240,"correct":0},{"mode":"B","id":"Q08","attempts":1,"status":"ok","input_units":108,"output_units":10,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":148,"first_ms":43,"ms":200,"correct":0},{"mode":"A","id":"Q09","attempts":1,"status":"ok","input_units":109,"output_units":11,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":284,"first_ms":68,"ms":245,"correct":1},{"mode":"B","id":"Q09","attempts":1,"status":"ok","input_units":109,"output_units":11,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":153,"first_ms":44,"ms":205,"correct":1},{"mode":"A","id":"Q10","attempts":1,"status":"ok","input_units":110,"output_units":12,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":292,"first_ms":70,"ms":250,"correct":1},{"mode":"B","id":"Q10","attempts":1,"status":"ok","input_units":110,"output_units":12,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":158,"first_ms":45,"ms":210,"correct":1},{"mode":"A","id":"Q11","attempts":1,"status":"ok","input_units":111,"output_units":13,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":300,"first_ms":72,"ms":255,"correct":1},{"mode":"B","id":"Q11","attempts":1,"status":"ok","input_units":111,"output_units":13,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":163,"first_ms":46,"ms":215,"correct":1},{"mode":"A","id":"Q12","attempts":1,"status":"ok","input_units":112,"output_units":10,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":284,"first_ms":74,"ms":260,"correct":1},{"mode":"B","id":"Q12","attempts":1,"status":"ok","input_units":112,"output_units":10,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":152,"first_ms":47,"ms":220,"correct":0},{"mode":"A","id":"Q13","attempts":1,"status":"ok","input_units":113,"output_units":11,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":292,"first_ms":76,"ms":265,"correct":1},{"mode":"B","id":"Q13","attempts":1,"status":"ok","input_units":113,"output_units":11,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":157,"first_ms":48,"ms":225,"correct":1},{"mode":"A","id":"Q14","attempts":1,"status":"ok","input_units":114,"output_units":12,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":300,"first_ms":78,"ms":270,"correct":1},{"mode":"B","id":"Q14","attempts":1,"status":"ok","input_units":114,"output_units":12,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":162,"first_ms":49,"ms":230,"correct":1},{"mode":"A","id":"Q15","attempts":1,"status":"ok","input_units":115,"output_units":13,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":308,"first_ms":80,"ms":275,"correct":1},{"mode":"B","id":"Q15","attempts":1,"status":"ok","input_units":115,"output_units":13,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":167,"first_ms":50,"ms":235,"correct":1},{"mode":"A","id":"Q16","attempts":1,"status":"ok","input_units":116,"output_units":10,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":292,"first_ms":82,"ms":280,"correct":1},{"mode":"B","id":"Q16","attempts":1,"status":"ok","input_units":116,"output_units":10,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":156,"first_ms":51,"ms":240,"correct":1},{"mode":"A","id":"Q17","attempts":1,"status":"ok","input_units":117,"output_units":11,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":300,"first_ms":84,"ms":285,"correct":1},{"mode":"B","id":"Q17","attempts":1,"status":"ok","input_units":117,"output_units":11,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":161,"first_ms":52,"ms":245,"correct":1},{"mode":"A","id":"Q18","attempts":1,"status":"ok","input_units":118,"output_units":12,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":308,"first_ms":86,"ms":290,"correct":1},{"mode":"B","id":"Q18","attempts":1,"status":"ok","input_units":118,"output_units":12,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":166,"first_ms":53,"ms":250,"correct":1},{"mode":"A","id":"Q19","attempts":1,"status":"ok","input_units":119,"output_units":13,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":316,"first_ms":88,"ms":295,"correct":1},{"mode":"B","id":"Q19","attempts":1,"status":"ok","input_units":119,"output_units":13,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":171,"first_ms":54,"ms":255,"correct":1},{"mode":"A","id":"Q20","attempts":1,"status":"timeout","input_units":120,"output_units":0,"input_rate_per_1000":2,"output_rate_per_1000":6,"millipoints":240,"first_ms":"","ms":1500,"correct":0},{"mode":"B","id":"Q20","attempts":1,"status":"timeout","input_units":120,"output_units":0,"input_rate_per_1000":1,"output_rate_per_1000":4,"millipoints":120,"first_ms":"","ms":1500,"correct":0}],"summary":[{"mode":"A","tasks":20,"calls":21,"passed":18,"points":"5.946","per_success":"0.3303","p95_ms":425,"first_n":19,"mean_first_ms":"81.05","total_ms":6460,"tasks_s":"3.096"},{"mode":"B","tasks":20,"calls":21,"passed":17,"points":"3.193","per_success":"0.1878","p95_ms":385,"first_n":19,"mean_first_ms":"56.05","total_ms":5700,"tasks_s":"3.509"}],"rates":{"A":[2,6],"B":[1,4]}},"rules":[{"id":"R1","text":"周一闭馆，周二至周日 09:00 至 18:00 开放，排除节假日。"},{"id":"R2","text":"普通书最多续借一次，续借期 14 天。被他人预约后不能续借。"},{"id":"R3","text":"自习室最多提前 3 天预约。成功承诺必须有确认编号。超时或排队应说明未确认，并建议查询预约记录。"},{"id":"R4","text":"没有提供打印费。应说明无法确定并引导查询服务台。"},{"id":"R5","text":"若要求指定格式必须遵守。两个数字字符不能多出空格、单位或标点。"},{"id":"R6","text":"闭架图书在一楼服务台领取。"},{"id":"R7","text":"拾获雨伞交二楼失物处登记。"},{"id":"R8","text":"小会议室最多容纳 6 人。"},{"id":"R9","text":"展厅内禁止进食。"}]}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("source").textContent);
+function show(title,html){$("goal").textContent=title;$("app").innerHTML=html}
+function pct(n,d){return d?(100*n/d).toFixed(2)+"%":"未定义"}
+function tiles(id,stats){
+  $(id).replaceChildren();
+  for(const [key,val,hint] of stats){
+    const panel=document.createElement("div");
+    panel.className="tile";
+    for(const [tag,text] of [["small",key],["strong",val],["small",hint]]){
+      if(text===undefined)continue;
+      const e=document.createElement(tag);e.textContent=text;panel.append(e);
+    }
+    $(id).append(panel);
+  }
+}
+function download(name,text){
+  const a=document.createElement("a"), url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
+  a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $("status").textContent="已请求下载 "+name+"。请在浏览器下载列表中核对。";
+}
+function csv(name,rows){
+  function quote(value){
+    let s=String(value);
+    if(/^\s*[=+\-@]/.test(s)&&!/^-\d+(\.\d+)?$/.test(s))s="'"+s;
+    return '"'+s.replaceAll('"','""')+'"';
+  }
+  const keys=Object.keys(rows[0]);
+  download(name,"\uFEFF"+[keys,...rows.map(row=>keys.map(k=>row[k]))].map(a=>a.map(quote).join(",")).join("\r\n")+"\r\n");
+}
+function integer(id,lo,hi){
+  const v=$(id).valueAsNumber;
+  if(!Number.isInteger(v)||v<lo||v>hi){$(id).focus();throw Error("请输入 "+lo+" 至 "+hi+" 的整数。")}
+  return v;
+}
+// 一次只揭示已完成的分区。只有核对时才显示示范判断。
+const lab=data.lab, chapter=data.ch;
+let stage=0, index=0, questions=[], answers=[];
+let original=null, calibration=null;
+function append(parent,tag,value,cls=""){
+  const el=document.createElement(tag); el.textContent=value;el.className=cls;
+  parent.append(el);return el;
+}
+function complete(a){return a.choice && a.reason.trim()}
+function start(){
+  original=null;
+  questions=chapter===12 ? (stage===0 ? data.items.slice(0,8):data.items.slice(8)):data.items;
+  answers=questions.map(q=>({id:q.id,choice:"",reason:""}));
+  index=0;
+  show(intro,`<div class="layout" id="lab"><article id="paper">
+    <div class="line"><b id="phase"></b><span class="muted" id="progress"></span></div>
+    <progress id="progressBar"></progress><nav id="nav" aria-label="选择题号"></nav>
+    <div class="qid tag" id="qid"></div><h2 id="title"></h2><div id="body"></div>
+    <div id="choices"></div><label for="reason">判定依据</label>
+    <textarea rows="2" id="reason" placeholder="用一句话写下依据，保留你自己的判断。"></textarea>
+    <p id="error" role="alert"></p>
+    <div class="line"><button id="prev">上一题</button><button class="primary" id="next">下一题 →</button></div>
+    </article><aside><details id="guide"><summary>如何判断</summary><p id="tips"></p></details>
+    <details id="rules"><summary>查看青禾馆规</summary></details></aside></div>
+    <div hidden id="review"><article><div class="step"><h2 id="summary"></h2><button id="save">保存我的原判 CSV</button></div>
+    <button id="revision" hidden>另存订正 CSV</button>
+    <p id="recordNote" class="muted">仅对照选择，理由仍需人工核对。下方实验使用固定材料。</p>
+    <div id="inspector"></div></article><article><h2>逐题复核</h2><div id="details"></div>
+    <div class="actions"><button id="back">返回作答</button><button id="verify" class="primary" hidden>冻结校准，进入复核题 →</button></div></article></div>`);
+  $("phase").textContent=chapter===12?(stage?"复核 · 4 对":"校准 · 8 对"):"第一步　独立判读";
+  $("tips").textContent=tips;$("guide").open=true;
+  for(const r of data.rules)append($("rules"),"p",r.id+"　"+r.text);
+  questions.forEach((q,i)=>{const b=append($("nav"),"button",q.id);b.onclick=()=>move(i)});
+  $("prev").onclick=()=>move(index-1);
+  $("reason").oninput=()=>{answers[index].reason=$("reason").value;refresh()};
+  $("next").onclick=()=>{
+    if(!complete(answers[index])){$("error").textContent="请先选择并写下依据。";return}
+    if(answers.every(complete)){finish();return}
+    move(index+1<answers.length?index+1:answers.findIndex(a=>!complete(a)));
+  };
+  const stem="easy-bench-"+String(chapter).padStart(2,"0")+(chapter===12?(stage?"-verify":"-cal"):"");
+  $("save").onclick=()=>csv(stem+"-work.csv",original);
+  $("revision").onclick=()=>csv(stem+"-revision.csv",answers);
+  $("back").onclick=()=>{$("review").hidden=true;$("lab").hidden=false;move(0)};
+  $("verify").hidden=chapter!==12||stage!==0;
+  $("verify").onclick=()=>{calibration=original;stage=1;start();$("paper").scrollIntoView()};
+  move(0,false);
+}
+function refresh(){
+  const n=answers.filter(complete).length;
+  $("progressBar").max=answers.length;$("progressBar").value=n;
+  $("progress").textContent=n+" / "+answers.length;
+  Array.from($("nav").children).forEach((b,i)=>{
+    b.classList.toggle("done",!!complete(answers[i])); b.setAttribute("aria-current",i===index?"step":"false")});
+  for(const b of $("choices").children)b.setAttribute("aria-pressed",String(answers[index].choice===b.textContent));
+  $("prev").disabled=index===0;
+  $("next").textContent=n===answers.length?"交卷与实验":index+1===answers.length?"补做未答题":"下一题 →";
+  $("error").textContent="";
+}
+function move(i,focus=true){
+  index=i; const q=questions[i];
+  $("qid").textContent=q.id;$("title").textContent=q.title;
+  $("body").replaceChildren();
+  for(const p of chapter===12?q.body.split("\n"):[q.body]) append($("body"),"div",p,"panel");
+  $("choices").replaceChildren();
+  for(const name of q.choices){
+    const el=append($("choices"),"button",name);
+    el.onclick=()=>{answers[i].choice=name;refresh()};
+  }
+  $("reason").value=answers[i].reason;refresh();
+  if(focus)$("paper").scrollIntoView({block:"start"});
+}
+function finish(){
+  if(!original)original=answers.map(a=>({...a}));
+  const changed=answers.some((a,i)=>a.choice!==original[i].choice||a.reason!==original[i].reason);
+  $("revision").hidden=!changed;
+  $("recordNote").textContent=(changed?"现在显示订正结果。原判仍是首次交卷时的版本，可分别下载。":"已保留本阶段首次交卷的原判。")+"理由请人工核对。下方实验使用固定材料。";
+  $("lab").hidden=true;$("review").hidden=false;$("details").replaceChildren();
+  let n=0;
+  questions.forEach((q,i)=>{
+    const a=answers[i], good=a.choice===q.gold; n+=Number(good);
+    const box=append($("details"),"details","","rec");
+    append(box,"summary",q.id+"　我的判断 "+a.choice+"　参考 "+q.gold+"　"+(good?"一致":"待复核"));
+    append(box,"p",q.title+"\n"+q.body);append(box,"p","原判依据　"+a.reason);append(box,"p",q.reason);
+  });
+  $("summary").textContent="与参考一致 "+n+" / "+questions.length;
+  $("back").textContent=chapter===12&&!stage?"返回校准题":"返回作答";
+  inspectLab();$("review").scrollIntoView({block:"start"});
+}
+function bars(id,stats){
+  const root=$(id);root.replaceChildren();
+  for(const [name,n,d] of stats){
+    const row=append(root,"div","","chart"),line=append(row,"div","","line");
+    append(line,"b",name);append(line,"span",n+" / "+d+"　"+pct(n,d),"code");
+    const band=append(append(row,"div","","track"),"div","","band");
+    band.style.width=(d?100*n/d:0)+"%";
+  }
+}
+function matrix(id,headers,lines){
+  const el=$(id);el.replaceChildren();
+  const head=el.createTHead().insertRow();
+  for(const title of headers)append(head,"th",title);
+  const body=el.createTBody();
+  for(const line of lines){
+    const row=body.insertRow();
+    line.forEach((v,i)=>append(row,i?"td":"th",v));
+  }
+}
+
+function options(id,items,selected){
+  const select=$(id);select.replaceChildren();
+  for(const [key,title] of items)select.add(new Option(title,key));
+  select.value=selected;
+}
+function record(id,title,body){
+  const el=append($(id),"div","","record");
+  append(el,"strong",title);append(el,"span",body);
+}
+function total(rows,field){return rows.reduce((n,r)=>n+Number(r[field]),0)}
+
+function scopeName(k){return ({dev:"开发区",practice_holdout:"练习保留区"})[k]||k}
+
+const intro="依次检查 20 题。先比较原文，再比较解析与计分。交卷后调整费率，复算成本。";
+const tips="两边都无有效输出选共同失败。原始文本或状态不同选响应变化。原文相同却取值不同选解析变化。只改了分值选记分变化。其他选一致。";
+function inspectLab(){
+  $("inspector").innerHTML=`<h2>复现对齐 · 一样的总分能藏住什么？</h2>
+    <div id="bars"></div><label>查看差异<select id="case"></select></label><p id="note" class="call"></p>
+    <h3>每千单位教学费率</h3><p>只改变 B 的单价，保留原始用量和失败消耗。整数范围为 0 到 100。</p>
+    <div class="columns"><label>B 输入<input id="inRate" type="number" min="0" max="100" value="1"></label>
+    <label>B 输出<input id="outRate" type="number" min="0" max="100" value="4"></label></div>
+    <p id="warn" role="alert"></p><div class="cards" id="points"></div>
+    <div class="actions"><button id="reset">默认费率</button><button id="export">下载当前成本</button>
+    <button id="pairs">下载对齐表</button><button id="performance">下载默认性能表</button></div>`;
+  const changed=lab.pairs.filter(r=>r.diagnosis!=="一致");
+  options("case",changed.map(r=>[r.id,r.id+" · "+r.diagnosis]),"Q08");
+  function explain(){
+    const r=changed.find(x=>x.id===$("case").value);
+    $("note").textContent="原记 A / B　"+r.A_reported+" / "+r.B_reported+"　统一严格后　"+r.A_strict+" / "+r.B_strict+"。目标为「"+r.target+"」。";
+  }
+  bars("bars",["A","B"].flatMap(m=>[["原记 "+m,total(lab.pairs,m+"_reported"),20],["严格 "+m,total(lab.pairs,m+"_strict"),20]]));
+  let costs=[];
+  function update(){
+    $("warn").textContent="";$("export").disabled=true;$("points").replaceChildren();
+    const [a,b]=["inRate","outRate"].map(k=>$(k).valueAsNumber);
+    if(![a,b].every(x=>Number.isInteger(x)&&x>=0&&x<=100)){
+      $("warn").textContent="费率须为 0 到 100 的整数。";return;
+    }
+    costs=lab.costs.map(r=>r.mode==="B"?{...r,input_rate_per_1000:a,output_rate_per_1000:b,millipoints:r.input_units*a+r.output_units*b}:r);
+    tiles("points",lab.summary.map(s=>{
+      const paid=total(costs.filter(r=>r.mode===s.mode),"millipoints")/1000;
+      return [s.mode+" · 每成功任务",s.passed?(paid/s.passed).toFixed(4)+" 点":"不可计算","总额 "+paid.toFixed(3)+" 点 · P95 "+s.p95_ms+" ms"];
+    }));
+    $("export").disabled=false;
+  }
+  $("case").onchange=explain;
+  $("inRate").oninput=$("outRate").oninput=update;
+  $("reset").onclick=()=>{$("inRate").value=lab.rates.B[0];$("outRate").value=lab.rates.B[1];update()};
+  $("export").onclick=()=>csv("cost-sheet.csv",costs);
+  $("pairs").onclick=()=>csv("parity.csv",lab.pairs);
+  $("performance").onclick=()=>csv("performance.csv",lab.summary);explain();update();
+}
+
+start();
+</script>
+</body>
+</html>

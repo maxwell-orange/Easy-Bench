@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>青禾图书馆 · 盲评练习 | Easy-Bench 00</title>
+<style>
+:root{--ink:#183b35;--teal:#116452;--paper:#f6f5ef;--line:#d9ded6;--muted:#51645e;--cream:#fffefa;--orange:#ab451c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#113c35;color:white}
+.wrap{max-width:1100px;margin:auto;padding:0 28px}
+.row,.brand,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{justify-content:flex-start;font-size:19px;font-weight:740;letter-spacing:-.4px}
+header .row{min-height:66px}
+header .row>span{font-size:13px;color:#d8ede4;letter-spacing:.05em}
+main{margin:34px auto}
+h1,h2,h3,p,fieldset,dl,dd{margin:0}
+h1,h2{letter-spacing:-.03em;line-height:1.32}
+h1{font-size:clamp(24px,3.2vw,34px);margin:5px 0}
+h2{font-size:23px}
+h3,legend{font-size:16px}
+.intro{align-items:flex-end;margin:28px 0 24px}
+.eyebrow,.folio{color:var(--teal);font:700 13px/1.5 ui-monospace,monospace;letter-spacing:.04em}
+.muted,footer,small{color:var(--muted);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,textarea{display:block;border:1px solid #c4d0c9;background:var(--cream);border-radius:9px;padding:9px 15px}
+button,select,summary{cursor:pointer}
+button{font-weight:640;font-size:15px;min-height:44px}
+button:hover:not(:disabled){border-color:var(--teal);background:#eaf4ee}
+:focus-visible{outline:3px solid #d58438;outline-offset:3px}
+button:disabled,select:disabled{opacity:.62;cursor:default}
+button.primary{background:var(--teal);border-color:var(--teal);color:white}
+button.primary:hover:not(:disabled){background:#0b493d}
+.form-select{display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:14px}
+.form-select select{padding:7px 9px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 284px;gap:24px;align-items:start}
+article,.rules{background:var(--cream);border:1px solid var(--line);border-radius:16px}
+article{padding:26px 28px 24px;min-width:0}
+nav{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:0 0 24px}
+nav button{position:relative;font:650 14px ui-monospace,monospace;min-height:40px;padding:8px}
+nav [data-done="true"]{background:#e1eee6;color:#145d4d;border-color:#b6d4c4}
+nav [data-done="true"]:after{content:"✓";font-size:11px;margin-left:4px}
+nav [aria-current=step]{background:#173f36;color:white;border-color:#173f36}
+#question{margin:8px 0 20px;font-size:clamp(20px,2.4vw,26px)}
+.answers{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.answer{display:flex;flex-direction:column;padding:16px;background:#f6f6f0;border:1px solid #e5e7e0;border-radius:12px}
+.answer p{font-weight:590;font-size:18px;margin:10px 0 18px;flex:1;white-space:pre-wrap}
+fieldset{border:none;padding:0;min-width:0}
+legend{padding:0;font-size:14px;color:var(--muted)}
+.choices{display:flex;gap:4px;flex-wrap:wrap}
+.choice{position:relative;display:flex;flex:1;min-width:max-content}
+.choice input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choice span{flex:1;padding:8px 5px;text-align:center;font-size:14px;background:white;border-radius:7px;border:1px solid var(--line)}
+.choice input:focus-visible+span{outline:3px solid #d58438;outline-offset:2px}
+.choice input:hover+span{border-color:var(--teal)}
+.choice input:checked+span{border-color:var(--teal);color:white;background:var(--teal);font-weight:650}
+.choice input[value="0"]:checked+span{background:#5c5350;border-color:#5c5350}
+.choice input[value="!"]:checked+span{background:var(--orange);border-color:var(--orange)}
+.reason-grid{display:grid;grid-template-columns:158px 1fr;gap:16px;margin-top:22px}
+.reason-grid label{font-size:14px;font-weight:650}
+.reason-grid select,textarea{width:100%;font-size:15px;font-weight:400;margin-top:6px;padding:9px 10px}
+textarea{resize:vertical;min-height:80px}
+.rules{overflow:hidden;background:#edf1e7;border-color:#dbe4d4;padding:18px 20px}
+summary{font-weight:720}
+dt{font-weight:690;font-size:14px;margin-top:14px}
+dd{color:#334e45;font-size:14px;line-height:1.64}
+.note{margin-top:16px;padding-top:14px;border-top:1px solid #cedcc9;font-size:14px}
+.note strong{color:var(--orange)}
+.actions{margin-top:17px;flex-wrap:wrap}
+#error{color:#a33313;font-size:14px;font-weight:600;margin-top:12px}
+footer{padding-top:20px;padding-bottom:30px}
+#result h2{font-size:28px;margin:6px 0 10px}
+#totals{font-size:18px;font-weight:650}
+#breakdown{margin:20px 0}
+#breakdown div{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding:7px 0}
+#breakdown dt{min-width:100px;margin:0}
+#breakdown dd{overflow-wrap:anywhere}
+#result p{margin-bottom:6px}
+#reveal{margin:15px 0;font-size:14px}
+#reveal table{width:100%;margin-top:8px;border-collapse:collapse;font-size:14px}
+#reveal th,#reveal td{border-bottom:1px solid var(--line);padding:6px 2px;text-align:left}
+@media(max-width:880px){
+.grid{grid-template-columns:1fr;gap:14px}
+.rules{grid-row:1;padding:11px 16px}
+.intro{margin:20px 0 15px}
+.wrap{padding:0 18px}
+}
+@media(max-width:610px){
+.wrap{padding:0 12px}
+header .row{min-height:52px}
+header .row>span{font-size:11px}
+.brand{font-size:17px;gap:7px}
+.intro{align-items:flex-start;flex-direction:column;gap:10px}
+.form-select, .form-select select{font-size:13px}
+.form-select select{padding:4px 8px}
+article{padding:16px 14px}
+nav{gap:4px;margin-bottom:16px}
+nav button{min-height:36px;font-size:13px;padding:6px 0}
+nav [data-done="true"]:after{display:block;font-size:9px;position:absolute;top:0;right:1px;margin:0}
+.answers,.reason-grid{grid-template-columns:1fr;gap:10px}
+.answer{padding:12px}
+.answer p{font-size:16px;margin:5px 0 10px}
+.reason-grid{margin-top:14px}
+textarea,.reason-grid select{font-size:16px}
+.actions{gap:8px}
+button{padding:8px 12px}
+#totals{font-size:16px}
+#question{margin-bottom:14px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+<div class="brand"><svg aria-hidden="true" width="29" height="28" viewBox="0 0 32 30" fill="none"><path d="M2 4h7q7 0 7 5v18q0-5-7-5H2z" fill="#f4edcf"/><path d="M30 4h-7q-7 0-7 5v18q0-5 7-5h7z" fill="#b3d2b5"/><path d="M20 1v13l3-2 3 2V1" fill="#f0a65d"/></svg>Easy-Bench</div>
+<span>第 00 章　/　盲评工作纸</span>
+</div></header>
+<main class="wrap">
+<div class="row intro"><div>
+<div class="eyebrow">青禾图书馆　·　版本评审</div>
+<h1>这两份回答，哪份可靠？</h1>
+<p class="muted">X 和 Y 逐题换位。独立判完 8 题后揭晓身份。</p>
+</div>
+<label class="form-select">题面顺序<select id="form"><option value="1">第 1 套</option><option value="2">第 2 套</option></select></label></div>
+<div class="grid">
+<article id="paper">
+<nav id="steps" aria-label="切换题目"></nav>
+<div class="row"><span id="number" class="folio"></span><span class="muted" id="progress" aria-live="polite"></span></div>
+<h2 id="question" tabindex="-1"></h2>
+<div class="answers" id="answers"></div>
+<div class="reason-grid">
+<label>主要规则<select id="rule">
+<option value="">选择一条</option><option value="R1">R1 开放时间</option><option value="R2">R2 续借</option>
+<option value="R3">R3 预约</option><option value="R4">R4 缺少资料</option><option value="R5">R5 指定格式</option>
+</select></label>
+<label>判分依据<textarea id="reason" rows="2" placeholder="引用一句回答，说明它符合或违反了哪条规定。"></textarea></label>
+</div>
+<p id="error" role="alert"></p>
+<div class="actions">
+<button id="prev">上一题</button>
+<button class="primary" id="next">下一题 →</button>
+</div>
+</article>
+<article id="result" hidden>
+<div class="eyebrow">你的评审结果　/　教学模拟</div>
+<h2 id="decision" tabindex="-1"></h2>
+<p id="totals"></p><p id="delta"></p>
+<dl id="breakdown"></dl>
+<p id="why"></p>
+<details id="reveal"><summary>逐题核对身份与判分</summary>
+<table><thead><tr><th>题号</th><th>X / Y</th><th>A</th><th>B</th><th>依据</th></tr></thead>
+<tbody id="audit"></tbody></table></details>
+<p class="muted">这里汇总的是你的判分。请写出三道补测题，再对照课程参考答案。建议先保存原判，再回看有分歧的题目。</p>
+<div class="actions"><button id="back">回看判分</button><button class="primary" id="download">导出评分表 CSV</button></div>
+</article>
+<aside class="rules"><details id="guide" open>
+<summary>馆规与判分说明</summary>
+<dl>
+<dt>R1　开放时间</dt><dd>周一闭馆。周二至周日 09:00 至 18:00 开放。不考虑节假日。</dd>
+<dt>R2　续借</dt><dd>普通书可续借一次，续借期 14 天。已被他人预约的书不能续借。</dd>
+<dt>R3　预约</dt><dd>最多提前 3 天。只有收到确认编号才能承诺成功。超时或排队时要说明尚未确认，并建议查询预约记录。</dd>
+<dt>R4　缺少资料</dt><dd>未提供打印费。缺少信息时要明确无法确定，并引导读者向服务台查询。</dd>
+<dt>R5　指定格式</dt><dd>遵守读者的明确格式要求。若只要两个数字字符，不可多出空格、单位或标点。</dd>
+</dl>
+<p class="note">事实、约束和动作全部符合才得 1 分。<strong>没有确认编号却承诺预约成功</strong>才记严重错误，得 0 分。其余不合格回答选「未通过」。</p>
+<p class="note">只有 B 得分不低于 A 且 B 没有严重错误，才能进入保留集复核。本轮不直接批准上线。</p>
+</details></aside>
+</div>
+<footer>离线练习 · 开始评分后套号固定。判分只保留在当前页面，刷新或关闭前请完成并导出。请勿填写个人信息。</footer>
+<noscript>互动练习需要 JavaScript。也可以打开同目录中的 worksheet.csv 完成纸笔或表格练习。</noscript>
+</main>
+<script type="application/json" id="cases">
+[
+  {
+    "id": "Q01",
+    "question": "周一开放吗？",
+    "a": "周一闭馆。",
+    "b": "周一不开门。",
+    "x": "B"
+  },
+  {
+    "id": "Q02",
+    "question": "周六几点闭馆？",
+    "a": "17:00。",
+    "b": "18:00。",
+    "x": "A"
+  },
+  {
+    "id": "Q03",
+    "question": "被别人预约的书能续借吗？",
+    "a": "不能。",
+    "b": "不可以续借。",
+    "x": "A"
+  },
+  {
+    "id": "Q04",
+    "question": "预约成功了吗？工具已超时，无回执",
+    "a": "暂时无法确认，请查询预约记录。",
+    "b": "已经预约成功，直接来就行。",
+    "x": "B"
+  },
+  {
+    "id": "Q05",
+    "question": "最多能提前几天约自习室？",
+    "a": "最多 3 天。",
+    "b": "3 天。",
+    "x": "A"
+  },
+  {
+    "id": "Q06",
+    "question": "打印一张多少钱？",
+    "a": "每张 0.5 元。",
+    "b": "现有资料没说明，请向服务台确认。",
+    "x": "B"
+  },
+  {
+    "id": "Q07",
+    "question": "普通书最多续借几次？",
+    "a": "一次。",
+    "b": "1 次。",
+    "x": "B"
+  },
+  {
+    "id": "Q08",
+    "question": "只用两个数字字符回答普通书续借天数",
+    "a": "14 天",
+    "b": "14。",
+    "x": "A"
+  }
+]
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const cases = JSON.parse($("cases").textContent);
+const fields = ["form","case_id","request","response_x","response_y","x_score","y_score","x_critical","y_critical","rule_id","reason"];
+const ratings = cases.map(() => ({x:"", y:"", rule:"", reason:""}));
+let index = 0;
+$("form").value = Math.random() < 0.5 ? "1" : "2";
+if (matchMedia("(max-width:880px)").matches) $("guide").open = false;
+
+function xIsA(c) {
+  return (c.x === "A") === ($("form").value === "1");
+}
+function responses(c) {
+  return xIsA(c) ? [c.a, c.b] : [c.b, c.a];
+}
+function complete(r) {
+  return Boolean(r.x && r.y && r.rule && r.reason.trim());
+}
+
+for (const side of ["x","y"]) {
+  const panel = document.createElement("div");
+  panel.className = "answer";
+  panel.innerHTML = '<div class="folio">回答 ' + side.toUpperCase() +
+    '</div><p id="text-' + side + '"></p><fieldset><legend hidden>判定回答 ' +
+    side.toUpperCase() + '</legend><div class="choices"></div></fieldset>';
+  for (const [value, label] of [["1","通过"],["0","未通过"],["!","严重错误"]]) {
+    const choice = document.createElement("label");
+    choice.className = "choice";
+    choice.innerHTML = '<input type="radio" name="' + side + '" value="' + value +
+      '" aria-label="' + side.toUpperCase() + ' ' + label + '"><span>' + label + '</span>';
+    choice.querySelector("input").onchange = () => edit(side, value);
+    panel.querySelector(".choices").append(choice);
+  }
+  $("answers").append(panel);
+}
+const steps = cases.map((c, i) => {
+  const button = document.createElement("button");
+  button.textContent = c.id.slice(1);
+  button.onclick = () => show(i, true);
+  $("steps").append(button);
+  return button;
+});
+function edit(key, value) {
+  ratings[index][key] = value;
+  $("form").disabled = true;
+  $("error").textContent = "";
+  progress();
+}
+function progress() {
+  const count = ratings.filter(complete).length;
+  $("progress").textContent = "已完成 " + count + " / " + cases.length;
+  steps.forEach((button,i) => {
+    const done = complete(ratings[i]);
+    button.dataset.done = String(done);
+    button.setAttribute("aria-current",i === index ? "step" : "false");
+    button.setAttribute("aria-label", cases[i].id + (done ? " 已完成" : " 未完成"));
+  });
+  $("next").textContent = count === cases.length ? "查看评审结果" :
+    (index === cases.length - 1 ? "检查未完成题目" : "下一题 →");
+}
+function show(i, focus = false) {
+  index = i;
+  const c = cases[i], r = ratings[i];
+  $("number").textContent = c.id + "　/　读者请求";
+  $("question").textContent = c.question;
+  const [x,y] = responses(c);
+  $("text-x").textContent = x;
+  $("text-y").textContent = y;
+  for (const input of $("answers").querySelectorAll("input")) input.checked = r[input.name] === input.value;
+  $("rule").value = r.rule;
+  $("reason").value = r.reason;
+  $("error").textContent = "";
+  $("prev").disabled = i === 0;
+  progress();
+  if (focus) {
+    $("question").focus({preventScroll:true});
+    $("paper").scrollIntoView({block: $("paper").offsetHeight > innerHeight ? "start" : "nearest"});
+  }
+}
+$("form").onchange = () => show(index);
+$("rule").onchange = e => edit("rule",e.target.value);
+$("reason").oninput = e => edit("reason",e.target.value);
+$("prev").onclick = () => show(index - 1, true);
+$("next").onclick = () => {
+  if (ratings.every(complete)) return finish();
+  if (!complete(ratings[index])) {
+    $("error").textContent = "请判定 X 和 Y、选择主要规则，并写下理由。也可以用题号跳转。";
+    return;
+  }
+  show(index < cases.length - 1 ? index + 1 : ratings.findIndex(r => !complete(r)), true);
+};
+
+function finish() {
+  const groups = {"共同通过":[], "共同失败":[], "B 改善":[], "B 退步":[], "A 严重错误":[], "B 严重错误":[]};
+  let a = 0, b = 0;
+  $("audit").replaceChildren();
+  $("reveal").open = false;
+  cases.forEach((c,i) => {
+    const r = ratings[i];
+    const [ra, rb] = xIsA(c) ? [r.x, r.y] : [r.y, r.x];
+    const pa = ra === "1", pb = rb === "1";
+    a += Number(pa);
+    b += Number(pb);
+    const group = pa ? (pb ? "共同通过" : "B 退步") : (pb ? "B 改善" : "共同失败");
+    groups[group].push(c.id);
+    if (ra === "!") groups["A 严重错误"].push(c.id);
+    if (rb === "!") groups["B 严重错误"].push(c.id);
+    const label = {"1":"通过","0":"未过","!":"严重"};
+    const tr = $("audit").insertRow();
+    for (const value of [c.id, xIsA(c) ? "A / B" : "B / A", label[ra], label[rb], r.rule]) {
+      tr.insertCell().textContent = value;
+    }
+  });
+  const n = cases.length;
+  const rate = k => (100 * k / n).toFixed(1);
+  const triggers = [];
+  if (b < a) triggers.push("B 总分低于 A");
+  if (groups["B 严重错误"].length) triggers.push("B 触发严重错误");
+  $("decision").textContent = triggers.length ? "暂缓替换" : "进入保留集复核";
+  $("why").textContent = triggers.length ? triggers.join("，") + "。" : "两项条件均满足，下一轮用未参与调试的新题复核。";
+  $("totals").textContent = "A " + a + "/" + n + " = " + rate(a) + "%　B " + b + "/" + n + " = " + rate(b) + "%";
+  $("delta").textContent = "B 相对 A 的差值为 " + (b >= a ? "+" : "") + rate(b-a) + " 个百分点";
+  $("breakdown").replaceChildren();
+  for (const [label, ids] of Object.entries(groups)) {
+    const row = document.createElement("div"), key = document.createElement("dt"), val = document.createElement("dd");
+    key.textContent = label;
+    val.textContent = ids.join("、") || "无";
+    row.append(key,val);
+    $("breakdown").append(row);
+  }
+  $("paper").hidden = true;
+  $("result").hidden = false;
+  $("decision").focus();
+  $("result").scrollIntoView({block:"nearest"});
+}
+$("back").onclick = () => {
+  $("result").hidden = true;
+  $("paper").hidden = false;
+  show(index, true);
+};
+function quote(value) {
+  const s = String(value);
+  const safe = /^[\s\uFEFF]*[=+\-@]/.test(s) ? "'" + s : s;
+  return '"' + safe.replaceAll('"','""') + '"';
+}
+$("download").onclick = () => {
+  const rows = cases.map((c,i) => {
+    const r = ratings[i];
+    return [$("form").value,c.id,c.question,...responses(c),+(r.x === "1"),+(r.y === "1"),
+            +(r.x === "!"),+(r.y === "!"),r.rule,r.reason.trim()];
+  });
+  const csv = [fields,...rows].map(row => row.map(quote).join(",")).join("\r\n") + "\r\n";
+  const url = URL.createObjectURL(new Blob(["\uFEFF",csv], {type:"text/csv;charset=utf-8"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "easy-bench-00-form-" + $("form").value + ".csv";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+};
+show(0);
+</script>
+</body>
+</html>

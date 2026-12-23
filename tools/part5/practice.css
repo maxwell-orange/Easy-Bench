@@ -1,0 +1,18 @@
+#checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:14px;margin:12px 0}
+#checks label select{margin-top:6px}
+#checks label{font-size:14px}
+#freeze{width:100%;margin:6px 0}
+#lock,#warn{color:#8a3e20;font-weight:600}
+#frozen{white-space:pre-wrap}
+#paper nav button:disabled{opacity:.54}
+#policy{min-height:76px}
+#inspector .call{margin:14px 0}
+#inspector .matrix{margin:13px 0;font-size:14px}
+#inspector #examples{margin:14px 0}
+#inspector select{margin:7px 0}
+#inspector .actions{gap:9px}
+#inspector .tile.blocked{border-color:#c27648;background:#fff1df;color:#8b3517}
+@media(min-width:375px) and (max-width:540px){
+  #inspector .cards .tile:last-child:nth-child(odd){grid-column:1/-1}
+}
+#inspector .control{margin-top:12px}

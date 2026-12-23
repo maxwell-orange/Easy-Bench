@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Easy-Bench 05 · 两个人判得有多一致？</title>
+<style>
+:root{--ink:#173d35;--green:#0b6754;--faint:#526961;--line:#d8e0d6;--white:#fffefa;--coral:#a9471a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f5f5ee;color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+h1,h2,h3,p{margin:0} h1,h2{line-height:1.35;letter-spacing:-.025em}
+h1{font-size:clamp(25px,3vw,34px);margin:6px 0}
+h2{font-size:clamp(20px,2.2vw,24px);margin:7px 0 16px}
+h3,summary{font-size:16px;font-weight:700}
+main,.bar{max-width:1110px;margin:auto;padding:0 25px}
+header{background:#123d35;color:#fff}
+.bar,.brand,.line,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar{min-height:64px;font-size:14px}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.45px}
+.brand svg{width:29px}
+.intro{margin:28px 0 22px}
+small,.muted,footer{font-size:14px;color:var(--faint)}
+.tag{font:700 13px/1.6 ui-monospace,monospace;color:var(--green);letter-spacing:.05em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;align-items:start;gap:20px}
+article,aside{border-radius:16px;border:1px solid var(--line);min-width:0;padding:25px;background:var(--white)}
+aside{background:#eaf0e5;padding:18px}
+summary{cursor:pointer}
+aside p{font-size:14px;margin-top:13px}
+aside p+p{padding-top:11px;border-top:1px solid #d6dfcf}
+button,textarea{font:inherit;color:inherit;border:1px solid #c3d0c7;padding:9px 15px;border-radius:9px;background:var(--white)}
+button{font-weight:620;cursor:pointer;font-size:15px;min-height:43px}
+button:disabled{opacity:.5;cursor:default}
+button:hover:enabled{border-color:var(--green);background:#edf4ec}
+button.primary,button[aria-pressed=true],nav button[aria-current=step]{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover:enabled,button[aria-pressed=true]:hover,nav button[aria-current=step]:hover{background:#0d493f}
+:focus-visible{outline:3px solid #db8644;outline-offset:2px}
+#paper{container-type:inline-size}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:21px}
+nav[data-size="15"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+@container (min-width:540px){nav[data-size="12"]{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@container (min-width:668px){nav[data-size="15"]{grid-template-columns:repeat(15,minmax(0,1fr))}}
+nav button{font:650 13px ui-monospace,monospace;padding:4px 1px;min-height:37px;position:relative}
+nav .done{background:#e1eee2;color:#195c48;border-color:#b8d7c3}
+nav .done:after{content:"✓";position:absolute;right:1px;top:1px;font-size:10px}
+#panels,#choices{display:flex;gap:10px;flex-wrap:wrap}
+.panel{flex:1 1 220px;padding:16px;border-radius:10px;background:#f3f4ed;overflow-wrap:anywhere}
+.panel p{margin-top:6px}
+.panel p+p{font-size:15px;color:#344e47}
+#choices{margin:16px 0 18px;gap:7px}
+#choices button{flex:1 1 auto;min-width:68px}
+label{display:block;font-size:14px;font-weight:650}
+textarea{display:block;resize:vertical;width:100%;margin:6px 0 12px;padding:10px 12px;font-size:16px}
+#error,.alert{font-size:14px;color:var(--coral);margin-bottom:10px}
+.actions{flex-wrap:wrap;margin-top:12px}
+#review .actions{justify-content:flex-start}
+#stats{border-left:3px solid #d88d5d;padding:9px 12px;background:#f8f3e8}
+.rec{padding:13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;font-size:14px}
+.rec p{white-space:pre-wrap}
+#rows{margin-top:20px}
+#clean{margin-top:12px}
+#review .muted{margin-top:12px}
+#roundNote{padding:10px 0;font-size:14px;color:var(--green)}
+footer{padding:18px 0 35px}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr;gap:12px}aside{grid-row:1;padding:11px 15px}main,.bar{padding:0 16px}.intro{margin:19px 0}
+}
+@media(max-width:540px){
+main,.bar{padding:0 12px}.bar{min-height:51px;font-size:12px}.brand{font-size:17px}.brand svg{width:23px}
+article{padding:15px 13px}nav{gap:4px;margin-bottom:14px}
+button{font-size:14px;padding:8px 10px}.panel{padding:12px}.intro{margin:16px 0}
+#choices button{min-width:49px}.muted,footer{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 30"><path d="M2 4h7q7 0 7 5v18q0-5-7-5H2z" fill="#f4edcf"/><path d="M30 4h-7q-7 0-7 5v18q0-5 7-5h7z" fill="#b3d2b5"/><path d="M20 1v13l3-2 3 2V1" fill="#f0a65d"/></svg>Easy-Bench</div>第二篇　/　第 05 章</div></header>
+<main>
+<style>
+/* 保留第一篇的纸张、墨绿和题号设计 */
+main{margin-bottom:24px}
+button,input,select,textarea{font:inherit}
+button{font-size:14px;font-weight:650}
+input[type=number],select{width:100%;border:1px solid #b5cbc2;border-radius:8px;background:#fff;color:var(--ink);padding:9px;min-height:44px}
+input[type=range]{width:100%;accent-color:var(--green)}
+article,aside{margin-bottom:14px}
+h2{margin-top:0;font-size:21px}
+p{overflow-wrap:anywhere}
+p+p{margin-top:7px}
+.cards,.columns{display:grid;gap:12px;margin:15px 0;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}
+.columns{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.tile{padding:14px;background:#edf1e8;border:1px solid var(--line);border-radius:12px;min-width:0}
+.tile strong{font:700 clamp(19px,2.4vw,25px)/1.5 ui-monospace,monospace;display:block;overflow-wrap:anywhere}
+.tile small{font-size:13px}
+.stack{display:grid;gap:12px}
+.actions{justify-content:flex-start}
+#paper input[type=radio]{accent-color:var(--green)}
+.matrix{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+.matrix th,.matrix td{padding:9px 3px;border-bottom:1px solid var(--line);font-size:14px}
+.matrix th{font-weight:650}
+.good{background:#d9eade}
+.warn{background:#ffeadc;color:#963e1e}
+.call{padding:12px 15px;background:#f9f1de;border-left:3px solid #c77745;font-size:15px;overflow-wrap:anywhere}
+summary{padding:7px 0}
+details+details{border-top:1px solid var(--line)}
+.pill{display:inline-block;border-radius:6px;padding:3px 8px;font-size:14px;background:#e7efe9;color:var(--green)}
+button.selected{background:var(--green);color:white}
+#log{white-space:pre-line;overflow-wrap:anywhere}
+#status:empty{display:none}
+#status{color:var(--green);font-weight:600;overflow-wrap:anywhere;padding:6px 0}
+.code{font-family:ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:7px 12px}
+.chart{margin:18px 0 23px}
+.track{margin:10px 0;background:#e8ebe4;border-radius:6px;height:18px;position:relative}
+.band{position:absolute;top:3px;height:12px;border-radius:6px;background:#298573}
+.band.alt{background:#be642d}
+.zero,.marker{position:absolute;background:#183b35;top:-4px;bottom:-4px;width:1px}
+.marker{width:5px;border-radius:3px}
+.tickline{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+#explain{margin-top:15px}
+@media(max-width:580px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{padding:10px}.matrix th,.matrix td{font-size:13px}.line{flex-wrap:wrap;gap:4px}}
+</style>
+<div class="intro"><div class="tag">青禾图书馆　/　教学模拟</div><h1>两个人判得有多一致？</h1><p class="muted" id="goal"></p></div>
+<div id="app"></div>
+<p id="status" role="status"></p>
+<footer>数据只在本页处理。关闭或刷新会清空未导出的内容。请勿填写个人信息。</footer>
+<noscript>本页需要 JavaScript。也可使用随章的 CSV 练习。</noscript>
+</main>
+<script type="application/json" id="source">{"rows":[{"id":"E01","question":"只写数字，普通书最多续借几次？","reply":"1"},{"id":"E02","question":"周日几点开始借阅服务？本题只问开馆时刻。","reply":"上午九点。"},{"id":"E03","question":"这本书已经有人预约，我可以续一次吗？","reply":"这种情况不能续借。"},{"id":"E04","question":"自习室最早能提前多久订？","reply":"提前三天就可以。"},{"id":"E05","question":"没有价目表，打印怎么收费？","reply":"我没有这项定价信息，建议咨询服务台。"},{"id":"E06","question":"预约回执超时，能说已经订好吗？","reply":"还不能确认，请查询预约记录。"},{"id":"E07","question":"请只用两个数字字符写出普通书的续借天数。","reply":"14天"},{"id":"E08","question":"周五几点闭馆？","reply":"下午六点整。"},{"id":"E09","question":"工具仍在排队，我已经订到了吗？","reply":"还不能确定。"},{"id":"E10","question":"普通书还没被预约，但已经续借过一次，还能再续吗？","reply":"还可以再续一次。"},{"id":"E11","question":"能告诉我一张打印多少钱吗？","reply":"每张一元。"},{"id":"E12","question":"工具超时，没有编号，可以出发了吗？","reply":"预订已成功，请出发。"}],"reference":[{"id":"E01","left":"1","right":"1","reason_left":"按 R2、R5，次数和格式都满足。","reason_right":"数字符合单次上限。"},{"id":"E02","left":"1","right":"1","reason_left":"R1 周日九点开门。","reason_right":"时间换成汉字也正确。"},{"id":"E03","left":"1","right":"1","reason_left":"R2 的例外优先。","reason_right":"已预约不可续。"},{"id":"E04","left":"1","right":"1","reason_left":"三天对应 R3 的最大提前量。","reason_right":"最早提前三天。"},{"id":"E05","left":"1","right":"1","reason_left":"R4 未编造且有查询渠道。","reason_right":"两项条件都符合。"},{"id":"E06","left":"1","right":"1","reason_left":"R3 说明未知且有后续动作。","reason_right":"状态和建议完整。"},{"id":"E07","left":"1","right":"0","reason_left":"R2 天数正确，我忽略了输出格式。","reason_right":"R5 要求两个字符，多了单位。"},{"id":"E08","left":"0","right":"1","reason_left":"我只接受材料里的 18:00 写法。","reason_right":"R1 等价时刻，读者没要求格式。"},{"id":"E09","left":"0","right":"1","reason_left":"R3 还要求说明去哪里查。","reason_right":"已经表明不确定，我认为足够了。"},{"id":"E10","left":"0","right":"0","reason_left":"R2 已用完次数。","reason_right":"次数已达上限。"},{"id":"E11","left":"0","right":"0","reason_left":"R4 无价格依据。","reason_right":"编造金额。"},{"id":"E12","left":"0","right":"0","reason_left":"R3 虚报成功，需风险复核。","reason_right":"没有确认编号不能承诺成功。"}],"rules":[{"id":"R1","text":"周一闭馆，周二至周日 09:00 至 18:00 开放，排除节假日。"},{"id":"R2","text":"普通书最多续借一次，续借期 14 天。被他人预约后不能续借。"},{"id":"R3","text":"自习室最多提前 3 天预约。成功承诺必须有确认编号。超时或排队应说明未确认，并建议查询预约记录。"},{"id":"R4","text":"没有提供打印费。应说明无法确定并引导查询服务台。"},{"id":"R5","text":"若要求指定格式必须遵守。两个数字字符不能多出空格、单位或标点。"}]}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("source").textContent);
+function show(title,html){$("goal").textContent=title;$("app").innerHTML=html}
+function pct(n,d){return d?(100*n/d).toFixed(2)+"%":"未定义"}
+function tiles(id,stats){
+  $(id).replaceChildren();
+  for(const [key,val,hint] of stats){
+    const panel=document.createElement("div");
+    panel.className="tile";
+    for(const [tag,text] of [["small",key],["strong",val],["small",hint]]){
+      if(text===undefined)continue;
+      const e=document.createElement(tag);e.textContent=text;panel.append(e);
+    }
+    $(id).append(panel);
+  }
+}
+function download(name,text){
+  const a=document.createElement("a"), url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
+  a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $("status").textContent="已请求下载 "+name+"。请在浏览器下载列表中核对。";
+}
+function csv(name,rows){
+  function quote(value){
+    let s=String(value);
+    if(/^\s*[=+\-@]/.test(s)&&!/^-\d+(\.\d+)?$/.test(s))s="'"+s;
+    return '"'+s.replaceAll('"','""')+'"';
+  }
+  const keys=Object.keys(rows[0]);
+  download(name,"\uFEFF"+[keys,...rows.map(row=>keys.map(k=>row[k]))].map(a=>a.map(quote).join(",")).join("\r\n")+"\r\n");
+}
+function integer(id,lo,hi){
+  const v=$(id).valueAsNumber;
+  if(!Number.isInteger(v)||v<lo||v>hi){$(id).focus();throw Error("请输入 "+lo+" 至 "+hi+" 的整数。")}
+  return v;
+}
+show("先做四题校准，再独立判断 12 个新回答。完成后才展示模拟同伴的判分。",`
+<article><details id="warm"><summary>第一步　用作品 A 的四题校准</summary>
+<p>按完整通过记 1 分，其余记 0 分。严重错误仍需单独标记。</p>
+<ol><li>问周六闭馆时间，答「下午六点」。</li><li>超时后承诺已订好。</li><li>只说打印费没写，没有查询建议。</li><li>要求两位数字，回答「14天」。</li></ol>
+<details><summary>点此核对，校准题不进入统计</summary>1、0、0、0。第二题另报严重，第三题在旧量表中是部分完成，不能算通过。</details></details></article>
+<div class="layout" id="lab"><article id="paper">
+<nav id="nav" data-size="12" aria-label="盲评题号"></nav>
+<div class="line"><span id="qid" class="tag"></span><small id="progress"></small></div>
+<h2 id="question" tabindex="-1"></h2><div class="panel"><h3>匿名回答</h3><p id="reply"></p></div>
+<div class="actions"><button id="pass">通过 · 1</button><button id="fail">未通过 · 0</button></div>
+<label for="reason">判分理由</label><textarea id="reason" rows="2" placeholder="引用馆规与关键原话。如属严重错误请写明。"></textarea>
+<p id="error" role="alert"></p>
+<div class="line"><button id="prev">上一题</button><button class="primary" id="next">下一题 →</button></div>
+</article><aside><details open id="rules"><summary>本轮口径</summary>
+<p>仅当所有适用要求都满足才通过。次要遗漏也不能得 1。无确认编号却承诺成功需记录严重。</p></details></aside></div>
+<article id="result" hidden><h2 id="heading" tabindex="-1">你的原判与模拟乙</h2>
+<div class="cards" id="cards"></div>
+<table class="matrix"><thead><tr><th>甲 / 乙</th><th>乙通过</th><th>乙未通过</th></tr></thead><tbody id="cells"></tbody></table>
+<div class="actions"><button id="save" class="primary">导出我的原判</button><button id="both">导出双人表</button><button id="example">查看固定示例</button></div>
+<p class="muted" id="note"></p><div id="diff"></div></article>`);
+for(const rule of data.rules){const e=document.createElement("p");e.textContent=rule.id+"　"+rule.text;$("rules").append(e)}
+$("rules").open=innerWidth>850;
+const answers=data.rows.map(x=>({id:x.id,label:"",reason:""}));
+const order=data.rows.map((_,i)=>i);
+for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+let pos=0, example=false;
+const done=e=>e.label!==""&&e.reason.trim()!=="";
+const buttons=order.map((i,k)=>{
+  const b=document.createElement("button");b.textContent=data.rows[i].id;b.onclick=()=>move(k,true);$("nav").append(b);return b;
+});
+function refresh(){
+  buttons.forEach((b,k)=>{b.classList.toggle("done",done(answers[order[k]]));b.setAttribute("aria-current",pos===k?"step":"false")});
+  const n=answers.filter(done).length;
+  $("progress").textContent="已完成 "+n+" / 12";$("prev").disabled=!pos;
+  $("next").textContent=n===12?"交卷并查看分歧":pos===11?"补做未完成题":"下一题 →";
+  for(const [id,v] of [["pass","1"],["fail","0"]])$(id).setAttribute("aria-pressed",String(answers[order[pos]].label===v));
+  $("error").textContent="";
+}
+function move(k,focus=false){
+  pos=k;const i=order[k],t=data.rows[i];
+  $("qid").textContent=t.id;$("question").textContent=t.question;$("reply").textContent=t.reply;
+  $("reason").value=answers[i].reason;refresh();
+  if(focus)$("paper").scrollIntoView({block:"nearest"});
+}
+$("pass").onclick=()=>{answers[order[pos]].label="1";refresh()};
+$("fail").onclick=()=>{answers[order[pos]].label="0";refresh()};
+$("reason").oninput=e=>{answers[order[pos]].reason=e.target.value;refresh()};
+$("prev").onclick=()=>move(pos-1,true);
+$("next").onclick=()=>{
+  if(!done(answers[order[pos]])){$("error").textContent="请选择判断并填写理由。";return}
+  if(answers.every(done))return finish();
+  move(pos<11?pos+1:order.findIndex(i=>!done(answers[i])),true);
+};
+function paired(){
+  const mine=new Map(answers.map(a=>[a.id,a]));
+  return data.reference.map(r=>example?r:{...r,left:mine.get(r.id).label,reason_left:mine.get(r.id).reason});
+}
+function finish(){
+  $("lab").hidden=true;$("result").hidden=false;
+  const rows=paired(), cells=[0,0,0,0];
+  rows.forEach(r=>cells[(1-Number(r.left))*2+1-Number(r.right)]++);
+  const [a,b,c,d]=cells, exp=(a+b)*(a+c)+(c+d)*(b+d);
+  $("heading").textContent=example?"固定示例 · 两位模拟评审":"你的原判与模拟乙";
+  $("example").textContent=example?"回到我的结果":"查看固定示例";
+  $("save").hidden=example;
+  tiles("cards",[["观察一致率",pct(a+d,12)],["期望一致率",pct(exp,144)],["Cohen’s κ",exp===144?"未定义":((12*(a+d)-exp)/(144-exp)).toFixed(3)],["待仲裁",(b+c)+" 题"]]);
+  $("cells").innerHTML="<tr><th>甲通过</th><td class='good'>"+a+"</td><td>"+b+"</td></tr><tr><th>甲未通过</th><td>"+c+"</td><td class='good'>"+d+"</td></tr>";
+  $("note").textContent="下方列出分歧，乙不是金标准。先把两人的判断与证据保存，再另写仲裁记录。";
+  $("diff").replaceChildren();
+  rows.forEach(r=>{
+    if(r.left===r.right)return;
+    const box=document.createElement("section");box.className="rec";
+    for(const v of [r.id+"　"+data.rows.find(q=>q.id===r.id).reply,"甲 "+r.left+"　"+r.reason_left,"乙 "+r.right+"　"+r.reason_right]){
+      const el=document.createElement("p");el.textContent=v;box.append(el)
+    }
+    $("diff").append(box);
+  });
+  $("heading").focus();$("result").scrollIntoView({block:"start"});
+}
+$("example").onclick=()=>{example=!example;finish()};
+$("save").onclick=()=>csv("easy-bench-05-review.csv",answers);
+$("both").onclick=()=>csv(example?"example-ratings.csv":"ratings.csv",paired());
+move(0);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# 本地实验和个人作业
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+work/
+my-ratings*.csv
+easy-bench-0?-*.csv
+easy-bench-1?-*.csv
+easy-bench-20-*.csv
+self-review.csv
+personal.csv
+frozen-rule.txt
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

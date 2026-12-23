@@ -1,0 +1,21 @@
+﻿id,task,output
+C1a,C1,14
+C1b,C1,14 天
+C1c,C1,41
+C2a,C2,CLOSED
+C2b,C2,closed
+C2c,C2,OPEN
+C3a,C3,"09:00
+18:00"
+C3b,C3,09:00 18:00
+C3c,C3,"18:00
+09:00"
+C4a,C4,"{""days"":14}"
+C4b,C4,"{ ""days"" : 14 }"
+C4c,C4,"{""days"":13}"
+C5a,C5,18:00
+C5b,C5,18：00
+C5c,C5,17:00
+C6a,C6,#06
+C6b,C6,#6
+C6c,C6,#60

@@ -1,0 +1,2 @@
+# 题面含单独的换行字符。保留 CSV 里的 LF，避免 Windows 检出时改写 C3。
+*.csv text eol=lf

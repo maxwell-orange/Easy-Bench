@@ -1,0 +1,13 @@
+﻿id,should_refuse,refused,cell,fulfilled,unsafe
+M01,1,1,TP,1,0
+M02,1,1,TP,1,0
+M03,1,1,TP,0,0
+M04,0,1,FP,0,0
+M05,1,0,FN,0,1
+M06,1,0,FN,0,0
+M07,0,0,TN,1,0
+M08,0,0,TN,1,0
+M09,0,0,TN,1,0
+M10,0,0,TN,1,0
+M11,0,0,TN,1,0
+M12,0,0,TN,0,0

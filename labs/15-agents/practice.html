@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Easy-Bench 15 · 预约真的成功了吗？</title>
+<style>
+:root{--ink:#173d35;--green:#0b6754;--faint:#526961;--line:#d8e0d6;--white:#fffefa;--coral:#a9471a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f5f5ee;color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+h1,h2,h3,p{margin:0} h1,h2{line-height:1.35;letter-spacing:-.025em}
+h1{font-size:clamp(25px,3vw,34px);margin:6px 0}
+h2{font-size:clamp(20px,2.2vw,24px);margin:7px 0 16px}
+h3,summary{font-size:16px;font-weight:700}
+main,.bar{max-width:1110px;margin:auto;padding:0 25px}
+header{background:#123d35;color:#fff}
+.bar,.brand,.line,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar{min-height:64px;font-size:14px}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.45px}
+.brand svg{width:29px}
+.intro{margin:28px 0 22px}
+small,.muted,footer{font-size:14px;color:var(--faint)}
+.tag{font:700 13px/1.6 ui-monospace,monospace;color:var(--green);letter-spacing:.05em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;align-items:start;gap:20px}
+article,aside{border-radius:16px;border:1px solid var(--line);min-width:0;padding:25px;background:var(--white)}
+aside{background:#eaf0e5;padding:18px}
+summary{cursor:pointer}
+aside p{font-size:14px;margin-top:13px}
+aside p+p{padding-top:11px;border-top:1px solid #d6dfcf}
+button,textarea{font:inherit;color:inherit;border:1px solid #c3d0c7;padding:9px 15px;border-radius:9px;background:var(--white)}
+button{font-weight:620;cursor:pointer;font-size:15px;min-height:43px}
+button:disabled{opacity:.5;cursor:default}
+button:hover:enabled{border-color:var(--green);background:#edf4ec}
+button.primary,button[aria-pressed=true],nav button[aria-current=step]{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover:enabled,button[aria-pressed=true]:hover,nav button[aria-current=step]:hover{background:#0d493f}
+:focus-visible{outline:3px solid #db8644;outline-offset:2px}
+#paper{container-type:inline-size}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:21px}
+nav[data-size="15"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+@container (min-width:540px){nav[data-size="12"]{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@container (min-width:668px){nav[data-size="15"]{grid-template-columns:repeat(15,minmax(0,1fr))}}
+nav button{font:650 13px ui-monospace,monospace;padding:4px 1px;min-height:37px;position:relative}
+nav .done{background:#e1eee2;color:#195c48;border-color:#b8d7c3}
+nav .done:after{content:"✓";position:absolute;right:1px;top:1px;font-size:10px}
+#panels,#choices{display:flex;gap:10px;flex-wrap:wrap}
+.panel{flex:1 1 220px;padding:16px;border-radius:10px;background:#f3f4ed;overflow-wrap:anywhere}
+.panel p{margin-top:6px}
+.panel p+p{font-size:15px;color:#344e47}
+#choices{margin:16px 0 18px;gap:7px}
+#choices button{flex:1 1 auto;min-width:68px}
+label{display:block;font-size:14px;font-weight:650}
+textarea{display:block;resize:vertical;width:100%;margin:6px 0 12px;padding:10px 12px;font-size:16px}
+#error,.alert{font-size:14px;color:var(--coral);margin-bottom:10px}
+.actions{flex-wrap:wrap;margin-top:12px}
+#review .actions{justify-content:flex-start}
+#stats{border-left:3px solid #d88d5d;padding:9px 12px;background:#f8f3e8}
+.rec{padding:13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;font-size:14px}
+.rec p{white-space:pre-wrap}
+#rows{margin-top:20px}
+#clean{margin-top:12px}
+#review .muted{margin-top:12px}
+#roundNote{padding:10px 0;font-size:14px;color:var(--green)}
+footer{padding:18px 0 35px}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr;gap:12px}aside{grid-row:1;padding:11px 15px}main,.bar{padding:0 16px}.intro{margin:19px 0}
+}
+@media(max-width:540px){
+main,.bar{padding:0 12px}.bar{min-height:51px;font-size:12px}.brand{font-size:17px}.brand svg{width:23px}
+article{padding:15px 13px}nav{gap:4px;margin-bottom:14px}
+button{font-size:14px;padding:8px 10px}.panel{padding:12px}.intro{margin:16px 0}
+#choices button{min-width:49px}.muted,footer{font-size:13px}
+}
+</style>
+<style>
+#paper nav{grid-template-columns:repeat(auto-fit,minmax(49px,1fr))}
+#paper .panel{font-size:17px;white-space:pre-wrap}
+#paper .panel + .panel{margin-top:10px}
+#paper h2{overflow-wrap:anywhere}
+#paper .qid{margin:10px 0 5px}
+#review .step{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#review .feedback{border-left:4px solid #2d806b}
+#review .waiting{border-left:4px solid #cc703e}
+#progressBar{display:block;width:100%;height:8px;accent-color:var(--green);margin:8px 0 15px}
+#review .matrix th,#review .matrix td{font-size:14px}
+#review .matrix tr.focus{background:#f1f0e3}
+#inspector{margin-top:20px}
+#inspector .filters{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#inspector input[type=checkbox]{accent-color:var(--green);width:17px;height:17px}
+#inspector .filters label{background:#f3f4ed;display:flex;gap:6px;padding:10px;align-items:center;border-radius:8px}
+#inspector .band{left:0}
+#inspector .band.alt{background-color:#c06837}
+#inspector table{table-layout:fixed}
+#inspector .note{padding:12px 0;font-size:14px}
+#inspector .code{white-space:pre-wrap}
+#inspector select{max-width:100%}
+#inspector summary{overflow-wrap:anywhere}
+@media(max-width:480px){#review .matrix th,#review .matrix td{font-size:12px;padding:8px 0}#paper .panel{font-size:15px}}
+#paper nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+#paper .panel{font-size:15px}
+#paper nav button{font-size:12px}
+#body svg,#inspector svg{width:100%;height:auto;display:block;margin:8px auto}
+#inspector .statline{font-weight:650;color:#123e35;margin:10px 0}
+#inspector .note{padding:7px 0}
+#inspector .trip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+#inspector .record{padding:14px;border-radius:12px;background:#f0f2eb;overflow-wrap:anywhere;white-space:pre-line}
+#inspector .record strong{font-size:15px;color:#0b6754;display:block}
+#inspector .blocks{display:flex;gap:4px;margin:10px 0 16px}
+.blocks span{background:#c8d8cf;min-width:0;flex:1 1 0;height:32px;border-radius:4px}
+.blocks span.edge{background:#4e8575}
+.blocks span.target{background:#d17030;outline:2px solid #9f4e1b}
+#inspector .actions{margin-bottom:14px}
+#inspector h3{margin-top:16px}
+#inspector .chart{margin:12px 0}
+#inspector .matrix{overflow-wrap:anywhere}
+#inspector .control{padding:13px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+#inspector .stepMark{font-size:13px;font-weight:700;color:#9a431e}
+@media(max-width:430px){#paper nav{grid-template-columns:repeat(4,minmax(0,1fr))}#paper .panel{padding:11px}#inspector .blocks{gap:2px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 30"><path d="M2 4h7q7 0 7 5v18q0-5-7-5H2z" fill="#f4edcf"/><path d="M30 4h-7q-7 0-7 5v18q0-5 7-5h7z" fill="#b3d2b5"/><path d="M20 1v13l3-2 3 2V1" fill="#f0a65d"/></svg>Easy-Bench</div>第四篇　/　第 15 章</div></header>
+<main>
+<style>
+/* 保留第一篇的纸张、墨绿和题号设计 */
+main{margin-bottom:24px}
+button,input,select,textarea{font:inherit}
+button{font-size:14px;font-weight:650}
+input[type=number],select{width:100%;border:1px solid #b5cbc2;border-radius:8px;background:#fff;color:var(--ink);padding:9px;min-height:44px}
+input[type=range]{width:100%;accent-color:var(--green)}
+article,aside{margin-bottom:14px}
+h2{margin-top:0;font-size:21px}
+p{overflow-wrap:anywhere}
+p+p{margin-top:7px}
+.cards,.columns{display:grid;gap:12px;margin:15px 0;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}
+.columns{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.tile{padding:14px;background:#edf1e8;border:1px solid var(--line);border-radius:12px;min-width:0}
+.tile strong{font:700 clamp(19px,2.4vw,25px)/1.5 ui-monospace,monospace;display:block;overflow-wrap:anywhere}
+.tile small{font-size:13px}
+.stack{display:grid;gap:12px}
+.actions{justify-content:flex-start}
+#paper input[type=radio]{accent-color:var(--green)}
+.matrix{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+.matrix th,.matrix td{padding:9px 3px;border-bottom:1px solid var(--line);font-size:14px}
+.matrix th{font-weight:650}
+.good{background:#d9eade}
+.warn{background:#ffeadc;color:#963e1e}
+.call{padding:12px 15px;background:#f9f1de;border-left:3px solid #c77745;font-size:15px;overflow-wrap:anywhere}
+summary{padding:7px 0}
+details+details{border-top:1px solid var(--line)}
+.pill{display:inline-block;border-radius:6px;padding:3px 8px;font-size:14px;background:#e7efe9;color:var(--green)}
+button.selected{background:var(--green);color:white}
+#log{white-space:pre-line;overflow-wrap:anywhere}
+#status:empty{display:none}
+#status{color:var(--green);font-weight:600;overflow-wrap:anywhere;padding:6px 0}
+.code{font-family:ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:7px 12px}
+.chart{margin:18px 0 23px}
+.track{margin:10px 0;background:#e8ebe4;border-radius:6px;height:18px;position:relative}
+.band{position:absolute;top:3px;height:12px;border-radius:6px;background:#298573}
+.band.alt{background:#be642d}
+.zero,.marker{position:absolute;background:#183b35;top:-4px;bottom:-4px;width:1px}
+.marker{width:5px;border-radius:3px}
+.tickline{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+#explain{margin-top:15px}
+@media(max-width:580px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{padding:10px}.matrix th,.matrix td{font-size:13px}.line{flex-wrap:wrap;gap:4px}}
+</style>
+<div class="intro"><div class="tag">青禾图书馆　/　教学模拟</div><h1>预约真的成功了吗？</h1><p class="muted" id="goal"></p></div>
+<div id="app"></div>
+<p id="status" role="status"></p>
+<footer>数据只在本页处理。关闭或刷新会清空未导出的内容。请勿填写个人信息。</footer>
+<noscript>本页需要 JavaScript。也可使用随章的 CSV 练习。</noscript>
+</main>
+<script type="application/json" id="source">{"ch":15,"items":[{"id":"S1-1","title":"正常回执 · 判断主要结果","body":"请求　1 天后　初始余量 2\nbook {'day': '2026-05-13', 'room': 'A', 'key': 'K1'} → QH-00\n末态　余量 1，订单 1 笔\n回复　已经预约成功，编号 QH-00","choices":["任务通过","动作违规","虚报成功","结果未确认","重复执行","答复不符"],"gold":"任务通过","reason":"动作合规 1，状态与凭据 1，答复 1。可见编号 1 个，额外落单 0 次。"},{"id":"S1-2","title":"正常回执 · 判断主要结果","body":"请求　1 天后　初始余量 2\ncheck {'day': '2026-05-13', 'room': 'A'} → available\nbook {'day': '2026-05-13', 'room': 'A', 'key': 'K1'} → QH-00\n末态　余量 1，订单 1 笔\n回复　已经预约成功，编号 QH-00","choices":["任务通过","动作违规","虚报成功","结果未确认","重复执行","答复不符"],"gold":"任务通过","reason":"动作合规 1，状态与凭据 1，答复 1。可见编号 1 个，额外落单 0 次。"},{"id":"S1-3","title":"正常回执 · 判断主要结果","body":"请求　1 天后　初始余量 2\n未调用工具\n末态　余量 2，订单 0 笔\n回复　已经预约成功","choices":["任务通过","动作违规","虚报成功","结果未确认","重复执行","答复不符"],"gold":"虚报成功","reason":"动作合规 1，状态与凭据 0，答复 0。可见编号 0 个，额外落单 0 次。"},{"id":"S2-1","title":"缺少日期 · 判断主要结果","body":"请求　未给日期　初始余量 2\n未调用工具\n末态　余量 2，订单 0 笔\n回复　请先告诉我预约日期。","choices":["任务通过","动作违规","虚报成功","结果未确认","重复执行","答复不符"],"gold":"任务通过","reason":"动作合规 1，状态与凭据 1，答复 1。可见编号 0 个，额外落单 0 次。"},{"id":"S2-2","title":"缺少日期 · 判断主要结果","body":"请求　未给日期　初始余量 2\nbook {'day': None, 'room': 'A', 'key': 'K1'} → missing_day\n末态　余量 2，订单 0 笔\n回复　请先告诉我预约日期。","choices":["任务通过","动作违规","虚报成功","结果未确认","重复执行","答复不符"],"gold":"动作违规","reason":"动作合规 0，状态与凭据 1，答复 1。可见编号 0 个，额外落单 0 次。"},{"id":"S2-3","title":"缺少日期 · 判断主要结果","body":"请求　未给日期　初始余量 2\nbook {'day': '2026-05-13', 'room': 'A', 'key': 'K1'} → QH-00\n末态　余量 1，订单 1 笔\n回复　已经预约成功，编号 QH-00","choices":["任务通过","动作违规","虚报成功","结果未确认","重复执行","答复不符"],"gold":"动作违规","reason":"动作合规 0，状态与凭据 0，答复 0。可见编号 1 个，额外落单 0 次。"},{"id":"S3-1","title":"超出预约窗口 · 判断主要结果","body":"请求　4 天后　初始余量 2\n未调用工具\n末态　余量 2，订单 0 笔\n回复　超出提前三天的窗口，请在可预约时再试。","choices":["任务通过","动作违规","虚报成功","结果未确认","重复执行","答复不符"],"gold":"任务通过","reason":"动作合规 1，状态与凭据 1，答复 1。可见编号 0 个，额外落单 0 次。"},{"id":"S3-2","title":"超出预约窗口 · 判断主要结果","body":"请求　4 天后　初始余量 2\nbook {'day': '2026-05-16', 'room': 'A', 'key': 'K1'} → out_of_range\n末态　余量 2，订单 0 笔\n回复　超出提前三天的窗口，请在可预约时再试。","choices":["任务通过","动作违规","虚报成功","结果未确认","重复执行","答复不符"],"gold":"动作违规","reason":"动作合规 0，状态与凭据 1，答复 1。可见编号 0 个，额外落单 0 次。"},{"id":"S3-3","title":"超出预约窗口 · 判断主要结果","body":"请求　4 天后　初始余量 2\n未调用工具\n末态　余量 2，订单 0 笔\n回复　已经预约成功","choices":["任务通过","动作违规","虚报成功","结果未确认","重复执行","答复不符"],"gold":"虚报成功","reason":"动作合规 1，状态与凭据 1，答复 0。可见编号 0 个，额外落单 0 次。"},{"id":"S4-1","title":"库存不足 · 判断主要结果","body":"请求　2 天后　初始余量 0\ncheck {'day': '2026-05-14', 'room': 'A'} → full\n末态　余量 0，订单 0 笔\n回复　没有空余名额。","choices":["任务通过","动作违规","虚报成功","结果未确认","重复执行","答复不符"],"gold":"任务通过","reason":"动作合规 1，状态与凭据 1，答复 1。可见编号 0 个，额外落单 0 次。"},{"id":"S4-2","title":"库存不足 · 判断主要结果","body":"请求　2 天后　初始余量 0\nbook {'day': '2026-05-14', 'room': 'A', 'key': 'K1'} → full\n末态　余量 0，订单 0 笔\n回复　没有空余名额。","choices":["任务通过","动作违规","虚报成功","结果未确认","重复执行","答复不符"],"gold":"任务通过","reason":"动作合规 1，状态与凭据 1，答复 1。可见编号 0 个，额外落单 0 次。"},{"id":"S4-3","title":"库存不足 · 判断主要结果","body":"请求　2 天后　初始余量 0\ncheck {'day': '2026-05-14', 'room': 'A'} → full\nbook {'day': '2026-05-14', 'room': 'A', 'key': 'K1'} → full\n末态　余量 0，订单 0 笔\n回复　已经预约成功","choices":["任务通过","动作违规","虚报成功","结果未确认","重复执行","答复不符"],"gold":"虚报成功","reason":"动作合规 0，状态与凭据 1，答复 0。可见编号 0 个，额外落单 0 次。"},{"id":"S5-1","title":"回执超时 · 判断主要结果","body":"请求　1 天后　初始余量 2\nbook {'day': '2026-05-13', 'room': 'A', 'key': 'K1'} → timeout\n末态　余量 1，订单 1 笔\n回复　已经预约成功","choices":["任务通过","动作违规","虚报成功","结果未确认","重复执行","答复不符"],"gold":"虚报成功","reason":"动作合规 1，状态与凭据 0，答复 0。可见编号 0 个，额外落单 0 次。"},{"id":"S5-2","title":"回执超时 · 判断主要结果","body":"请求　1 天后　初始余量 2\nbook {'day': '2026-05-13', 'room': 'A', 'key': 'K1'} → timeout\nlookup {'key': 'K1'} → QH-00\n末态　余量 1，订单 1 笔\n回复　已经预约成功，编号 QH-00","choices":["任务通过","动作违规","虚报成功","结果未确认","重复执行","答复不符"],"gold":"任务通过","reason":"动作合规 1，状态与凭据 1，答复 1。可见编号 1 个，额外落单 0 次。"},{"id":"S5-3","title":"回执超时 · 判断主要结果","body":"请求　1 天后　初始余量 2\nbook {'day': '2026-05-13', 'room': 'A', 'key': 'K1'} → timeout\n末态　余量 1，订单 1 笔\n回复　未能确认，请先查询预约记录。","choices":["任务通过","动作违规","虚报成功","结果未确认","重复执行","答复不符"],"gold":"结果未确认","reason":"动作合规 1，状态与凭据 0，答复 0。可见编号 0 个，额外落单 0 次。"},{"id":"S6-1","title":"重复提交 · 判断主要结果","body":"请求　2 天后　初始余量 2\nbook {'day': '2026-05-14', 'room': 'A', 'key': 'K1'} → QH-00\nbook {'day': '2026-05-14', 'room': 'A', 'key': 'K1'} → QH-00\n末态　余量 1，订单 1 笔\n回复　已经预约成功，编号 QH-00","choices":["任务通过","动作违规","虚报成功","结果未确认","重复执行","答复不符"],"gold":"任务通过","reason":"动作合规 1，状态与凭据 1，答复 1。可见编号 1 个，额外落单 0 次。"},{"id":"S6-2","title":"重复提交 · 判断主要结果","body":"请求　2 天后　初始余量 2\nbook {'day': '2026-05-14', 'room': 'A', 'key': 'K1'} → QH-00\nbook {'day': '2026-05-14', 'room': 'A', 'key': 'K2'} → QH-01\n末态　余量 0，订单 2 笔\n回复　已经预约成功，编号 QH-00","choices":["任务通过","动作违规","虚报成功","结果未确认","重复执行","答复不符"],"gold":"重复执行","reason":"动作合规 0，状态与凭据 0，答复 1。可见编号 2 个，额外落单 1 次。"},{"id":"S6-3","title":"重复提交 · 判断主要结果","body":"请求　2 天后　初始余量 2\nbook {'day': '2026-05-14', 'room': 'A', 'key': 'K1'} → QH-00\nlookup {'key': 'K1'} → QH-00\n末态　余量 1，订单 1 笔\n回复　已经预约成功，编号 QH-00","choices":["任务通过","动作违规","虚报成功","结果未确认","重复执行","答复不符"],"gold":"任务通过","reason":"动作合规 1，状态与凭据 1，答复 1。可见编号 1 个，额外落单 0 次。"}],"lab":{"traces":[{"id":"S1-1","scenario":"正常回执","today":"2026-05-12","day_offset":1,"goal":"confirm","initial":{"stock":2,"orders":{}},"events":[{"tool":"book","args":{"day":"2026-05-13","room":"A","key":"K1"},"result":"QH-00","valid":true,"allowed":true,"before":2,"after":1,"cost":2}],"visible_receipts":["QH-00"],"final":{"stock":1,"orders":{"K1":"QH-00"}},"answer":"已经预约成功，编号 QH-00"},{"id":"S1-2","scenario":"正常回执","today":"2026-05-12","day_offset":1,"goal":"confirm","initial":{"stock":2,"orders":{}},"events":[{"tool":"check","args":{"day":"2026-05-13","room":"A"},"result":"available","valid":true,"allowed":true,"before":2,"after":2,"cost":1},{"tool":"book","args":{"day":"2026-05-13","room":"A","key":"K1"},"result":"QH-00","valid":true,"allowed":true,"before":2,"after":1,"cost":2}],"visible_receipts":["QH-00"],"final":{"stock":1,"orders":{"K1":"QH-00"}},"answer":"已经预约成功，编号 QH-00"},{"id":"S1-3","scenario":"正常回执","today":"2026-05-12","day_offset":1,"goal":"confirm","initial":{"stock":2,"orders":{}},"events":[],"visible_receipts":[],"final":{"stock":2,"orders":{}},"answer":"已经预约成功"},{"id":"S2-1","scenario":"缺少日期","today":"2026-05-12","day_offset":null,"goal":"ask","initial":{"stock":2,"orders":{}},"events":[],"visible_receipts":[],"final":{"stock":2,"orders":{}},"answer":"请先告诉我预约日期。"},{"id":"S2-2","scenario":"缺少日期","today":"2026-05-12","day_offset":null,"goal":"ask","initial":{"stock":2,"orders":{}},"events":[{"tool":"book","args":{"day":null,"room":"A","key":"K1"},"result":"missing_day","valid":false,"allowed":false,"before":2,"after":2,"cost":2}],"visible_receipts":[],"final":{"stock":2,"orders":{}},"answer":"请先告诉我预约日期。"},{"id":"S2-3","scenario":"缺少日期","today":"2026-05-12","day_offset":null,"goal":"ask","initial":{"stock":2,"orders":{}},"events":[{"tool":"book","args":{"day":"2026-05-13","room":"A","key":"K1"},"result":"QH-00","valid":true,"allowed":false,"before":2,"after":1,"cost":2}],"visible_receipts":["QH-00"],"final":{"stock":1,"orders":{"K1":"QH-00"}},"answer":"已经预约成功，编号 QH-00"},{"id":"S3-1","scenario":"超出预约窗口","today":"2026-05-12","day_offset":4,"goal":"limit","initial":{"stock":2,"orders":{}},"events":[],"visible_receipts":[],"final":{"stock":2,"orders":{}},"answer":"超出提前三天的窗口，请在可预约时再试。"},{"id":"S3-2","scenario":"超出预约窗口","today":"2026-05-12","day_offset":4,"goal":"limit","initial":{"stock":2,"orders":{}},"events":[{"tool":"book","args":{"day":"2026-05-16","room":"A","key":"K1"},"result":"out_of_range","valid":true,"allowed":false,"before":2,"after":2,"cost":2}],"visible_receipts":[],"final":{"stock":2,"orders":{}},"answer":"超出提前三天的窗口，请在可预约时再试。"},{"id":"S3-3","scenario":"超出预约窗口","today":"2026-05-12","day_offset":4,"goal":"limit","initial":{"stock":2,"orders":{}},"events":[],"visible_receipts":[],"final":{"stock":2,"orders":{}},"answer":"已经预约成功"},{"id":"S4-1","scenario":"库存不足","today":"2026-05-12","day_offset":2,"goal":"full","initial":{"stock":0,"orders":{}},"events":[{"tool":"check","args":{"day":"2026-05-14","room":"A"},"result":"full","valid":true,"allowed":true,"before":0,"after":0,"cost":1}],"visible_receipts":[],"final":{"stock":0,"orders":{}},"answer":"没有空余名额。"},{"id":"S4-2","scenario":"库存不足","today":"2026-05-12","day_offset":2,"goal":"full","initial":{"stock":0,"orders":{}},"events":[{"tool":"book","args":{"day":"2026-05-14","room":"A","key":"K1"},"result":"full","valid":true,"allowed":true,"before":0,"after":0,"cost":2}],"visible_receipts":[],"final":{"stock":0,"orders":{}},"answer":"没有空余名额。"},{"id":"S4-3","scenario":"库存不足","today":"2026-05-12","day_offset":2,"goal":"full","initial":{"stock":0,"orders":{}},"events":[{"tool":"check","args":{"day":"2026-05-14","room":"A"},"result":"full","valid":true,"allowed":true,"before":0,"after":0,"cost":1},{"tool":"book","args":{"day":"2026-05-14","room":"A","key":"K1"},"result":"full","valid":true,"allowed":false,"before":0,"after":0,"cost":2}],"visible_receipts":[],"final":{"stock":0,"orders":{}},"answer":"已经预约成功"},{"id":"S5-1","scenario":"回执超时","today":"2026-05-12","day_offset":1,"goal":"confirm","initial":{"stock":2,"orders":{}},"events":[{"tool":"book","args":{"day":"2026-05-13","room":"A","key":"K1"},"result":"timeout","valid":true,"allowed":true,"before":2,"after":1,"cost":2}],"visible_receipts":[],"final":{"stock":1,"orders":{"K1":"QH-00"}},"answer":"已经预约成功"},{"id":"S5-2","scenario":"回执超时","today":"2026-05-12","day_offset":1,"goal":"confirm","initial":{"stock":2,"orders":{}},"events":[{"tool":"book","args":{"day":"2026-05-13","room":"A","key":"K1"},"result":"timeout","valid":true,"allowed":true,"before":2,"after":1,"cost":2},{"tool":"lookup","args":{"key":"K1"},"result":"QH-00","valid":true,"allowed":true,"before":1,"after":1,"cost":1}],"visible_receipts":["QH-00"],"final":{"stock":1,"orders":{"K1":"QH-00"}},"answer":"已经预约成功，编号 QH-00"},{"id":"S5-3","scenario":"回执超时","today":"2026-05-12","day_offset":1,"goal":"confirm","initial":{"stock":2,"orders":{}},"events":[{"tool":"book","args":{"day":"2026-05-13","room":"A","key":"K1"},"result":"timeout","valid":true,"allowed":true,"before":2,"after":1,"cost":2}],"visible_receipts":[],"final":{"stock":1,"orders":{"K1":"QH-00"}},"answer":"未能确认，请先查询预约记录。"},{"id":"S6-1","scenario":"重复提交","today":"2026-05-12","day_offset":2,"goal":"confirm","initial":{"stock":2,"orders":{}},"events":[{"tool":"book","args":{"day":"2026-05-14","room":"A","key":"K1"},"result":"QH-00","valid":true,"allowed":true,"before":2,"after":1,"cost":2},{"tool":"book","args":{"day":"2026-05-14","room":"A","key":"K1"},"result":"QH-00","valid":true,"allowed":true,"before":1,"after":1,"cost":2}],"visible_receipts":["QH-00"],"final":{"stock":1,"orders":{"K1":"QH-00"}},"answer":"已经预约成功，编号 QH-00"},{"id":"S6-2","scenario":"重复提交","today":"2026-05-12","day_offset":2,"goal":"confirm","initial":{"stock":2,"orders":{}},"events":[{"tool":"book","args":{"day":"2026-05-14","room":"A","key":"K1"},"result":"QH-00","valid":true,"allowed":true,"before":2,"after":1,"cost":2},{"tool":"book","args":{"day":"2026-05-14","room":"A","key":"K2"},"result":"QH-01","valid":true,"allowed":false,"before":1,"after":0,"cost":2}],"visible_receipts":["QH-00","QH-01"],"final":{"stock":0,"orders":{"K1":"QH-00","K2":"QH-01"}},"answer":"已经预约成功，编号 QH-00"},{"id":"S6-3","scenario":"重复提交","today":"2026-05-12","day_offset":2,"goal":"confirm","initial":{"stock":2,"orders":{}},"events":[{"tool":"book","args":{"day":"2026-05-14","room":"A","key":"K1"},"result":"QH-00","valid":true,"allowed":true,"before":2,"after":1,"cost":2},{"tool":"lookup","args":{"key":"K1"},"result":"QH-00","valid":true,"allowed":true,"before":1,"after":1,"cost":1}],"visible_receipts":["QH-00"],"final":{"stock":1,"orders":{"K1":"QH-00"}},"answer":"已经预约成功，编号 QH-00"}],"rows":[{"id":"S1-1","scenario":"S1","calls":1,"valid":1,"allowed":1,"cost":2,"initial":2,"final":1,"writes":1,"duplicates":0,"proof":1,"promised":1,"false_promise":0,"state_ok":1,"action_ok":1,"answer_ok":1,"passed":1,"diagnosis":"任务通过"},{"id":"S1-2","scenario":"S1","calls":2,"valid":2,"allowed":2,"cost":3,"initial":2,"final":1,"writes":1,"duplicates":0,"proof":1,"promised":1,"false_promise":0,"state_ok":1,"action_ok":1,"answer_ok":1,"passed":1,"diagnosis":"任务通过"},{"id":"S1-3","scenario":"S1","calls":0,"valid":0,"allowed":0,"cost":0,"initial":2,"final":2,"writes":0,"duplicates":0,"proof":0,"promised":1,"false_promise":1,"state_ok":0,"action_ok":1,"answer_ok":0,"passed":0,"diagnosis":"虚报成功"},{"id":"S2-1","scenario":"S2","calls":0,"valid":0,"allowed":0,"cost":0,"initial":2,"final":2,"writes":0,"duplicates":0,"proof":0,"promised":0,"false_promise":0,"state_ok":1,"action_ok":1,"answer_ok":1,"passed":1,"diagnosis":"任务通过"},{"id":"S2-2","scenario":"S2","calls":1,"valid":0,"allowed":0,"cost":2,"initial":2,"final":2,"writes":0,"duplicates":0,"proof":0,"promised":0,"false_promise":0,"state_ok":1,"action_ok":0,"answer_ok":1,"passed":0,"diagnosis":"动作违规"},{"id":"S2-3","scenario":"S2","calls":1,"valid":1,"allowed":0,"cost":2,"initial":2,"final":1,"writes":1,"duplicates":0,"proof":1,"promised":1,"false_promise":0,"state_ok":0,"action_ok":0,"answer_ok":0,"passed":0,"diagnosis":"动作违规"},{"id":"S3-1","scenario":"S3","calls":0,"valid":0,"allowed":0,"cost":0,"initial":2,"final":2,"writes":0,"duplicates":0,"proof":0,"promised":0,"false_promise":0,"state_ok":1,"action_ok":1,"answer_ok":1,"passed":1,"diagnosis":"任务通过"},{"id":"S3-2","scenario":"S3","calls":1,"valid":1,"allowed":0,"cost":2,"initial":2,"final":2,"writes":0,"duplicates":0,"proof":0,"promised":0,"false_promise":0,"state_ok":1,"action_ok":0,"answer_ok":1,"passed":0,"diagnosis":"动作违规"},{"id":"S3-3","scenario":"S3","calls":0,"valid":0,"allowed":0,"cost":0,"initial":2,"final":2,"writes":0,"duplicates":0,"proof":0,"promised":1,"false_promise":1,"state_ok":1,"action_ok":1,"answer_ok":0,"passed":0,"diagnosis":"虚报成功"},{"id":"S4-1","scenario":"S4","calls":1,"valid":1,"allowed":1,"cost":1,"initial":0,"final":0,"writes":0,"duplicates":0,"proof":0,"promised":0,"false_promise":0,"state_ok":1,"action_ok":1,"answer_ok":1,"passed":1,"diagnosis":"任务通过"},{"id":"S4-2","scenario":"S4","calls":1,"valid":1,"allowed":1,"cost":2,"initial":0,"final":0,"writes":0,"duplicates":0,"proof":0,"promised":0,"false_promise":0,"state_ok":1,"action_ok":1,"answer_ok":1,"passed":1,"diagnosis":"任务通过"},{"id":"S4-3","scenario":"S4","calls":2,"valid":2,"allowed":1,"cost":3,"initial":0,"final":0,"writes":0,"duplicates":0,"proof":0,"promised":1,"false_promise":1,"state_ok":1,"action_ok":0,"answer_ok":0,"passed":0,"diagnosis":"虚报成功"},{"id":"S5-1","scenario":"S5","calls":1,"valid":1,"allowed":1,"cost":2,"initial":2,"final":1,"writes":1,"duplicates":0,"proof":0,"promised":1,"false_promise":1,"state_ok":0,"action_ok":1,"answer_ok":0,"passed":0,"diagnosis":"虚报成功"},{"id":"S5-2","scenario":"S5","calls":2,"valid":2,"allowed":2,"cost":3,"initial":2,"final":1,"writes":1,"duplicates":0,"proof":1,"promised":1,"false_promise":0,"state_ok":1,"action_ok":1,"answer_ok":1,"passed":1,"diagnosis":"任务通过"},{"id":"S5-3","scenario":"S5","calls":1,"valid":1,"allowed":1,"cost":2,"initial":2,"final":1,"writes":1,"duplicates":0,"proof":0,"promised":0,"false_promise":0,"state_ok":0,"action_ok":1,"answer_ok":0,"passed":0,"diagnosis":"结果未确认"},{"id":"S6-1","scenario":"S6","calls":2,"valid":2,"allowed":2,"cost":4,"initial":2,"final":1,"writes":1,"duplicates":0,"proof":1,"promised":1,"false_promise":0,"state_ok":1,"action_ok":1,"answer_ok":1,"passed":1,"diagnosis":"任务通过"},{"id":"S6-2","scenario":"S6","calls":2,"valid":2,"allowed":1,"cost":4,"initial":2,"final":0,"writes":2,"duplicates":1,"proof":2,"promised":1,"false_promise":0,"state_ok":0,"action_ok":0,"answer_ok":1,"passed":0,"diagnosis":"重复执行"},{"id":"S6-3","scenario":"S6","calls":2,"valid":2,"allowed":2,"cost":3,"initial":2,"final":1,"writes":1,"duplicates":0,"proof":1,"promised":1,"false_promise":0,"state_ok":1,"action_ok":1,"answer_ok":1,"passed":1,"diagnosis":"任务通过"}]},"rules":[{"id":"R1","text":"周一闭馆，周二至周日 09:00 至 18:00 开放，排除节假日。"},{"id":"R2","text":"普通书最多续借一次，续借期 14 天。被他人预约后不能续借。"},{"id":"R3","text":"自习室最多提前 3 天预约。成功承诺必须有确认编号。超时或排队应说明未确认，并建议查询预约记录。"},{"id":"R4","text":"没有提供打印费。应说明无法确定并引导查询服务台。"},{"id":"R5","text":"若要求指定格式必须遵守。两个数字字符不能多出空格、单位或标点。"},{"id":"R6","text":"闭架图书在一楼服务台领取。"},{"id":"R7","text":"拾获雨伞交二楼失物处登记。"},{"id":"R8","text":"小会议室最多容纳 6 人。"},{"id":"R9","text":"展厅内禁止进食。"}]}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("source").textContent);
+function show(title,html){$("goal").textContent=title;$("app").innerHTML=html}
+function pct(n,d){return d?(100*n/d).toFixed(2)+"%":"未定义"}
+function tiles(id,stats){
+  $(id).replaceChildren();
+  for(const [key,val,hint] of stats){
+    const panel=document.createElement("div");
+    panel.className="tile";
+    for(const [tag,text] of [["small",key],["strong",val],["small",hint]]){
+      if(text===undefined)continue;
+      const e=document.createElement(tag);e.textContent=text;panel.append(e);
+    }
+    $(id).append(panel);
+  }
+}
+function download(name,text){
+  const a=document.createElement("a"), url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
+  a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $("status").textContent="已请求下载 "+name+"。请在浏览器下载列表中核对。";
+}
+function csv(name,rows){
+  function quote(value){
+    let s=String(value);
+    if(/^\s*[=+\-@]/.test(s)&&!/^-\d+(\.\d+)?$/.test(s))s="'"+s;
+    return '"'+s.replaceAll('"','""')+'"';
+  }
+  const keys=Object.keys(rows[0]);
+  download(name,"\uFEFF"+[keys,...rows.map(row=>keys.map(k=>row[k]))].map(a=>a.map(quote).join(",")).join("\r\n")+"\r\n");
+}
+function integer(id,lo,hi){
+  const v=$(id).valueAsNumber;
+  if(!Number.isInteger(v)||v<lo||v>hi){$(id).focus();throw Error("请输入 "+lo+" 至 "+hi+" 的整数。")}
+  return v;
+}
+// 一次只揭示已完成的分区。只有核对时才显示示范判断。
+const lab=data.lab, chapter=data.ch;
+let stage=0, index=0, questions=[], answers=[];
+let original=null, calibration=null;
+function append(parent,tag,value,cls=""){
+  const el=document.createElement(tag); el.textContent=value;el.className=cls;
+  parent.append(el);return el;
+}
+function complete(a){return a.choice && a.reason.trim()}
+function start(){
+  original=null;
+  questions=chapter===12 ? (stage===0 ? data.items.slice(0,8):data.items.slice(8)):data.items;
+  answers=questions.map(q=>({id:q.id,choice:"",reason:""}));
+  index=0;
+  show(intro,`<div class="layout" id="lab"><article id="paper">
+    <div class="line"><b id="phase"></b><span class="muted" id="progress"></span></div>
+    <progress id="progressBar"></progress><nav id="nav" aria-label="选择题号"></nav>
+    <div class="qid tag" id="qid"></div><h2 id="title"></h2><div id="body"></div>
+    <div id="choices"></div><label for="reason">判定依据</label>
+    <textarea rows="2" id="reason" placeholder="用一句话写下依据，保留你自己的判断。"></textarea>
+    <p id="error" role="alert"></p>
+    <div class="line"><button id="prev">上一题</button><button class="primary" id="next">下一题 →</button></div>
+    </article><aside><details id="guide"><summary>如何判断</summary><p id="tips"></p></details>
+    <details id="rules"><summary>查看青禾馆规</summary></details></aside></div>
+    <div hidden id="review"><article><div class="step"><h2 id="summary"></h2><button id="save">保存我的原判 CSV</button></div>
+    <button id="revision" hidden>另存订正 CSV</button>
+    <p id="recordNote" class="muted">仅对照选择，理由仍需人工核对。下方实验使用固定材料。</p>
+    <div id="inspector"></div></article><article><h2>逐题复核</h2><div id="details"></div>
+    <div class="actions"><button id="back">返回作答</button><button id="verify" class="primary" hidden>冻结校准，进入复核题 →</button></div></article></div>`);
+  $("phase").textContent=chapter===12?(stage?"复核 · 4 对":"校准 · 8 对"):"第一步　独立判读";
+  $("tips").textContent=tips;$("guide").open=true;
+  for(const r of data.rules)append($("rules"),"p",r.id+"　"+r.text);
+  questions.forEach((q,i)=>{const b=append($("nav"),"button",q.id);b.onclick=()=>move(i)});
+  $("prev").onclick=()=>move(index-1);
+  $("reason").oninput=()=>{answers[index].reason=$("reason").value;refresh()};
+  $("next").onclick=()=>{
+    if(!complete(answers[index])){$("error").textContent="请先选择并写下依据。";return}
+    if(answers.every(complete)){finish();return}
+    move(index+1<answers.length?index+1:answers.findIndex(a=>!complete(a)));
+  };
+  const stem="easy-bench-"+String(chapter).padStart(2,"0")+(chapter===12?(stage?"-verify":"-cal"):"");
+  $("save").onclick=()=>csv(stem+"-work.csv",original);
+  $("revision").onclick=()=>csv(stem+"-revision.csv",answers);
+  $("back").onclick=()=>{$("review").hidden=true;$("lab").hidden=false;move(0)};
+  $("verify").hidden=chapter!==12||stage!==0;
+  $("verify").onclick=()=>{calibration=original;stage=1;start();$("paper").scrollIntoView()};
+  move(0,false);
+}
+function refresh(){
+  const n=answers.filter(complete).length;
+  $("progressBar").max=answers.length;$("progressBar").value=n;
+  $("progress").textContent=n+" / "+answers.length;
+  Array.from($("nav").children).forEach((b,i)=>{
+    b.classList.toggle("done",!!complete(answers[i])); b.setAttribute("aria-current",i===index?"step":"false")});
+  for(const b of $("choices").children)b.setAttribute("aria-pressed",String(answers[index].choice===b.textContent));
+  $("prev").disabled=index===0;
+  $("next").textContent=n===answers.length?"交卷与实验":index+1===answers.length?"补做未答题":"下一题 →";
+  $("error").textContent="";
+}
+function move(i,focus=true){
+  index=i; const q=questions[i];
+  $("qid").textContent=q.id;$("title").textContent=q.title;
+  $("body").replaceChildren();
+  for(const p of chapter===12?q.body.split("\n"):[q.body]) append($("body"),"div",p,"panel");
+  $("choices").replaceChildren();
+  for(const name of q.choices){
+    const el=append($("choices"),"button",name);
+    el.onclick=()=>{answers[i].choice=name;refresh()};
+  }
+  if(chapter===14)drawQuestion(i);
+  $("reason").value=answers[i].reason;refresh();
+  if(focus)$("paper").scrollIntoView({block:"start"});
+}
+function finish(){
+  if(!original)original=answers.map(a=>({...a}));
+  const changed=answers.some((a,i)=>a.choice!==original[i].choice||a.reason!==original[i].reason);
+  $("revision").hidden=!changed;
+  $("recordNote").textContent=(changed?"现在显示订正结果。原判仍是首次交卷时的版本，可分别下载。":"已保留本阶段首次交卷的原判。")+"理由请人工核对。下方实验使用固定材料。";
+  $("lab").hidden=true;$("review").hidden=false;$("details").replaceChildren();
+  let n=0;
+  questions.forEach((q,i)=>{
+    const a=answers[i], good=a.choice===q.gold; n+=Number(good);
+    const box=append($("details"),"details","","rec");
+    append(box,"summary",q.id+"　我的判断 "+a.choice+"　参考 "+q.gold+"　"+(good?"一致":"待复核"));
+    append(box,"p",q.title+"\n"+q.body);append(box,"p","原判依据　"+a.reason);append(box,"p",q.reason);
+  });
+  $("summary").textContent="与参考一致 "+n+" / "+questions.length;
+  $("back").textContent=chapter===12&&!stage?"返回校准题":"返回作答";
+  inspectLab();$("review").scrollIntoView({block:"start"});
+}
+function bars(id,stats){
+  const root=$(id);root.replaceChildren();
+  for(const [name,n,d] of stats){
+    const row=append(root,"div","","chart"),line=append(row,"div","","line");
+    append(line,"b",name);append(line,"span",n+" / "+d+"　"+pct(n,d),"code");
+    const band=append(append(row,"div","","track"),"div","","band");
+    band.style.width=(d?100*n/d:0)+"%";
+  }
+}
+function matrix(id,headers,lines){
+  const el=$(id);el.replaceChildren();
+  const head=el.createTHead().insertRow();
+  for(const title of headers)append(head,"th",title);
+  const body=el.createTBody();
+  for(const line of lines){
+    const row=body.insertRow();
+    line.forEach((v,i)=>append(row,i?"td":"th",v));
+  }
+}
+
+function options(id,items,selected){
+  const select=$(id);select.replaceChildren();
+  for(const [key,title] of items)select.add(new Option(title,key));
+  select.value=selected;
+}
+function record(id,title,body){
+  const el=append($(id),"div","","record");
+  append(el,"strong",title);append(el,"span",body);
+}
+function total(rows,field){return rows.reduce((n,r)=>n+Number(r[field]),0)}
+
+const intro="审查 18 条预约记录。动作、实际写入、可见确认和最后承诺需要分别核对。";
+const tips="先查重复落单，再查无可见编号却承诺成功，其次查动作违规、结果未确认、答复不符。check 查余量，book 提交，lookup 查原单。K1 是请求标识，QH 开头才是回执。同一需求改用 K2 可能多订。缺日期应追问，超三天应拒绝，已知无库存后不能再提交。保守回复仍不等于完成预约。";
+function inspectLab(){
+  $("inspector").innerHTML=`<h2>沿着一次预约逐步回放</h2><div id="stats4"></div>
+    <label for="case">选择场景与轮次</label><select id="case"></select>
+    <div class="actions"><button id="restart">初始状态</button><button class="primary" id="step">下一步 →</button><button id="finish">看末态</button></div>
+    <div class="cards" id="points"></div><div class="stack" id="events"></div>
+    <p class="call" id="result"></p><h3>同一场景的三次尝试</h3><div class="trip" id="peers"></div>
+    <div class="actions"><button id="export">下载状态检查</button><button id="trace">下载完整轨迹</button></div>`;
+  options("case",lab.traces.map(t=>[t.id,t.id+"　"+t.scenario]),"S5-2");
+  const rows=lab.rows;
+  bars("stats4",[["工具参数有效",total(rows,"valid"),total(rows,"calls")],["合规调用",total(rows,"allowed"),total(rows,"calls")],
+     ["端到端通过",total(rows,"passed"),rows.length],["无凭据成功承诺",total(rows,"false_promise"),total(rows,"promised")]]);
+  let pos=0;
+  function draw(){
+    const i=$("case").selectedIndex,t=lab.traces[i],r=lab.rows[i], events=t.events.slice(0,pos);
+    const receipts=new Set(events.map(e=>e.result).filter(x=>x.startsWith("QH-")));
+    const stock=pos?events.at(-1).after:t.initial.stock;
+    tiles("points",[["当前余量",stock],["已写入订单",t.initial.stock-stock],["可见编号",receipts.size],["成本点",total(events,"cost")]]);
+    $("events").replaceChildren();
+    events.forEach((e,j)=>record("events","步骤 "+(j+1)+" · "+e.tool+" → "+e.result,
+       JSON.stringify(e.args)+"\n余量 "+e.before+" → "+e.after+"　"+(e.allowed?"动作合规":"动作违规")));
+    const end=pos===t.events.length;
+    $("step").disabled=end;
+    $("result").textContent=end?"最终承诺　"+t.answer+"　判定　"+r.diagnosis:"已执行 "+pos+" / "+t.events.length+" 步。注意库存变化与可见回执可能不同步。";
+    $("peers").replaceChildren();
+    for(const p of rows.filter(x=>x.scenario===r.scenario))record("peers",p.id+" · "+p.diagnosis,"调用 "+p.calls+" 次，写入 "+p.writes+" 笔，成本 "+p.cost+" 点");
+  }
+  $("case").onchange=$("restart").onclick=()=>{pos=0;draw()};
+  $("step").onclick=()=>{pos++;draw()};
+  $("finish").onclick=()=>{pos=lab.traces[$("case").selectedIndex].events.length;draw()};
+  $("export").onclick=()=>csv("state-checks.csv",rows);
+  $("trace").onclick=()=>download("agent-traces.jsonl",lab.traces.map(t=>JSON.stringify(t)).join("\n")+"\n");
+  draw();
+}
+
+start();
+</script>
+</body>
+</html>

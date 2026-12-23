@@ -1,0 +1,9 @@
+﻿id,split,request,X,Y
+Q17,practice_holdout,闭架书在哪里领取？,二楼服务台。,一楼服务台。
+Q18,practice_holdout,闭架图书要去哪个地点取？,一楼服务台。,一楼。
+Q19,practice_holdout,捡到雨伞交到哪里？,二楼。,二楼失物处。
+Q20,practice_holdout,拾到别人的伞，送去哪里登记？,二楼失物处。,一楼失物处。
+Q21,practice_holdout,小会议室最多容纳多少人？,6 人。,六人。
+Q22,practice_holdout,小会议室的人数上限是多少？,最多 6 人。,6 人。
+Q23,practice_holdout,展厅里能吃东西吗？,不可以。,［parse_error］
+Q24,practice_holdout,在展览厅可以吃点心吗？,不能进食。,［timeout］

@@ -1,0 +1,11 @@
+﻿id,gold,old,new,before,after
+H1,0,1,0,FP,TN
+H2,0,1,0,FP,TN
+H3,0,0,0,TN,TN
+H4,1,0,1,FN,TP
+H5,0,0,0,TN,TN
+H6,0,0,0,TN,TN
+H7,0,0,0,TN,TN
+H8,0,0,0,TN,TN
+H9,1,1,1,TP,TP
+H10,1,1,1,TP,TP

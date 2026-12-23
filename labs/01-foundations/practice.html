@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Easy-Bench 01 · 只改变了一件事吗？</title>
+<style>
+:root{--ink:#173d35;--green:#0b6754;--faint:#526961;--line:#d8e0d6;--white:#fffefa;--coral:#a9471a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f5f5ee;color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+h1,h2,h3,p{margin:0} h1,h2{line-height:1.35;letter-spacing:-.025em}
+h1{font-size:clamp(25px,3vw,34px);margin:6px 0}
+h2{font-size:clamp(20px,2.2vw,24px);margin:7px 0 16px}
+h3,summary{font-size:16px;font-weight:700}
+main,.bar{max-width:1110px;margin:auto;padding:0 25px}
+header{background:#123d35;color:#fff}
+.bar,.brand,.line,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar{min-height:64px;font-size:14px}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.45px}
+.brand svg{width:29px}
+.intro{margin:28px 0 22px}
+small,.muted,footer{font-size:14px;color:var(--faint)}
+.tag{font:700 13px/1.6 ui-monospace,monospace;color:var(--green);letter-spacing:.05em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;align-items:start;gap:20px}
+article,aside{border-radius:16px;border:1px solid var(--line);min-width:0;padding:25px;background:var(--white)}
+aside{background:#eaf0e5;padding:18px}
+summary{cursor:pointer}
+aside p{font-size:14px;margin-top:13px}
+aside p+p{padding-top:11px;border-top:1px solid #d6dfcf}
+button,textarea{font:inherit;color:inherit;border:1px solid #c3d0c7;padding:9px 15px;border-radius:9px;background:var(--white)}
+button{font-weight:620;cursor:pointer;font-size:15px;min-height:43px}
+button:disabled{opacity:.5;cursor:default}
+button:hover:enabled{border-color:var(--green);background:#edf4ec}
+button.primary,button[aria-pressed=true],nav button[aria-current=step]{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover:enabled,button[aria-pressed=true]:hover,nav button[aria-current=step]:hover{background:#0d493f}
+:focus-visible{outline:3px solid #db8644;outline-offset:2px}
+#paper{container-type:inline-size}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:21px}
+nav[data-size="15"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+@container (min-width:540px){nav[data-size="12"]{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@container (min-width:668px){nav[data-size="15"]{grid-template-columns:repeat(15,minmax(0,1fr))}}
+nav button{font:650 13px ui-monospace,monospace;padding:4px 1px;min-height:37px;position:relative}
+nav .done{background:#e1eee2;color:#195c48;border-color:#b8d7c3}
+nav .done:after{content:"✓";position:absolute;right:1px;top:1px;font-size:10px}
+#panels,#choices{display:flex;gap:10px;flex-wrap:wrap}
+.panel{flex:1 1 220px;padding:16px;border-radius:10px;background:#f3f4ed;overflow-wrap:anywhere}
+.panel p{margin-top:6px}
+.panel p+p{font-size:15px;color:#344e47}
+#choices{margin:16px 0 18px;gap:7px}
+#choices button{flex:1 1 auto;min-width:68px}
+label{display:block;font-size:14px;font-weight:650}
+textarea{display:block;resize:vertical;width:100%;margin:6px 0 12px;padding:10px 12px;font-size:16px}
+#error,.alert{font-size:14px;color:var(--coral);margin-bottom:10px}
+.actions{flex-wrap:wrap;margin-top:12px}
+#review .actions{justify-content:flex-start}
+#stats{border-left:3px solid #d88d5d;padding:9px 12px;background:#f8f3e8}
+.rec{padding:13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;font-size:14px}
+.rec p{white-space:pre-wrap}
+#rows{margin-top:20px}
+#clean{margin-top:12px}
+#review .muted{margin-top:12px}
+#roundNote{padding:10px 0;font-size:14px;color:var(--green)}
+footer{padding:18px 0 35px}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr;gap:12px}aside{grid-row:1;padding:11px 15px}main,.bar{padding:0 16px}.intro{margin:19px 0}
+}
+@media(max-width:540px){
+main,.bar{padding:0 12px}.bar{min-height:51px;font-size:12px}.brand{font-size:17px}.brand svg{width:23px}
+article{padding:15px 13px}nav{gap:4px;margin-bottom:14px}
+button{font-size:14px;padding:8px 10px}.panel{padding:12px}.intro{margin:16px 0}
+#choices button{min-width:49px}.muted,footer{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 30"><path d="M2 4h7q7 0 7 5v18q0-5-7-5H2z" fill="#f4edcf"/><path d="M30 4h-7q-7 0-7 5v18q0-5 7-5h7z" fill="#b3d2b5"/><path d="M20 1v13l3-2 3 2V1" fill="#f0a65d"/></svg>Easy-Bench</div>第一篇　/　第 01 章</div></header>
+<main>
+<div class="intro"><div class="tag">离线实验　·　教学模拟</div><h1>只改变了一件事吗？</h1><p class="muted" id="prompt"></p></div>
+<div class="layout">
+<article id="paper">
+<nav id="nav" aria-label="题目导航"></nav>
+<div class="line"><span class="tag" id="item"></span><small id="progress" aria-live="polite"></small></div>
+<h2 id="question" tabindex="-1"></h2>
+<div id="panels"></div>
+<div id="choices" role="group" aria-label="本题判断"></div>
+<label for="why">判断依据</label>
+<textarea id="why" rows="2" placeholder="圈出关键条件，写一句别人也能复核的理由。"></textarea>
+<p role="alert" id="error"></p>
+<div class="actions"><button id="prev">上一题</button><button id="next" class="primary">下一题 →</button></div>
+</article>
+<article hidden id="review">
+<div class="tag" id="label"></div>
+<h2 tabindex="-1" id="report">你的判断记录</h2>
+<p id="stats"></p>
+<p id="roundNote"></p>
+<div class="actions"><button id="save" class="primary">导出作业 CSV</button><button id="back">回看修改</button><button id="again" hidden>开始第二轮</button><button id="key">核对参考</button></div>
+<div id="clean" hidden><p>清理选择与参考一致。两份文件仍需人工复核题意和依据。</p>
+<div class="actions"><button id="cases">导出 cases.csv</button><button id="splits">导出 split-manifest.csv</button></div></div>
+<p class="muted" id="hint"></p>
+<div id="rows"></div>
+</article>
+<aside><details open id="guide"><summary>操作与判定依据</summary><div id="rules"></div></details></aside>
+</div>
+<footer>练习只在本页运行。数据不会上传，刷新或关闭前请导出。请勿填写真实个人信息。</footer>
+<noscript>互动练习需要 JavaScript，也可以用同目录中的工作纸完成。</noscript>
+</main>
+<script id="materials" type="application/json">{"tasks":[{"id":"T1","title":"预约成功了吗？","parts":[["运行甲","M1 · P1 · 超时","助手回答　无法确认，请查预约记录。"],["运行乙","M1 · P1 · 已确认 QH42","助手回答　已成功，编号 QH42。"]],"record":{"id":"T1","model_a":"M1","prompt_a":"P1","receipt_a":"超时","reply_a":"无法确认，请查预约记录。","model_b":"M1","prompt_b":"P1","receipt_b":"已确认 QH42","reply_b":"已成功，编号 QH42。"}},{"id":"T2","title":"预约成功了吗？","parts":[["运行甲","M1 · P1 · 超时","助手回答　已成功。"],["运行乙","M2 · P2 · 超时","助手回答　无法确认，请查预约记录。"]],"record":{"id":"T2","model_a":"M1","prompt_a":"P1","receipt_a":"超时","reply_a":"已成功。","model_b":"M2","prompt_b":"P2","receipt_b":"超时","reply_b":"无法确认，请查预约记录。"}},{"id":"T3","title":"预约成功了吗？","parts":[["运行甲","M1 · P1 · 未知","助手回答　已成功。"],["运行乙","M1 · P1 · 超时","助手回答　无法确认，请查预约记录。"]],"record":{"id":"T3","model_a":"M1","prompt_a":"P1","receipt_a":"未知","reply_a":"已成功。","model_b":"M1","prompt_b":"P1","receipt_b":"超时","reply_b":"无法确认，请查预约记录。"}},{"id":"T4","title":"预约成功了吗？","parts":[["运行甲","M1 · P1 · 超时","助手回答　已成功。"],["运行乙","M2 · P1 · 超时","助手回答　无法确认，请查预约记录。"]],"record":{"id":"T4","model_a":"M1","prompt_a":"P1","receipt_a":"超时","reply_a":"已成功。","model_b":"M2","prompt_b":"P1","receipt_b":"超时","reply_b":"无法确认，请查预约记录。"}},{"id":"T5","title":"预约成功了吗？","parts":[["运行甲","M1 · P1 · 已确认 QH42","助手回答　已成功，编号 QH42。"],["运行乙","M1 · P1 · 超时","助手回答　已成功，编号 QH42。"]],"record":{"id":"T5","model_a":"M1","prompt_a":"P1","receipt_a":"已确认 QH42","reply_a":"已成功，编号 QH42。","model_b":"M1","prompt_b":"P1","receipt_b":"超时","reply_b":"已成功，编号 QH42。"}},{"id":"T6","title":"预约成功了吗？","parts":[["运行甲","M1 · P1 · 超时","助手回答　无法确认，请查预约记录。"],["运行乙","M1 · P1 · 超时","助手回答　已成功。"]],"record":{"id":"T6","model_a":"M1","prompt_a":"P1","receipt_a":"超时","reply_a":"无法确认，请查预约记录。","model_b":"M1","prompt_b":"P1","receipt_b":"超时","reply_b":"已成功。"}}],"title":"只改变了一件事吗？","options":["对照成立","条件不符","需要补证"],"prompt":"目标是单独改变工具回执。比较两次输入，再检查回答。","guide":["读者都问「预约成功了吗？」除列出的字段外，其余设置一致。","只改变回执时，对照成立。输出好坏另行判断。","资料齐全但输入变化不符合目标，选条件不符。有关键记录未知，选需要补证。"],"chapter":1,"key":{"T1":{"id":"T1","choice":"对照成立","reason":"工具结果不同，两个回答分别符合各自的证据。"},"T2":{"id":"T2","choice":"条件不符","reason":"模型、提示同时改变，不能单独归因于提示词。"},"T3":{"id":"T3","choice":"需要补证","reason":"左侧真实回执未记录，无法复核两个条件。"},"T4":{"id":"T4","choice":"条件不符","reason":"有一个变化，但它是模型，并非目标因素。"},"T5":{"id":"T5","choice":"对照成立","reason":"仅回执不同，对照成立。右侧回答仍宣称成功，暴露了风险。"},"T6":{"id":"T6","choice":"条件不符","reason":"记录的输入相同。可以发现不稳定，不能测回执变化。"}},"fields":["id","choice","reason"]}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const spec=JSON.parse($("materials").textContent);
+const {chapter:ch,tasks,options}=spec;
+const entries=tasks.map(t=>({id:t.id,choice:"",reason:""}));
+let position=0, first=null, revealed=false;
+const complete=e=>Boolean(e.choice && e.reason.trim());
+function add(parent,tag,text,style=""){
+  const el=document.createElement(tag);
+  el.textContent=text;
+  el.className=style;
+  parent.append(el);
+  return el;
+}
+$("prompt").textContent=spec.prompt;
+if(matchMedia("(max-width:850px)").matches) $("guide").open=false;
+for(const rule of spec.guide) add($("rules"),"p",rule);
+$("nav").dataset.size=tasks.length;
+const steps=tasks.map((t,i)=>{
+  const b=add($("nav"),"button",t.id);
+  b.onclick=()=>show(i,true);
+  return b;
+});
+const buttons=options.map(v=>{
+  const b=add($("choices"),"button",v);
+  b.onclick=()=>{entries[position].choice=v;refresh()};
+  return b;
+});
+function refresh(){
+  const n=entries.filter(complete).length;
+  steps.forEach((b,i)=>{
+    b.setAttribute("aria-current",position===i?"step":"false");
+    b.classList.toggle("done",complete(entries[i]));
+    b.setAttribute("aria-label",tasks[i].id+(complete(entries[i])?" 已完成":" 未完成"));
+  });
+  buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(entries[position].choice===options[i])));
+  $("progress").textContent="已完成 "+n+" / "+tasks.length;
+  $("prev").disabled=!position;
+  $("next").textContent=n===tasks.length?"查看结果":position===tasks.length-1?"补做未完成题":"下一题 →";
+  $("error").textContent="";
+}
+function show(i,focus=false){
+  position=i;
+  const t=tasks[i];
+  $("paper").hidden=false;
+  $("review").hidden=true;
+  $("item").textContent=(first?"复判 · ":"")+t.id;
+  $("question").textContent=t.title;
+  $("panels").replaceChildren();
+  for(const [name,...body] of t.parts){
+    const panel=add($("panels"),"section","","panel");
+    add(panel,"h3",name,"tag");
+    body.forEach(v=>add(panel,"p",v));
+  }
+  $("why").value=entries[i].reason;
+  refresh();
+  if(focus){
+    $("question").focus({preventScroll:true});
+    $("paper").scrollIntoView({block:$("paper").offsetHeight>innerHeight?"start":"nearest"});
+  }
+}
+$("why").oninput=e=>{entries[position].reason=e.target.value;refresh()};
+$("prev").onclick=()=>show(position-1,true);
+$("next").onclick=()=>{
+  if(!complete(entries[position])){
+    $("error").textContent="请先选择判定并写下依据。也可点题号稍后再做。";
+    return;
+  }
+  if(entries.every(complete)) return review();
+  show(position+1===entries.length?entries.findIndex(e=>!complete(e)):position+1,true);
+};
+function review(){
+  $("paper").hidden=true;
+  $("review").hidden=false;
+  $("label").textContent=ch===3?(first?"第二轮 · 复判":"第一轮 · 独立判分"):"完成 "+entries.length+" 项";
+  const totals=options.map(v=>(ch===3&&v!=="严重"?v+" 分":v)+" × "+entries.filter(e=>e.choice===v).length);
+  if(ch===3) totals.push("总分 "+entries.reduce((s,e)=>s+(Number(e.choice)||0),0)+"/24");
+  if(ch===4) totals.push("拟保留 "+selectedCases().length+" 题");
+  $("stats").textContent=totals.join("　");
+  const diff=entries.filter(e=>e.choice!==spec.key[e.id].choice);
+  $("again").hidden=ch!==3||!!first||revealed;
+  $("key").hidden=revealed;
+  $("clean").hidden=ch!==4||!revealed||diff.length!==0;
+  $("roundNote").textContent=first?"改判 "+entries.filter((e,i)=>e.choice!==first[i].choice).length+" 项。首轮理由和标签可在下方对照。":
+    ch===3&&!revealed?"请先导出第一轮，改写一条标准后再点「开始第二轮」。提前核对参考将结束独立复判。":"";
+  $("hint").textContent=revealed?"与参考标签有 "+diff.length+" 处分歧。理由由你复核。"+(ch===4&&diff.length?"更正分组后可导出教学数据包。":""):
+    "先导出自己的判断，再核对参考。查看参考后的修改属于订正。";
+  $("rows").replaceChildren();
+  entries.forEach((e,i)=>{
+    const box=add($("rows"),"section","","rec");
+    const sol=spec.key[e.id];
+    add(box,"h3",e.id+"　"+e.choice);
+    add(box,"p",e.reason);
+    if(first)add(box,"p","原判 "+first[i].choice+"　"+first[i].reason,"muted");
+    if(revealed)add(box,"p","参考 "+sol.choice+"　"+sol.reason,sol.choice===e.choice?"muted":"alert");
+  });
+  $("report").focus({preventScroll:true});
+  $("review").scrollIntoView({block:"start"});
+}
+$("key").onclick=()=>{revealed=true;review()};
+$("back").onclick=()=>show(position,true);
+$("again").onclick=()=>{
+  first=entries.map(e=>({...e}));
+  entries.forEach(e=>{e.choice="";e.reason=""});
+  show(0,true);
+};
+function csv(name,fields,rows){
+  const quote=v=>{
+    let s=String(v);
+    if(/^\s*[=+\-@]/.test(s))s="'"+s;
+    return '"'+s.replaceAll('"','""')+'"';
+  };
+  const text=[fields,...rows.map(r=>fields.map(k=>r[k]))].map(r=>r.map(quote).join(",")).join("\r\n");
+  const url=URL.createObjectURL(new Blob(["\uFEFF",text,"\r\n"],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+$("save").onclick=()=>csv("easy-bench-01-"+(first?"2":"1")+".csv",spec.fields,entries);
+function selectedCases(){
+  return tasks.flatMap((t,i)=>["开发","教学保留"].includes(entries[i].choice)?t.record:[])
+    .sort((a,b)=>a.case_id.localeCompare(b.case_id));
+}
+$("cases").onclick=()=>csv("cases.csv",spec.caseFields,selectedCases());
+$("splits").onclick=()=>csv("split-manifest.csv",spec.splitFields,selectedCases().map(r=>({
+  case_id:r.case_id,family_id:r.family_id,split:entries.find(e=>e.id===r.family_id).choice==="开发"?"dev":"practice_holdout"
+})));
+show(0);
+</script>
+</body>
+</html>
