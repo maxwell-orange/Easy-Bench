@@ -1,6 +1,6 @@
 """Short, spoiler-free labels for the online directory. Full titles come from the books."""
 
-PARTS = ["入门试学", "评测设计", "结果分析", "能力评测", "系统诊断", "项目实战"]
+PARTS = ["首次评测", "评测设计", "结果分析", "能力评测", "系统诊断", "项目实战"]
 CHAPTERS = [
     (
         "多答对一道题，能上线吗？",

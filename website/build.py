@@ -179,7 +179,7 @@ def home():
 <img id="art" src="assets/book.svg" width="566" height="336" alt="评测手册上竖立着四根彩色成绩柱">
 </div></section>
 <section class="shell catalog" id="catalog">
-<div class="section-heading"><h2>课程目录</h2><span>5 篇 · 21 章 · 66.5 小时</span>{progress()}</div>
+<div class="section-heading"><h2>课程目录</h2><span>5 篇 · 21 章 · 66.5 小时 · 全程免费</span>{progress()}</div>
 <div class="library"><div class="filters" role="group" aria-label="按篇筛选">{"".join(filters)}</div>
 <div class="lessons">{"".join(rows)}</div></div>
 <p class="notice" id="save-note">在章末标记完成，进度仅保存在当前浏览器。练习可直接作答，请在离开前导出记录。</p>

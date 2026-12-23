@@ -1,6 +1,6 @@
 # 第一次学评测，先交出一份能复查的判断
 
-[首页](../README.md) · [开始试学](00-start/README.md) · [术语速查](glossary/README.md) · [实验总表](../labs/README.md)
+[首页](../README.md) · [开始学习](00-start/README.md) · [术语速查](glossary/README.md) · [实验总表](../labs/README.md)
 
 先空出 30 分钟。第一轮用浏览器或纸笔就够了。先别安装框架，也先别打开参考答案。学完后最值得保留的是你当时的理由，尤其是后来被你推翻的那一条。
 

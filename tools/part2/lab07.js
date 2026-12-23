@@ -1,5 +1,5 @@
 show("60 道题来自 30 个意图家族。观察同一份配对记录在两种抽样单位下的变化。",`
-<article><h2>第一步　从试学八题开始</h2>
+<article><h2>第一步　从第 00 章的八道题开始</h2>
 <p class="muted">先填入四格数量。改善、退步都以 B 相对 A 为准。</p>
 <div class="cards" id="inputs"></div>
 <div class="actions"><button id="check">核对四格</button><span role="status" id="answer"></span></div>

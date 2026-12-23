@@ -1,6 +1,6 @@
 # 实验操作 · 第一至第五篇
 
-[初学者起步](../docs/start-here.md)　·　[00 试学与两套工作纸](00-start/README.md)
+[初学者起步](../docs/start-here.md)　·　[00 首次评测与两套工作纸](00-start/README.md)
 
 [首页](../README.md)　·　[01 对照](01-foundations/README.md)　·　[02 读榜](02-leaderboards/README.md)　·　[03 评分](03-rubrics/README.md)　·　[04 数据](04-datasets/README.md)
 

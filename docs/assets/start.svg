@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="132" height="40" viewBox="0 0 132 40" role="img" aria-label="开始试学">
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="40" viewBox="0 0 132 40" role="img" aria-label="开始学习">
   <rect width="132" height="40" fill="#2955df" rx="9"/>
   <g fill="white">
     <path d="M19 13.3q0-1.8 1.6-.9l11 6.6q1.6 1 0 2l-11 6.6q-1.6.9-1.6-.9z"/>
-    <text x="43" y="25.5" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-weight="650" letter-spacing="1" font-size="16">开始试学</text>
+    <text x="43" y="25.5" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-weight="650" letter-spacing="1" font-size="16">开始学习</text>
   </g>
 </svg>

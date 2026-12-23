@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://maxwell-orange.github.io/Easy-Bench/"><img src="docs/assets/start.svg" alt="开始试学" width="124"></a>&nbsp;&nbsp;
+  <a href="https://maxwell-orange.github.io/Easy-Bench/docs/00-start/"><img src="docs/assets/start.svg" alt="开始学习" width="124"></a>&nbsp;&nbsp;
   <a href="https://github.com/maxwell-orange/Easy-Bench/archive/refs/heads/main.zip"><img src="docs/assets/download.svg" alt="下载课程 ZIP" width="124"></a>
 </p>
 
@@ -17,7 +17,7 @@
 
 ## 课程地图
 
-**5 篇 · 21 章 · 66.5 小时**　全程免费，无需显卡或模型接口。
+**5 篇 · 21 章 · 66.5 小时**　教材和互动练习全部免费，无需显卡或模型接口。
 
 > **[00　多答对一题，能上线吗？](docs/00-start/README.md)**<br>
 > 用 30 分钟给青禾图书馆的两位助手打分，决定是否换用新版本。<br>
